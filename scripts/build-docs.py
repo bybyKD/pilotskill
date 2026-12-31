@@ -152,11 +152,12 @@ def build():
             if 0 <= pos < len(pages):
                 dest = pages[pos]
                 adjacent.append(f'<a href="{dest["slug"]}.html"><span>{label}</span><strong>{html.escape(dest["title"])}</strong></a>')
+        generated["docs/" + slug + ".md"] = "# " + page["title"] + "\n\n" + raw
         filename = slug + ".html"
         values = {
             "root": "../", "header": header, "search": search, "docs_current": 'aria-current="page"',
             "title": html.escape(page["title"]), "description": html.escape(page["description"], quote=True),
-            "group": html.escape(page["group"]), "filename": filename, "body": body,
+            "group": html.escape(page["group"]), "filename": filename, "body": body, "markdown_file": slug + ".md",
             "sidebar": sidebar(pages, slug), "toc": toc, "adjacent": "".join(adjacent),
         }
         generated["docs/" + filename] = fill(layout, values)

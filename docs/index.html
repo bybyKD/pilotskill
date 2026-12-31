@@ -17,6 +17,8 @@
   <script src="site-search.js" defer></script>
   <script src="examples.js" defer></script>
   <script src="lab.js" defer></script>
+  <script src="motion.js" defer></script>
+  <script src="compare.js" defer></script>
   <title>PilotSkill — Codex Skill Orchestrator</title>
 </head>
 <body>
@@ -26,6 +28,7 @@
     <a class="brand" href="index.html"><img src="mark.svg" width="35" height="37" alt="">PilotSkill</a>
     <div class="nav-links">
       <a class="nav-detail" href="index.html#how">How it works</a>
+      <a class="nav-detail" href="index.html#compare">Compare</a>
       <a href="docs/index.html" >Docs</a>
       <button class="search-trigger" type="button" data-search-open aria-label="Search documentation">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
@@ -57,8 +60,24 @@
         <p class="hero-meta">Local-first <span>·</span> MIT licensed <span>·</span> Built in Rust</p>
       </div>
       <div class="hero-art">
-        <img src="orbit.svg" width="640" height="610" alt="A dotted sphere connecting a task to a skill recommendation">
-        <span class="art-caption" aria-hidden="true">FIG. 01 <i></i> SKILL ROUTING</span>
+        <div class="sphere-stage" aria-hidden="true">
+          <img src="orbit.svg" width="640" height="610" alt="">
+          <canvas class="route-sphere"></canvas>
+        </div>
+        <div class="hero-terminal" aria-label="Recorded sample routing preview">
+          <div class="hero-terminal-bar"><span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>pilotskill / preview</span><span class="terminal-badge">Sample</span></div>
+          <pre aria-hidden="true"><code class="hero-terminal-output">$ pilotskill preview "Diagnose the bug and write regression tests"
+
+tdd — test development
+diagnosing-bugs — debugging
+
+Estimated context: 52/8000 tokens</code></pre>
+        </div>
+        <span class="sr-only">Sample output recommends tdd for test development and diagnosing-bugs for debugging.</span>
+        <div class="art-controls">
+          <span class="art-caption" aria-hidden="true">FIG. 01 <i></i> SKILL ROUTING</span>
+          <button class="motion-toggle" type="button" hidden>Pause motion</button>
+        </div>
       </div>
     </section>
     <section id="install" class="install strip" aria-labelledby="install-title">
@@ -126,8 +145,33 @@ diagnosing-bugs — debugging</code></pre>
       </div>
       <p class="text-link"><a href="docs/index.html">Explore all documentation ↗</a></p>
     </section>
+    <section id="compare" class="compare" aria-labelledby="compare-title">
+      <div class="section-head">
+        <p class="kicker">05 / Compare workflows</p>
+        <h2 id="compare-title">How do you pick a skill?</h2>
+        <p class="muted">Compare the steps involved in three ways to find a skill for a task.</p>
+      </div>
+      <div class="compare-panel">
+        <div class="compare-top">
+          <span class="compare-count">01 / 03</span>
+          <div class="compare-controls">
+            <button type="button" data-compare-prev aria-label="Previous comparison">←</button>
+            <button type="button" data-compare-next aria-label="Next comparison">→</button>
+            <button type="button" data-compare-pause>Pause rotation</button>
+          </div>
+        </div>
+        <div class="compare-columns">
+          <div><p class="compare-label">Workflow</p><h3 data-compare-title>Browse skill folders</h3>
+            <p data-compare-description>Search local folders and read skill descriptions to decide what fits.</p></div>
+          <div><p class="compare-label">With PilotSkill</p><h3>Preview a route</h3>
+            <p data-compare-pilot>Describe the task and inspect recommended local skills with reasons.</p></div>
+        </div>
+        <p class="sr-only" data-compare-status role="status"></p>
+      </div>
+      <p class="text-link"><a href="docs/routing.html">Read the routing guide ↗</a></p>
+    </section>
     <section id="faq" class="faq" aria-labelledby="faq-title">
-      <div class="section-head"><p class="kicker">05 / FAQ</p><h2 id="faq-title">Good to know.</h2></div>
+      <div class="section-head"><p class="kicker">06 / FAQ</p><h2 id="faq-title">Good to know.</h2></div>
       <details><summary>Does PilotSkill automatically activate skills?</summary><p>PilotSkill recommends skills and can provide advisory context through optional integrations. Codex decides whether to load and follow them.</p></details>
       <details><summary>Does the installer change my Codex configuration?</summary><p>The one-line installer only adds the verified executable to <code>~/.local/bin</code>. Run <code>pilotskill install</code> to preview optional integration changes. Applying them requires the approval hash shown in the preview.</p></details>
       <details><summary>Which platforms are supported?</summary><p>The beta installer supports Apple Silicon macOS and x86-64 Linux. Other platforms can build from source with Rust and Cargo.</p></details>
@@ -138,7 +182,7 @@ diagnosing-bugs — debugging</code></pre>
   <footer>
     <div class="shell footer-inner">
       <span>PilotSkill <span class="muted">/ MIT license</span></span>
-      <div><a href="docs/index.html">Docs</a><a href="https://github.com/bybyKD/pilotskill">GitHub ↗</a><a href="https://github.com/bybyKD/pilotskill/releases">Releases ↗</a><a href="https://github.com/bybyKD/pilotskill/issues">Issues ↗</a></div>
+      <div><a href="docs/index.html">Docs</a><a href="#compare">Compare</a><a href="https://github.com/bybyKD/pilotskill">GitHub ↗</a><a href="https://github.com/bybyKD/pilotskill/releases">Releases ↗</a><a href="https://github.com/bybyKD/pilotskill/issues">Issues ↗</a></div>
     </div>
   </footer>
   <dialog class="search-dialog" aria-labelledby="search-title">

@@ -13,6 +13,7 @@
   <script src="{{root}}site.js" defer></script>
   <script src="{{root}}search-index.js" defer></script>
   <script src="{{root}}site-search.js" defer></script>
+  <script src="{{root}}doc-tools.js" defer></script>
   <title>{{title}} · PilotSkill Docs</title>
 </head>
 <body class="docs-body">
@@ -26,6 +27,11 @@
       <p class="kicker">{{group}}</p>
       <h1>{{title}}</h1>
       <p class="docs-lead">{{description}}</p>
+      <div class="doc-tools">
+        <button type="button" data-copy-markdown>Copy Markdown</button>
+        <a href="{{markdown_file}}">Open Markdown ↗</a>
+        <span role="status" data-markdown-status></span>
+      </div>
       <article class="prose">{{body}}</article>
       <nav class="page-nav" aria-label="Adjacent guides">{{adjacent}}</nav>
     </main>

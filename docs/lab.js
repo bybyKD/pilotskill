@@ -14,6 +14,9 @@
     const lines = example.recommendations.length
       ? example.recommendations.map(item => item.name + " — " + item.reasons.join(", "))
       : ["No skills recommended."];
+    if (document.documentElement.classList.contains("motion-enabled") && output.animate) {
+      output.animate([{opacity:.45, transform:"translateY(4px)"}, {opacity:1, transform:"translateY(0)"}], {duration:220, easing:"ease-out"});
+    }
     output.textContent = '$ pilotskill preview "' + example.prompt + '"\n\n' +
       lines.join("\n") + "\n\nEstimated context: " + example.estimated_tokens + "/" + example.token_budget + " tokens";
   }

@@ -13,6 +13,7 @@
   <script src="../site.js" defer></script>
   <script src="../search-index.js" defer></script>
   <script src="../site-search.js" defer></script>
+  <script src="../doc-tools.js" defer></script>
   <title>Benchmarks · PilotSkill Docs</title>
 </head>
 <body class="docs-body">
@@ -22,6 +23,7 @@
     <a class="brand" href="../index.html"><img src="../mark.svg" width="35" height="37" alt="">PilotSkill</a>
     <div class="nav-links">
       <a class="nav-detail" href="../index.html#how">How it works</a>
+      <a class="nav-detail" href="../index.html#compare">Compare</a>
       <a href="../docs/index.html" aria-current="page">Docs</a>
       <button class="search-trigger" type="button" data-search-open aria-label="Search documentation">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
@@ -41,6 +43,11 @@
       <p class="kicker">Reference</p>
       <h1>Benchmarks</h1>
       <p class="docs-lead">Read the offline results, methods and limitations.</p>
+      <div class="doc-tools">
+        <button type="button" data-copy-markdown>Copy Markdown</button>
+        <a href="benchmarks.md">Open Markdown ↗</a>
+        <span role="status" data-markdown-status></span>
+      </div>
       <article class="prose"><h2 id="run-offline-suites">Run offline suites <a class="anchor" href="#run-offline-suites" aria-label="Link to Run offline suites">#</a></h2>
 <div class="code-block"><div class="code-head"><span>sh</span><button type="button" data-code-copy>Copy</button></div><pre><code>pilotskill benchmark --suite all --iterations 20</code></pre><span class="code-status" role="status"></span></div>
 <p>The benchmark uses temporary synthetic catalogs and emits JSON. Choose <code>core</code>, <code>stress</code>, <code>holdout</code> or <code>all</code>. It does not need a model call.</p>
