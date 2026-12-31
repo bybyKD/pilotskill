@@ -46,8 +46,8 @@ class InstallerTests(unittest.TestCase):
         self.env = dict(os.environ, HOME=str(self.home), PATH=str(self.tools)+os.pathsep+os.environ["PATH"],
                         FIXTURE_ARCHIVE=str(self.archive), TMPDIR=str(self.root))
 
-    def run_install(self, **overrides):
-        return subprocess.run(["sh", str(self.script)], env=dict(self.env, **overrides),
+    def run_install(self, *args, **overrides):
+        return subprocess.run(["sh", str(self.script), *args], env=dict(self.env, **overrides),
                               text=True, capture_output=True)
 
     def test_install_is_idempotent_and_leaves_codex_alone(self):
@@ -68,6 +68,43 @@ class InstallerTests(unittest.TestCase):
         self.assertIn("Checksum mismatch", self.run_install().stderr)
         self.assertNotEqual(self.run_install(FAIL_DOWNLOAD="1").returncode, 0)
         self.assertFalse((self.home / ".local").exists())
+
+    def test_upgrade_verifies_and_backs_up_known_binary(self):
+        old = b"#!/bin/sh\necho old PilotSkill\n"
+        binary = self.home / ".local/bin/pilotskill"
+        binary.parent.mkdir(parents=True)
+        binary.write_bytes(old)
+        binary.chmod(0o755)
+        old_hash = hashlib.sha256(old).hexdigest()
+        source = self.script.read_text().replace(
+            "561b5041a341d5e06ea0f8e1d75e2062c5dea210883b5b88604386ccfe05a0c9", old_hash)
+        self.script.write_text(source)
+        self.assertNotEqual(self.run_install().returncode, 0)
+        self.assertEqual(binary.read_bytes(), old)
+        result = self.run_install("--upgrade")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        backups = list(binary.parent.glob(".pilotskill-backup.*/pilotskill"))
+        self.assertEqual(len(backups), 1)
+        self.assertEqual(backups[0].read_bytes(), old)
+        self.assertTrue(os.access(backups[0], os.X_OK))
+        self.assertNotEqual(binary.read_bytes(), old)
+        self.assertIn("already installed", self.run_install("--upgrade").stdout)
+        self.assertFalse((binary.parent / ".pilotskill-install-lock").exists())
+        self.assertEqual((self.home / ".codex/config.toml").read_text(), "keep = true\n")
+
+    def test_upgrade_refuses_unknown_files_and_active_lock(self):
+        binary = self.home / ".local/bin/pilotskill"
+        binary.parent.mkdir(parents=True)
+        binary.write_text("unrelated")
+        result = self.run_install("--upgrade")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("does not match", result.stderr)
+        self.assertEqual(binary.read_text(), "unrelated")
+        lock = binary.parent / ".pilotskill-install-lock"
+        lock.mkdir()
+        self.assertNotEqual(self.run_install("--upgrade").returncode, 0)
+        self.assertTrue(lock.is_dir())
+        self.assertNotEqual(self.run_install("--unknown").returncode, 0)
 
     def test_unsupported_platform_and_existing_files_are_preserved(self):
         self.assertNotEqual(self.run_install(FAKE_ARCH="aarch64").returncode, 0)

@@ -12,7 +12,13 @@ Review [install.sh](../install.sh) before running it if you want to inspect the 
 curl -fsSL https://bybykd.github.io/pilotskill/install.sh | sh
 ~~~
 
-The script does not edit your shell profile or use sudo. If a different file already exists at the destination, move it aside only after checking what it is.
+The script does not edit your shell profile or use sudo. To upgrade an official beta 1 or beta 2 binary, run
+
+~~~sh
+curl -fsSL https://bybykd.github.io/pilotskill/install.sh | sh -s -- --upgrade
+~~~
+
+The installer verifies the old binary against known release hashes and preserves a backup under `~/.local/bin/.pilotskill-backup.*`. Unknown binaries and symlinks are left untouched. Codex settings remain unchanged. If you connected Codex previously, review `pilotskill update` before applying its approval hash.
 
 ## Make the command available
 

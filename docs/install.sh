@@ -4,6 +4,13 @@ set -eu
 version='0.1.0-beta.3'
 base='https://github.com/bybyKD/pilotskill/releases/download/v0.1.0-beta.3'
 fail() { printf 'PilotSkill: %s\n' "$*" >&2; exit 1; }
+upgrade=false
+case "${1:-}" in
+  '') [ "$#" -eq 0 ] || fail 'Unexpected empty argument.' ;;
+  --upgrade) [ "$#" -eq 1 ] || fail 'Unexpected arguments.'; upgrade=true ;;
+  --help) printf 'Usage: sh install.sh [--upgrade]\n'; exit 0 ;;
+  *) fail 'Usage: sh install.sh [--upgrade]' ;;
+esac
 
 case "$(uname -s):$(uname -m)" in
   Darwin:arm64)
@@ -31,8 +38,10 @@ dest="$bin/pilotskill"
 [ ! -L "$dest" ] || fail "Refusing to replace a symbolic link: $dest"
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/pilotskill.XXXXXXXX") || fail 'Cannot create temporary directory.'
 staged=''
+lock=''
 cleanup() {
   [ -z "$staged" ] || rm -f "$staged"
+  [ -z "$lock" ] || rmdir "$lock" 2>/dev/null || :
   rm -rf "$tmp"
 }
 trap cleanup 0
@@ -51,19 +60,49 @@ actual=${actual%% *}
 # Stream only the named binary. The archive is verified against the pinned hash.
 tar -xOzf "$tmp/$archive" pilotskill > "$tmp/pilotskill" || fail 'Cannot read the binary.'
 [ -s "$tmp/pilotskill" ] || fail 'The archive contains no binary.'
+checksum() {
+  if [ "$hash_tool" = sha256sum ]; then
+    sum=$(sha256sum "$1")
+  else
+    sum=$(shasum -a 256 "$1")
+  fi
+  printf '%s\n' "${sum%% *}"
+}
+mkdir -p "$bin"
+candidate_lock="$bin/.pilotskill-install-lock"
+mkdir "$candidate_lock" 2>/dev/null || fail 'Another installation may be running. Check the installer lock.'
+lock="$candidate_lock"
+[ ! -L "$dest" ] || fail "Refusing to replace a symbolic link: $dest"
+old_hash=''
 if [ -e "$dest" ]; then
-  if [ -f "$dest" ] && cmp -s "$tmp/pilotskill" "$dest"; then
+  [ -f "$dest" ] || fail "Refusing to replace a non-regular file: $dest"
+  if cmp -s "$tmp/pilotskill" "$dest"; then
     printf 'PilotSkill is already installed at %s\n' "$dest"
     exit 0
   fi
-  fail "A different file already exists at $dest. Move it aside before installing."
+  [ "$upgrade" = true ] || fail "A different file already exists at $dest. Use --upgrade for a verified older PilotSkill installation."
+  old_hash=$(checksum "$dest")
+  # Binary hashes extracted from verified official beta 1 and beta 2 archives.
+  case "$platform:$old_hash" in
+    darwin-arm64:044afdc6c5e8d10eb01544784fd1c007615218b735d18207b7c3cb700c515376|    darwin-arm64:5d7cde21a407aec9283fce58436164ad13a33e1c9932396f956b7a46268070b2|    linux-x86_64:561b5041a341d5e06ea0f8e1d75e2062c5dea210883b5b88604386ccfe05a0c9|    linux-x86_64:968fdc776baacbbc946cc7c6b850de9b827cc6142e7abcdc8f64a0e1401e8621) ;;
+    *) fail 'Existing binary does not match a supported official release. Nothing was replaced.' ;;
+  esac
 fi
-mkdir -p "$bin"
 staged=$(mktemp "$bin/.pilotskill.XXXXXXXX") || fail 'Cannot stage the binary.'
 cat "$tmp/pilotskill" > "$staged"
 chmod 755 "$staged"
-# A hard link creates the destination atomically and never overwrites an existing file.
-ln "$staged" "$dest" || fail "Cannot create $dest without overwriting an existing file."
+if [ -n "$old_hash" ]; then
+  backup_dir=$(mktemp -d "$bin/.pilotskill-backup.XXXXXXXX") || fail 'Cannot create backup directory.'
+  cp -p "$dest" "$backup_dir/pilotskill" || fail "Cannot back up the existing binary. Backup directory: $backup_dir"
+  [ "$(checksum "$backup_dir/pilotskill")" = "$old_hash" ] || fail "Backup verification failed. Inspect $backup_dir"
+  printf 'Previous binary backed up to %s/pilotskill\n' "$backup_dir"
+  [ ! -L "$dest" ] && [ -f "$dest" ] && [ "$(checksum "$dest")" = "$old_hash" ] || fail 'Existing binary changed during upgrade. Nothing was replaced.'
+  mv -f "$staged" "$dest" || fail "Cannot replace binary. Backup: $backup_dir/pilotskill"
+  staged=''
+else
+  # A hard link creates the destination atomically without replacing a file.
+  ln "$staged" "$dest" || fail "Cannot create $dest without overwriting an existing file."
+fi
 printf 'Installed PilotSkill to %s\n' "$dest"
 case ":$PATH:" in
   *":$bin:"*) printf 'Try: pilotskill demo\n' ;;

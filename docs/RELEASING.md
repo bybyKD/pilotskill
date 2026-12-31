@@ -26,7 +26,7 @@ Each archive contains the binary, README, MIT license and third-party license no
 
 ## One-line installer
 
-The website serves [install.sh](install.sh), which pins the release version and SHA-256 for each supported archive. When publishing a new beta, update the version, release URL and checksums only after verifying the new release assets. Run `python3 scripts/test-install.py` and test the published command with a disposable home directory.
+The website serves [install.sh](install.sh), which pins the release version and SHA-256 for each supported archive. When publishing a new beta, update the version, release URL and checksums only after verifying the new release assets. Update the supported prior-release binary hashes from verified archives when adding upgrade support. Run `python3 scripts/test-install.py` and test the published command with a disposable home directory.
 
 ## Publish a clean snapshot
 

@@ -50,7 +50,13 @@ Available packs are `essential`, `engineering`, `efficiency`, `documentation`, `
 
 [Browse every skill, upstream source and license](bundles/README.md). Bundled instructions can require external tools. Scripts are never run by the skill installer. The Playwright wrapper can download a package when you run it, so review it first.
 
-The bundled packs require PilotSkill 0.1.0-beta.2 or newer. Existing installations can download the new binary from GitHub Releases. The one-line installer preserves an existing different binary, so move it aside first if upgrading.
+The bundled packs require PilotSkill 0.1.0-beta.2 or newer. Existing installations can download the new binary from GitHub Releases. To upgrade an official beta 1 or beta 2 installation, run
+
+```sh
+curl -fsSL https://bybykd.github.io/pilotskill/install.sh | sh -s -- --upgrade
+```
+
+The installer verifies the existing binary against known release hashes and backs it up before replacing it. Unknown binaries are preserved. Codex integration settings remain unchanged. If you previously connected Codex, review `pilotskill update` and its approval instructions to update the managed integration.
 
 ### Project presets
 

@@ -53,7 +53,9 @@
 <h2 id="one-line-installation">One-line installation <a class="anchor" href="#one-line-installation" aria-label="Link to One-line installation">#</a></h2>
 <p>Review <a href="../install.sh">install.sh</a> before running it if you want to inspect the script. It downloads a release archive over HTTPS, verifies a pinned SHA-256 and creates <code>~/.local/bin/pilotskill</code> without changing Codex settings.</p>
 <div class="code-block"><div class="code-head"><span>sh</span><button type="button" data-code-copy>Copy</button></div><pre><code>curl -fsSL https://bybykd.github.io/pilotskill/install.sh | sh</code></pre><span class="code-status" role="status"></span></div>
-<p>The script does not edit your shell profile or use sudo. If a different file already exists at the destination, move it aside only after checking what it is.</p>
+<p>The script does not edit your shell profile or use sudo. To upgrade an official beta 1 or beta 2 binary, run</p>
+<div class="code-block"><div class="code-head"><span>sh</span><button type="button" data-code-copy>Copy</button></div><pre><code>curl -fsSL https://bybykd.github.io/pilotskill/install.sh | sh -s -- --upgrade</code></pre><span class="code-status" role="status"></span></div>
+<p>The installer verifies the old binary against known release hashes and preserves a backup under <code>~/.local/bin/.pilotskill-backup.*</code>. Unknown binaries and symlinks are left untouched. Codex settings remain unchanged. If you connected Codex previously, review <code>pilotskill update</code> before applying its approval hash.</p>
 <h2 id="make-the-command-available">Make the command available <a class="anchor" href="#make-the-command-available" aria-label="Link to Make the command available">#</a></h2>
 <p>For the current shell only</p>
 <div class="code-block"><div class="code-head"><span>sh</span><button type="button" data-code-copy>Copy</button></div><pre><code>export PATH=&quot;$HOME/.local/bin:$PATH&quot;
