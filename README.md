@@ -50,7 +50,7 @@ Available packs are `essential`, `engineering`, `efficiency`, `documentation`, `
 
 [Browse every skill, upstream source and license](bundles/README.md). Bundled instructions can require external tools. Scripts are never run by the skill installer. The Playwright wrapper can download a package when you run it, so review it first.
 
-The bundled packs require PilotSkill 0.1.0-beta.2 or newer. Existing beta 1 installations can download the new binary from GitHub Releases. The one-line installer preserves an existing different binary, so move it aside first if upgrading.
+The bundled packs require PilotSkill 0.1.0-beta.2 or newer. Existing installations can download the new binary from GitHub Releases. The one-line installer preserves an existing different binary, so move it aside first if upgrading.
 
 ### Project presets
 
