@@ -1,17 +1,17 @@
 #!/bin/sh
 # Install the pinned PilotSkill release without changing Codex settings or PATH.
 set -eu
-version='0.1.0-beta.1'
-base='https://github.com/bybyKD/pilotskill/releases/download/v0.1.0-beta.1'
+version='0.1.0-beta.2'
+base='https://github.com/bybyKD/pilotskill/releases/download/v0.1.0-beta.2'
 fail() { printf 'PilotSkill: %s\n' "$*" >&2; exit 1; }
 
 case "$(uname -s):$(uname -m)" in
   Darwin:arm64)
     platform='darwin-arm64'
-    expected='a504b7fecdda96afbffb4e0b84c59fc8231433c16430392bfafc290fd56a9c0e' ;;
+    expected='47c9085d7b76c7da497a81c62df4be65bf67bf9f03053eb88d47ab0652681e9c' ;;
   Linux:x86_64)
     platform='linux-x86_64'
-    expected='4dc43de6843cfa673fa5a64ce447f5fa24360031ad3efe26e0f6932107a42b12' ;;
+    expected='7c68591877acd0c86bf7fde4b9be93f1ee7f3c04c09ae069a5b9f98c0ce50190' ;;
   *) fail 'This beta supports Apple Silicon macOS and x86-64 Linux.' ;;
 esac
 

@@ -64,10 +64,18 @@ pilotskill --cwd /path/to/project skills audit</code></pre><span class="code-sta
 <h2 id="choose-a-database-path">Choose a database path <a class="anchor" href="#choose-a-database-path" aria-label="Link to Choose a database path">#</a></h2>
 <p>The default database lives in the user application-data directory. Use <code>--db</code> or <code>SKILLPILOT_DB</code> to choose another path.</p>
 <div class="code-block"><div class="code-head"><span>sh</span><button type="button" data-code-copy>Copy</button></div><pre><code>pilotskill --db /path/to/registry.sqlite3 scan</code></pre><span class="code-status" role="status"></span></div>
-<p>Keep the same database and scope when you later run <code>route</code>.</p></article>
+<p>Keep the same database and scope when you later run <code>route</code>.</p>
+<h2 id="install-bundled-skills">Install bundled skills <a class="anchor" href="#install-bundled-skills" aria-label="Link to Install bundled skills">#</a></h2>
+<p>PilotSkill includes 26 optional skills in six packs. Preview a pack before installing it.</p>
+<div class="code-block"><div class="code-head"><span>sh</span><button type="button" data-code-copy>Copy</button></div><pre><code>pilotskill skills packs
+pilotskill skills install essential
+pilotskill skills install essential --yes
+pilotskill scan</code></pre><span class="code-status" role="status"></span></div>
+<p>Use <code>pilotskill skills install all --yes</code> to install every pack, or replace <code>essential</code> with a skill name. Existing or modified directories are skipped. To remove an unchanged pack, run <code>pilotskill skills uninstall essential --yes</code>. Restart Codex if it does not discover the skills immediately.</p>
+<p>The installer does not execute bundled scripts. Some workflows require external tools. See the <a href="https://github.com/bybyKD/pilotskill/blob/main/bundles/README.md">catalog and licenses</a>.</p></article>
       <nav class="page-nav" aria-label="Adjacent guides"><a href="install.html"><span>Previous</span><strong>Installation</strong></a><a href="routing.html"><span>Next</span><strong>Route a task</strong></a></nav>
     </main>
-    <aside class="toc" aria-label="On this page"><p>On this page</p><nav><a href="#where-skills-are-found">Where skills are found</a><a href="#preview-without-a-registry">Preview without a registry</a><a href="#build-a-local-index">Build a local index</a><a href="#choose-a-database-path">Choose a database path</a></nav></aside>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><nav><a href="#where-skills-are-found">Where skills are found</a><a href="#preview-without-a-registry">Preview without a registry</a><a href="#build-a-local-index">Build a local index</a><a href="#choose-a-database-path">Choose a database path</a><a href="#install-bundled-skills">Install bundled skills</a></nav></aside>
   </div>
   <footer><div class="shell footer-inner"><span>PilotSkill / MIT license</span><div><a href="../index.html">Home</a><a href="https://github.com/bybyKD/pilotskill">GitHub ↗</a></div></div></footer>
   <dialog class="search-dialog" aria-labelledby="search-title">

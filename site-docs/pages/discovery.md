@@ -37,3 +37,19 @@ pilotskill --db /path/to/registry.sqlite3 scan
 ~~~
 
 Keep the same database and scope when you later run `route`.
+
+
+## Install bundled skills
+
+PilotSkill includes 26 optional skills in six packs. Preview a pack before installing it.
+
+~~~sh
+pilotskill skills packs
+pilotskill skills install essential
+pilotskill skills install essential --yes
+pilotskill scan
+~~~
+
+Use `pilotskill skills install all --yes` to install every pack, or replace `essential` with a skill name. Existing or modified directories are skipped. To remove an unchanged pack, run `pilotskill skills uninstall essential --yes`. Restart Codex if it does not discover the skills immediately.
+
+The installer does not execute bundled scripts. Some workflows require external tools. See the [catalog and licenses](https://github.com/bybyKD/pilotskill/blob/main/bundles/README.md).

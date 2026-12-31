@@ -42,7 +42,7 @@ The first build may download Rust dependencies. Use the built binary directly or
 Download the archive and matching checksum from [GitHub Releases](https://github.com/bybyKD/pilotskill/releases). Verify the filename for your platform before extracting.
 
 ~~~sh
-ARCHIVE=pilotskill-0.1.0-beta.1-darwin-arm64.tar.gz
+ARCHIVE=pilotskill-0.1.0-beta.2-darwin-arm64.tar.gz
 shasum -a 256 -c "$ARCHIVE.sha256"
 tar -xzf "$ARCHIVE"
 ./pilotskill demo
