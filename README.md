@@ -10,6 +10,15 @@ PilotSkill recommends skills. It cannot guarantee that Codex loaded or followed 
 
 ## Try it in one minute
 
+On Apple Silicon macOS or x86-64 Linux, install the verified beta with
+
+```sh
+curl -fsSL https://bybykd.github.io/pilotskill/install.sh | sh
+```
+
+The [installer source](docs/install.sh) pins the release checksums and places the binary in `~/.local/bin`. It leaves Codex settings and your PATH unchanged. If that directory is not on your PATH, run the binary by its full path or add the directory to your shell configuration. The installer refuses to overwrite a different existing file.
+
+
 Download a native beta archive from [GitHub Releases](https://github.com/bybyKD/pilotskill/releases), verify its checksum and follow the [release guide](docs/RELEASING.md). Builds are provided for Apple Silicon macOS and x86-64 Linux.
 
 With the binary on your PATH, run `pilotskill demo`. From source, run

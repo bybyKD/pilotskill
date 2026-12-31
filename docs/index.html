@@ -3,100 +3,110 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="PilotSkill is an automatic skill picker and Codex skill orchestrator with local, explainable recommendations.">
+  <meta name="description" content="PilotSkill is an open-source automatic skill picker for Codex. Discover local skills and get explainable recommendations for your task.">
   <meta property="og:title" content="PilotSkill — Automatic skill picker for Codex">
-  <meta property="og:description" content="Find relevant Codex skills for your task with local, explainable recommendations.">
-  <meta property="og:image" content="https://bybyKD.github.io/pilotskill/social-preview.png">
+  <meta property="og:description" content="Find relevant Codex skills with local, explainable recommendations.">
+  <meta property="og:image" content="https://bybykd.github.io/pilotskill/social-preview.png">
   <meta property="og:type" content="website">
-  <link rel="canonical" href="https://bybyKD.github.io/pilotskill/">
-  <title>PilotSkill — Automatic skill picker for Codex</title>
-  <style>
-    :root { color-scheme: dark; --ink:#101922; --panel:#182630; --line:#31424c; --text:#f1f4ee; --muted:#a7b5b7; --lime:#c6f36a; --orange:#ff9764; }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; background:var(--ink); color:var(--text); font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-    a { color:inherit; text-decoration:none; }
-    a:focus-visible,button:focus-visible { outline:3px solid var(--orange); outline-offset:4px; }
-    .wrap { width:min(1120px,calc(100% - 48px)); margin:auto; }
-    header { border-bottom:1px solid var(--line); }
-    nav { height:76px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
-    .brand { display:inline-flex; align-items:center; gap:11px; font-weight:750; font-size:24px; letter-spacing:-.055em; }
-    .mark { width:36px; height:38px; flex:none; }
-    .navlinks { display:flex; align-items:center; gap:24px; color:var(--muted); font-size:14px; font-weight:600; }
-    .navlinks a:hover, footer a:hover { color:var(--text); }
-    .hero { padding:clamp(62px,9vw,125px) 0 58px; position:relative; overflow:hidden; }
-    .eyebrow,.label { font:600 12px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--lime); }
-    h1,h2,h3,p { margin:0; }
-    h1 { max-width:850px; margin:17px 0 22px; font-size:clamp(48px,8.3vw,104px); line-height:.98; letter-spacing:-.055em; font-weight:750; }
-    h1 span { color:var(--lime); }
-    .lead { max-width:620px; color:var(--muted); font-size:clamp(18px,2.4vw,24px); line-height:1.45; }
-    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
-    .button { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:13px 20px; border-radius:8px; border:1px solid var(--line); font-weight:700; }
-    .primary { background:var(--lime); color:var(--ink); border-color:var(--lime); }
-    .button:hover { filter:brightness(1.12); }
-    .demo { margin:0 0 74px; border:1px solid var(--line); border-radius:18px; overflow:hidden; background:var(--panel); }
-    .demo img { width:100%; height:auto; display:block; }
-    figcaption { padding:12px 20px; color:var(--muted); border-top:1px solid var(--line); font-size:14px; }
-    section { padding:44px 0 65px; border-top:1px solid var(--line); }
-    h2 { font-size:clamp(30px,4.5vw,54px); letter-spacing:-.055em; line-height:1.12; margin:10px 0 25px; }
-    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-    .step { padding:22px; border:1px solid var(--line); border-radius:12px; background:var(--panel); }
-    .step h3 { font-size:21px; margin:12px 0 8px; letter-spacing:-.035em; }
-    .step p,.note { color:var(--muted); }
-    .command { padding:18px 20px; margin:18px 0; background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:auto; color:var(--lime); font:15px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace; }
-    footer { border-top:1px solid var(--line); color:var(--muted); padding:24px 0; font-size:14px; }
-    .foot { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
-    @media(max-width:720px) { .wrap { width:calc(100% - 32px); } nav { height:64px; } .navlinks { gap:12px; } .navlinks .guide { display:none; } .steps { grid-template-columns:1fr; } .hero { padding-top:55px; } .demo { margin-bottom:40px; } }
-    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
-  </style>
+  <link rel="canonical" href="https://bybykd.github.io/pilotskill/">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+  <title>PilotSkill — Codex Skill Orchestrator</title>
 </head>
 <body>
-  <header>
-    <nav class="wrap" aria-label="Main navigation">
-      <a class="brand" href="./">
-        <svg class="mark" viewBox="0 0 40 42" aria-hidden="true"><path fill="#c6f36a" d="M0 18 23 0h17L17 18z M0 30 23 12h17L17 30z"/><path fill="#ff9764" d="M0 42 23 24h17L17 42z"/></svg>
-        PilotSkill
-      </a>
-      <div class="navlinks">
-        <a class="guide" href="#start">Quick start</a>
-        <a href="https://github.com/bybyKD/pilotskill">GitHub ↗</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="brand" href="./"><img src="mark.svg" width="35" height="37" alt="">PilotSkill</a>
+      <div class="nav-links">
+        <a class="nav-detail" href="#how">How it works</a>
+        <a class="nav-detail" href="#faq">FAQ</a>
+        <a href="#install">Install</a>
+        <a class="github" href="https://github.com/bybyKD/pilotskill">GitHub <span aria-hidden="true">↗</span></a>
+        <button class="theme" type="button" aria-label="Switch color theme" title="Switch color theme">◐</button>
       </div>
     </nav>
   </header>
-  <main class="wrap">
-    <div class="hero">
-      <p class="eyebrow">Open source / Codex tools</p>
-      <h1>Find the right <span>skills for Codex.</span></h1>
-      <p class="lead">An automatic skill picker that recommends relevant local skills for your task and explains each choice.</p>
-      <div class="actions">
-        <a class="button primary" href="https://github.com/bybyKD/pilotskill/releases">Get the beta <span aria-hidden="true">↗</span></a>
-        <a class="button" href="#start">Run from source</a>
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="signal"></span> Open source / Codex tools</p>
+        <h1 id="hero-title">Find the right <em>skills for Codex.</em></h1>
+        <p class="intro">PilotSkill picks relevant local skills for your task and explains each recommendation. Spend less time searching through skill folders.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#install">Install PilotSkill <span aria-hidden="true">↗</span></a>
+          <a class="secondary" href="#demo">See the demo <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-command command-wrap">
+          <div class="command">
+            <code id="hero-install-command">curl -fsSL https://bybykd.github.io/pilotskill/install.sh | sh</code>
+            <button type="button" class="copy" data-copy="hero-install-command" aria-label="Copy install command">Copy</button>
+          </div>
+          <span class="copy-status" role="status" aria-live="polite"></span>
+        </div>
+        <p class="hero-meta">Local-first <span>·</span> MIT licensed <span>·</span> Built in Rust</p>
       </div>
-    </div>
-    <figure class="demo">
-      <picture><source media="(prefers-reduced-motion: reduce)" srcset="demo-still.png"><img src="demo.gif" alt="PilotSkill preview recommends tdd for test development and diagnosing-bugs for debugging on a synthetic task." width="1000" height="540"></picture>
-      <figcaption>A preview using an isolated sample skill catalog.</figcaption>
-    </figure>
-    <section aria-labelledby="how">
-      <p class="label">How it works</p>
-      <h2 id="how">A clearer path to the right skill.</h2>
-      <div class="steps">
-        <article class="step"><p class="label">01 / Discover</p><h3>Find local skills</h3><p>Inspect skill metadata in your project and user directories.</p></article>
-        <article class="step"><p class="label">02 / Recommend</p><h3>Match the task</h3><p>Get a small set of relevant recommendations with reasons and context estimates.</p></article>
-        <article class="step"><p class="label">03 / Connect</p><h3>Integrate with care</h3><p>Preview optional Codex integration changes before approving them. Roll back owned changes when needed.</p></article>
+      <div class="hero-art">
+        <img src="orbit.svg" width="640" height="610" alt="A dotted sphere connecting a task to a skill recommendation">
+        <span class="art-caption" aria-hidden="true">FIG. 01 <i></i> SKILL ROUTING</span>
       </div>
     </section>
-    <section id="start" aria-labelledby="quick">
-      <p class="label">Quick start</p>
-      <h2 id="quick">Try it locally.</h2>
-      <p class="note">With Rust installed, clone the repository and preview a task.</p>
-      <pre class="command"><code>git clone https://github.com/bybyKD/pilotskill.git
-cd pilotskill
-cargo run --locked -- preview "Review this code"</code></pre>
-      <p class="note">The first build downloads dependencies. Preview reads skill files without changing Codex settings. Recommendations do not guarantee Codex will load or follow a skill.</p>
-      <div class="actions"><a class="button" href="https://github.com/bybyKD/pilotskill/blob/main/docs/INSTALLATION.md">Read the installation guide ↗</a></div>
+    <section id="install" class="install strip" aria-labelledby="install-title">
+      <div>
+        <p class="kicker">01 / Get started</p>
+        <h2 id="install-title">One command to install.</h2>
+        <p class="muted">Apple Silicon macOS and x86-64 Linux.</p>
+      </div>
+      <div class="command-wrap">
+        <div class="command">
+          <code id="install-command">curl -fsSL https://bybykd.github.io/pilotskill/install.sh | sh</code>
+          <button type="button" class="copy" data-copy="install-command" aria-label="Copy install command">Copy</button>
+        </div>
+        <p class="command-note">Verifies a pinned checksum. Installs to <code>~/.local/bin</code> without changing Codex settings. <a href="install.sh">Read script</a></p>
+        <span class="copy-status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+    <section id="demo" class="demo-section" aria-labelledby="demo-title">
+      <div class="section-head">
+        <p class="kicker">02 / In action</p>
+        <h2 id="demo-title">A task in. Clear recommendations out.</h2>
+        <p class="muted">Preview a task against your local skill files. Each result includes a reason and a context estimate.</p>
+      </div>
+      <figure class="terminal">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="demo-still.png">
+          <img src="demo.gif" width="1000" height="540" alt="A synthetic preview recommends tdd for test development and diagnosing-bugs for debugging.">
+        </picture>
+        <figcaption>Recorded with an isolated sample catalog.</figcaption>
+      </figure>
+    </section>
+    <section id="how" class="how" aria-labelledby="how-title">
+      <div class="section-head">
+        <p class="kicker">03 / How it works</p>
+        <h2 id="how-title">From task to skill.</h2>
+      </div>
+      <div class="steps">
+        <article><span>01</span><h3>Discover</h3><p>Read skill metadata from your project and user directories. Skill scripts stay unexecuted.</p></article>
+        <article><span>02</span><h3>Recommend</h3><p>Match the task to relevant skills with reasons and a bounded context estimate.</p></article>
+        <article><span>03</span><h3>Connect</h3><p>Optionally preview the MCP and hook configuration before approving any Codex changes.</p></article>
+      </div>
+      <p class="text-link"><a href="https://github.com/bybyKD/pilotskill/blob/main/docs/INSTALLATION.md">Read the integration guide ↗</a></p>
+    </section>
+    <section id="faq" class="faq" aria-labelledby="faq-title">
+      <div class="section-head"><p class="kicker">04 / FAQ</p><h2 id="faq-title">Good to know.</h2></div>
+      <details><summary>Does PilotSkill automatically activate skills?</summary><p>PilotSkill recommends skills and can provide advisory context through optional integrations. Codex decides whether to load and follow them.</p></details>
+      <details><summary>Does the installer change my Codex configuration?</summary><p>The one-line installer only adds the verified executable to <code>~/.local/bin</code>. Run <code>pilotskill install</code> to preview optional integration changes. Applying them requires the approval hash shown in the preview.</p></details>
+      <details><summary>Which platforms are supported?</summary><p>The beta installer supports Apple Silicon macOS and x86-64 Linux. Other platforms can build from source with Rust and Cargo.</p></details>
+      <details><summary>Does it save tokens?</summary><p>Results depend on the task and your Codex setup. The small published pilot did not establish consistent token savings. See the <a href="https://github.com/bybyKD/pilotskill/blob/main/docs/TOKEN_TOOLS.md">pilot report</a>.</p></details>
+      <details><summary>Is it free and local?</summary><p>PilotSkill is MIT licensed. Its routing and registry run locally. Optional Codex integrations use your existing Codex setup.</p></details>
     </section>
   </main>
-  <footer><div class="wrap foot"><span>PilotSkill · MIT license</span><a href="https://github.com/bybyKD/pilotskill">Source on GitHub ↗</a></div></footer>
+  <footer>
+    <div class="shell footer-inner">
+      <span>PilotSkill <span class="muted">/ MIT license</span></span>
+      <div><a href="https://github.com/bybyKD/pilotskill">GitHub ↗</a><a href="https://github.com/bybyKD/pilotskill/releases">Releases ↗</a><a href="https://github.com/bybyKD/pilotskill/issues">Issues ↗</a></div>
+    </div>
+  </footer>
 </body>
 </html>

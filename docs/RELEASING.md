@@ -24,6 +24,10 @@ Set `ARCHIVE` to the downloaded filename for your platform. Install the binary i
 
 Each archive contains the binary, README and MIT license. A separate SHA-256 file can verify the downloaded archive. Checksums detect corruption; they do not authenticate a publisher. Use artifacts from a trusted workflow and review the run and source revision.
 
+## One-line installer
+
+The website serves [install.sh](install.sh), which pins the release version and SHA-256 for each supported archive. When publishing a new beta, update the version, release URL and checksums only after verifying the new release assets. Run `python3 scripts/test-install.py` and test the published command with a disposable home directory.
+
 ## Publish a clean snapshot
 
 The development repository contains internal audit material. Keep its history private. Stage the reviewed beta files, then export the index into a new directory outside the repository.
