@@ -45,6 +45,24 @@ pub fn catalog() -> Result<Vec<Skill>> {
     ))?)
 }
 
+pub fn fingerprint(name: &str) -> Result<String> {
+    let skill = catalog()?
+        .into_iter()
+        .find(|s| s.name == name)
+        .context("unknown bundled skill")?;
+    let files = expected(&skill)?;
+    Ok(hash(&serde_json::to_vec(&files)?))
+}
+
+pub fn skill_document(name: &str) -> Result<&'static [u8]> {
+    let path = format!("{name}/SKILL.md");
+    FILES
+        .iter()
+        .find(|(p, _)| *p == path)
+        .map(|(_, bytes)| *bytes)
+        .context("unknown bundled skill")
+}
+
 fn expected(skill: &Skill) -> Result<BTreeMap<String, Vec<u8>>> {
     let prefix = format!("{}/", skill.name);
     let mut files = BTreeMap::new();
@@ -67,7 +85,7 @@ fn expected(skill: &Skill) -> Result<BTreeMap<String, Vec<u8>>> {
 
 // Existing symlinks at the destination are never followed. Resolve system-level
 // ancestors (such as macOS /var) before planning.
-fn resolve_root(path: &Path) -> Result<PathBuf> {
+pub(crate) fn resolve_root(path: &Path) -> Result<PathBuf> {
     let absolute = if path.is_absolute() {
         path.to_owned()
     } else {
@@ -88,6 +106,10 @@ fn resolve_root(path: &Path) -> Result<PathBuf> {
     let mut current = absolute.as_path();
     let mut tail = Vec::new();
     while !current.exists() {
+        ensure!(
+            fs::symlink_metadata(current).is_err(),
+            "dangling symlink in skills directory"
+        );
         tail.push(
             current
                 .file_name()
@@ -198,6 +220,17 @@ pub fn presets() -> Vec<Preset> {
             ],
         },
         Preset {
+            name: "backend-dev",
+            description: "Backend implementation, tests and security",
+            skills: &[
+                "tdd",
+                "diagnosing-bugs",
+                "code-review",
+                "domain-modeling",
+                "security-best-practices",
+            ],
+        },
+        Preset {
             name: "security-review",
             description: "Security reviews and threat modeling",
             skills: &[
@@ -205,6 +238,11 @@ pub fn presets() -> Vec<Preset> {
                 "security-threat-model",
                 "code-review",
             ],
+        },
+        Preset {
+            name: "design-dev",
+            description: "Explore interaction designs and research requirements",
+            skills: &["prototype", "research", "to-spec", "code-review"],
         },
         Preset {
             name: "docs-writing",

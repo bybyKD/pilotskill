@@ -1,5 +1,7 @@
 # CLI command contract
 
+See the [Intelligent Skill Manager guide](MANAGER.md) for discovery, updates, profiles, dashboards and marketplace commands.
+
 These are the intended management commands. `scan`, `search` and `doctor` were implemented in Milestone 1. `skills list`, `skills audit` and `route` are implemented in Milestone 2. `mcp`, `hook`, `stats`, `feedback` and `evidence` are implemented in Milestone 3. `install`, `status`, `update`, `rollback` and `uninstall` are implemented in Milestone 4. The offline `benchmark` command is implemented in Milestone 5. Names and options may be refined during design review.
 
 | Command | Purpose | Milestone |

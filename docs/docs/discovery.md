@@ -55,3 +55,17 @@ pilotskill scan
 Use `pilotskill skills install all --yes` to install every pack, or replace `essential` with a skill name. Existing or modified directories are skipped. To remove an unchanged pack, run `pilotskill skills uninstall essential --yes`. Restart Codex if it does not discover the skills immediately.
 
 The installer does not execute bundled scripts. Some workflows require external tools. See the [catalog and licenses](https://github.com/bybyKD/pilotskill/blob/main/bundles/README.md).
+
+
+## Intelligent Skill Manager
+
+Detect project technologies, recommend skills and inspect health locally.
+
+~~~sh
+pilotskill skills detect
+pilotskill skills recommend "Build a React website"
+pilotskill skills doctor
+pilotskill ui
+~~~
+
+Use [the manager guide](https://github.com/bybyKD/pilotskill/blob/main/docs/MANAGER.md) for trusted source updates, team profiles, evaluation, dashboards and marketplace submissions.

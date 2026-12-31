@@ -3,11 +3,11 @@ use clap::{Args, Parser, Subcommand};
 use serde::Serialize;
 use skillpilot::adapters::{self, AdapterConfig, hooks::Event};
 use skillpilot::benchmark::{self, Suite};
-use skillpilot::bundles;
 use skillpilot::discovery::{discover, roots, scope_key};
 use skillpilot::installer::{Action, Installer};
 use skillpilot::registry::{Registry, check_fts5};
 use skillpilot::routing;
+use skillpilot::{bundles, dashboard, manager, marketplace, profiles, sources, ui};
 use std::io::{BufRead, IsTerminal, Read, Write};
 use std::path::{Path, PathBuf};
 
@@ -64,6 +64,33 @@ enum Command {
     Skills {
         #[command(subcommand)]
         command: SkillsCommand,
+    },
+    /// Manage explicitly trusted GitHub skill sources
+    Sources {
+        #[command(subcommand)]
+        command: SourcesCommand,
+    },
+    /// Open the interactive skill browser
+    Ui {
+        #[arg(long)]
+        skills_dir: Option<PathBuf>,
+    },
+    /// Export or apply a reproducible team profile
+    Profile {
+        #[command(subcommand)]
+        command: ProfileCommand,
+    },
+    /// Write a local HTML dashboard from measured results
+    Dashboard {
+        #[arg(long)]
+        measurements: Option<PathBuf>,
+        #[arg(long)]
+        output: PathBuf,
+    },
+    /// Browse the curated catalog and prepare a creator submission
+    Marketplace {
+        #[command(subcommand)]
+        command: MarketplaceCommand,
     },
     /// Recommend up to three skills for a task
     Route {
@@ -182,10 +209,117 @@ enum SkillsCommand {
     Packs,
     /// List curated combinations for common project types
     Presets,
+    /// Detect project technologies from local manifests
+    Detect,
+    /// Recommend installed and bundled skills for a task
+    Recommend {
+        #[arg(required = true, num_args = 1..)]
+        prompt: Vec<String>,
+    },
+    /// Report duplicates and reviewed conflicts
+    Doctor {
+        #[arg(long)]
+        relations: Option<PathBuf>,
+    },
+    /// Compare pinned bundled skills with their upstream Git trees
+    CheckBundles {
+        #[arg(default_value = "all")]
+        selection: String,
+    },
+    /// Evaluate routing against user-labeled cases
+    Evaluate {
+        #[arg(long)]
+        cases: PathBuf,
+    },
+    /// Check a trusted source for changes without installing
+    Check(SourceOptions),
+    /// Install or update a trusted source after reviewing its preview
+    Fetch(SourceOptions),
+    /// Update an unchanged managed skill from its trusted source
+    Update(SourceOptions),
     /// Preview or install a bundled pack or skill
     Install(BundleOptions),
     /// Preview or remove unchanged PilotSkill-managed bundled skills
     Uninstall(BundleOptions),
+}
+
+#[derive(Subcommand)]
+enum SourcesCommand {
+    /// List explicitly trusted sources
+    List {
+        #[arg(long)]
+        state_dir: Option<PathBuf>,
+    },
+    /// Preview or trust a GitHub skill directory
+    Add {
+        alias: String,
+        repository: String,
+        #[arg(long)]
+        path: String,
+        #[arg(long, default_value = "main")]
+        reference: String,
+        #[arg(long)]
+        state_dir: Option<PathBuf>,
+        #[arg(long)]
+        yes: bool,
+    },
+}
+
+#[derive(Args)]
+struct SourceOptions {
+    alias: String,
+    #[arg(long)]
+    state_dir: Option<PathBuf>,
+    #[arg(long)]
+    skills_dir: Option<PathBuf>,
+    /// Apply the exact network preview
+    #[arg(long)]
+    approve: Option<String>,
+}
+
+#[derive(Subcommand)]
+enum ProfileCommand {
+    /// Save a pinned preset as a shareable profile
+    Export {
+        preset: String,
+        #[arg(long)]
+        output: PathBuf,
+    },
+    /// Preview or apply a profile using the bundled catalog
+    Apply {
+        file: PathBuf,
+        #[arg(long)]
+        skills_dir: Option<PathBuf>,
+        #[arg(long, conflicts_with = "approve")]
+        yes: bool,
+        #[arg(long)]
+        approve: Option<String>,
+    },
+}
+
+#[derive(Subcommand)]
+enum MarketplaceCommand {
+    /// Search the pinned, reviewed catalog
+    List {
+        #[arg(default_value = "")]
+        query: String,
+    },
+    /// Preview or install a reviewed, pinned external listing
+    Install(SourceOptions),
+    /// Prepare a GitHub issue URL for a maintainer-reviewed submission
+    Submit {
+        repository: String,
+        #[arg(long)]
+        path: String,
+        #[arg(long)]
+        reference: String,
+    },
+}
+
+#[derive(Clone, Copy, clap::ValueEnum)]
+enum Agent {
+    Codex,
+    Claude,
 }
 
 #[derive(Args)]
@@ -193,8 +327,14 @@ struct BundleOptions {
     /// Pack name, preset name, skill name, or all
     selection: String,
     /// Destination skill root (defaults to ~/.agents/skills)
-    #[arg(long)]
+    #[arg(long, conflicts_with_all = ["agent", "project"])]
     skills_dir: Option<PathBuf>,
+    /// Select the agent skill directory (default Codex)
+    #[arg(long, value_enum)]
+    agent: Option<Agent>,
+    /// Install into the project instead of the home directory
+    #[arg(long)]
+    project: bool,
     /// Apply the exact preview identified by this hash
     #[arg(long, conflicts_with = "yes")]
     approve: Option<String>,
@@ -232,7 +372,198 @@ fn main() {
     }
 }
 
+fn skill_directory(path: Option<&Path>) -> Result<PathBuf> {
+    match path {
+        Some(p) => Ok(p.to_owned()),
+        None => Ok(
+            PathBuf::from(std::env::var_os("HOME").context("HOME not set")?).join(".agents/skills"),
+        ),
+    }
+}
+
+fn current_skills(cli: &Cli) -> Result<Vec<skillpilot::discovery::Skill>> {
+    let cwd = cli
+        .cwd
+        .clone()
+        .unwrap_or(std::env::current_dir()?)
+        .canonicalize()?;
+    let home = std::env::var_os("HOME").map(PathBuf::from);
+    let roots = roots(&cwd, !cli.no_default_roots, &cli.root, home.as_deref())?;
+    let report = discover(&roots)?;
+    for warning in report.warnings {
+        eprintln!("Warning: {warning}");
+    }
+    Ok(report.skills)
+}
+
+fn handle_manager(cli: &Cli) -> Result<bool> {
+    match &cli.command {
+        Command::Ui { skills_dir } => ui::browse(&skill_directory(skills_dir.as_deref())?)?,
+        Command::Profile {
+            command: ProfileCommand::Export { preset, output },
+        } => {
+            profiles::export(preset, output)?;
+            print_json(&serde_json::json!({"exported": output}))?;
+        }
+        Command::Profile {
+            command:
+                ProfileCommand::Apply {
+                    file,
+                    skills_dir,
+                    yes,
+                    approve,
+                },
+        } => {
+            print_json(&profiles::apply(
+                file,
+                &skill_directory(skills_dir.as_deref())?,
+                approve.as_deref(),
+                *yes,
+            )?)?;
+        }
+        Command::Dashboard {
+            measurements,
+            output,
+        } => {
+            dashboard::write(measurements.as_deref(), output)?;
+            print_json(&serde_json::json!({"dashboard": output}))?;
+        }
+        Command::Marketplace {
+            command: MarketplaceCommand::List { query },
+        } => print_json(&marketplace::search(query)?)?,
+        Command::Marketplace {
+            command:
+                MarketplaceCommand::Submit {
+                    repository,
+                    path,
+                    reference,
+                },
+        } => {
+            print_json(
+                &serde_json::json!({"submission_url": marketplace::submission(repository, path, reference)?}),
+            )?;
+        }
+        Command::Marketplace {
+            command: MarketplaceCommand::Install(options),
+        } => {
+            let listing = marketplace::listing(&options.alias)?;
+            print_json(&sources::manage(
+                &listing.source,
+                &skill_directory(options.skills_dir.as_deref())?,
+                options.approve.as_deref(),
+            )?)?;
+        }
+        Command::Skills {
+            command: SkillsCommand::CheckBundles { selection },
+        } => {
+            print_json(&sources::check_bundles(Some(selection))?)?;
+        }
+        Command::Skills {
+            command: SkillsCommand::Evaluate { cases },
+        } => {
+            let cwd = cli.cwd.clone().unwrap_or(std::env::current_dir()?);
+            print_json(&manager::evaluate(cases, &cwd, &current_skills(cli)?)?)?;
+        }
+        Command::Skills {
+            command: SkillsCommand::Detect,
+        } => {
+            print_json(&manager::detect(
+                &cli.cwd.clone().unwrap_or(std::env::current_dir()?),
+            )?)?;
+        }
+        Command::Skills {
+            command: SkillsCommand::Recommend { prompt },
+        } => {
+            let cwd = cli.cwd.clone().unwrap_or(std::env::current_dir()?);
+            print_json(&manager::recommend(
+                &prompt.join(" "),
+                &cwd,
+                &current_skills(cli)?,
+            )?)?;
+        }
+        Command::Skills {
+            command: SkillsCommand::Doctor { relations },
+        } => {
+            let relations = adapters::load_relations(relations.as_deref())?;
+            print_json(
+                &serde_json::json!({"conflicts": manager::conflicts(&current_skills(cli)?, &relations)?,
+                "note": "Declared conflicts and duplicate names are detected. Review semantic conflicts manually."}),
+            )?;
+        }
+        Command::Sources {
+            command: SourcesCommand::List { state_dir },
+        } => {
+            print_json(&sources::load(&sources::state_dir(state_dir.as_deref())?)?)?;
+        }
+        Command::Sources {
+            command:
+                SourcesCommand::Add {
+                    alias,
+                    repository,
+                    path,
+                    reference,
+                    state_dir,
+                    yes,
+                },
+        } => {
+            let source = sources::Source {
+                alias: alias.clone(),
+                repository: repository.clone(),
+                path: path.clone(),
+                reference: reference.clone(),
+            };
+            sources::validate(&source)?;
+            let dir = sources::state_dir(state_dir.as_deref())?;
+            print_json(
+                &serde_json::json!({"source": source, "settings": dir.join("sources.json"), "applied": yes}),
+            )?;
+            if *yes {
+                sources::add(&dir, source)?;
+            }
+        }
+        Command::Skills {
+            command:
+                SkillsCommand::Check(options)
+                | SkillsCommand::Fetch(options)
+                | SkillsCommand::Update(options),
+        } => {
+            let source = sources::get(
+                &sources::state_dir(options.state_dir.as_deref())?,
+                &options.alias,
+            )?;
+            let root = skill_directory(options.skills_dir.as_deref())?;
+            let checking = matches!(
+                &cli.command,
+                Command::Skills {
+                    command: SkillsCommand::Check(_)
+                }
+            );
+            let updating = matches!(
+                &cli.command,
+                Command::Skills {
+                    command: SkillsCommand::Update(_)
+                }
+            );
+            anyhow::ensure!(!checking || options.approve.is_none(), "check is read-only");
+            if updating && options.approve.is_some() {
+                let preview = sources::manage(&source, &root, None)?;
+                anyhow::ensure!(
+                    preview.status == "update available",
+                    "no managed update available"
+                );
+            }
+            let report = sources::manage(&source, &root, options.approve.as_deref())?;
+            print_json(&report)?;
+        }
+        _ => return Ok(false),
+    }
+    Ok(true)
+}
+
 fn run(cli: Cli) -> Result<()> {
+    if handle_manager(&cli)? {
+        return Ok(());
+    }
     if let Command::Demo { prompt } = &cli.command {
         let report = demo_route(prompt)?;
         if cli.json {
@@ -346,10 +677,20 @@ fn run(cli: Cli) -> Result<()> {
         };
         let dir = match &options.skills_dir {
             Some(path) => path.clone(),
-            None => PathBuf::from(
-                std::env::var_os("HOME").context("HOME is not set; use --skills-dir")?,
-            )
-            .join(".agents/skills"),
+            None => {
+                let base = if options.project {
+                    cli.cwd.clone().unwrap_or(std::env::current_dir()?)
+                } else {
+                    PathBuf::from(
+                        std::env::var_os("HOME").context("HOME is not set; use --skills-dir")?,
+                    )
+                };
+                let relative = match options.agent.unwrap_or(Agent::Codex) {
+                    Agent::Codex => ".agents/skills",
+                    Agent::Claude => ".claude/skills",
+                };
+                base.join(relative)
+            }
         };
         let plan = bundles::plan(action, &options.selection, &dir)?;
         if options.yes {
@@ -484,7 +825,15 @@ fn run(cli: Cli) -> Result<()> {
         Command::Skills { command } => {
             let registry = Registry::read_only(&db)?;
             match command {
-                SkillsCommand::Packs
+                SkillsCommand::Detect
+                | SkillsCommand::CheckBundles { .. }
+                | SkillsCommand::Evaluate { .. }
+                | SkillsCommand::Recommend { .. }
+                | SkillsCommand::Doctor { .. }
+                | SkillsCommand::Check(_)
+                | SkillsCommand::Fetch(_)
+                | SkillsCommand::Update(_)
+                | SkillsCommand::Packs
                 | SkillsCommand::Presets
                 | SkillsCommand::Install(_)
                 | SkillsCommand::Uninstall(_) => {
@@ -589,7 +938,12 @@ fn run(cli: Cli) -> Result<()> {
                 println!("Removed {count} runs.");
             }
         }
-        Command::Benchmark { .. }
+        Command::Sources { .. }
+        | Command::Ui { .. }
+        | Command::Profile { .. }
+        | Command::Dashboard { .. }
+        | Command::Marketplace { .. }
+        | Command::Benchmark { .. }
         | Command::Mcp { .. }
         | Command::Hook { .. }
         | Command::Install(_)

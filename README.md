@@ -54,14 +54,27 @@ The bundled packs require PilotSkill 0.1.0-beta.2 or newer. Existing beta 1 inst
 
 ### Project presets
 
-The source version also includes curated project presets. List them with `pilotskill skills presets`. Preview or install a preset with
+PilotSkill includes curated project presets. List them with `pilotskill skills presets`. Preview or install a preset with
 
 ```sh
 pilotskill skills install web-dev
 pilotskill skills install web-dev --yes
 ```
 
-Other presets include `rust-dev`, `security-review`, `docs-writing`, `lean-dev` and `product-planning`. Add `--skills-dir .agents/skills` to install inside a project. Presets require a build newer than beta 2.
+Other presets include `rust-dev`, `security-review`, `docs-writing`, `lean-dev` and `product-planning`. Add `--skills-dir .agents/skills` to install inside a project. Presets are available in beta 3 and newer.
+
+## Intelligent Skill Manager
+
+Discover project technologies, get explained recommendations, check skill health and browse the catalog interactively.
+
+```sh
+pilotskill skills detect
+pilotskill skills recommend "Diagnose the bug and write regression tests"
+pilotskill skills doctor
+pilotskill ui
+```
+
+Beta 3 adds trusted GitHub sources with reviewed update previews, pinned team profiles, user-labeled routing evaluation, HTML reports and a maintainer-reviewed marketplace. Skill installation supports Codex and Claude directory targets. See the [complete manager guide](docs/MANAGER.md) for commands, limitations and the submission process.
 
 ## What you get
 
