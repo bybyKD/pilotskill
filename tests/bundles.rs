@@ -211,3 +211,46 @@ fn symlinks_are_not_followed() {
     ]));
     assert_eq!(fs::read_dir(outside).unwrap().count(), 0);
 }
+
+#[test]
+fn presets_are_valid_and_install_only_their_skills() {
+    let temp = TempDir::new().unwrap();
+    let root = temp.path().join("project-skills");
+    let catalog = success_json(run(&["--json", "skills", "packs"]));
+    let presets = success_json(run(&["--json", "skills", "presets"]));
+    let mut names = BTreeSet::new();
+    for preset in presets.as_array().unwrap() {
+        assert!(names.insert(preset["name"].as_str().unwrap()));
+        let skills = preset["skills"].as_array().unwrap();
+        assert!(!skills.is_empty());
+        for skill in skills {
+            assert!(
+                catalog
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .any(|s| s["name"] == *skill)
+            );
+        }
+    }
+    let plan = success_json(run(&[
+        "skills",
+        "install",
+        "web-dev",
+        "--skills-dir",
+        root.to_str().unwrap(),
+        "--yes",
+    ]));
+    assert_eq!(plan["entries"].as_array().unwrap().len(), 6);
+    assert!(root.join("playwright/SKILL.md").is_file());
+    assert!(!root.join("pdf").exists());
+    success_json(run(&[
+        "skills",
+        "uninstall",
+        "web-dev",
+        "--skills-dir",
+        root.to_str().unwrap(),
+        "--yes",
+    ]));
+    assert!(!root.join("playwright").exists());
+}

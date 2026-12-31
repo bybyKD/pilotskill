@@ -180,6 +180,8 @@ enum SkillsCommand {
     Audit,
     /// List bundled skill packs and their upstream licenses
     Packs,
+    /// List curated combinations for common project types
+    Presets,
     /// Preview or install a bundled pack or skill
     Install(BundleOptions),
     /// Preview or remove unchanged PilotSkill-managed bundled skills
@@ -188,7 +190,7 @@ enum SkillsCommand {
 
 #[derive(Args)]
 struct BundleOptions {
-    /// Pack name, skill name, or all
+    /// Pack name, preset name, skill name, or all
     selection: String,
     /// Destination skill root (defaults to ~/.agents/skills)
     #[arg(long)]
@@ -305,6 +307,27 @@ fn run(cli: Cli) -> Result<()> {
             );
         }
         println!("Use `pilotskill skills install <pack|skill|all>` to preview.");
+        return Ok(());
+    }
+    if matches!(
+        &cli.command,
+        Command::Skills {
+            command: SkillsCommand::Presets
+        }
+    ) {
+        let presets = bundles::presets();
+        if cli.json {
+            return print_json(&presets);
+        }
+        for preset in presets {
+            println!(
+                "{} — {}\n  {}",
+                preset.name,
+                preset.description,
+                preset.skills.join(", ")
+            );
+        }
+        println!("Use `pilotskill skills install <preset>` to preview.");
         return Ok(());
     }
     if let Command::Skills {
@@ -461,7 +484,10 @@ fn run(cli: Cli) -> Result<()> {
         Command::Skills { command } => {
             let registry = Registry::read_only(&db)?;
             match command {
-                SkillsCommand::Packs | SkillsCommand::Install(_) | SkillsCommand::Uninstall(_) => {
+                SkillsCommand::Packs
+                | SkillsCommand::Presets
+                | SkillsCommand::Install(_)
+                | SkillsCommand::Uninstall(_) => {
                     unreachable!("bundle commands handled before registry access")
                 }
                 SkillsCommand::List => {

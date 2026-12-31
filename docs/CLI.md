@@ -9,8 +9,9 @@ These are the intended management commands. `scan`, `search` and `doctor` were i
 | `pilotskill install` | Preview the integration changes, then apply only after explicit approval | 4 |
 | `pilotskill status` | Show registry health, integration state and installed version | 4 |
 | `pilotskill doctor` | Check registry health and skill roots, later integration health | 1, expanded in 4 |
+| `pilotskill skills presets` | List curated project skill combinations | Source after beta 2 |
 | `pilotskill skills packs` | List bundled skills, packs and licenses | Beta |
-| `pilotskill skills install <pack, skill, or all>` | Preview bundled skill installation; add `--yes` or `--approve HASH` to apply | Beta |
+| `pilotskill skills install <pack, skill, or all>` | Preview bundled skill or preset installation; add `--yes` or `--approve HASH` to apply | Beta |
 | `pilotskill skills uninstall <pack, skill, or all>` | Preview removal of unchanged bundled skills | Beta |
 | `pilotskill skills list` | List indexed skills with scope and paths | 2 |
 | `pilotskill skills audit` | Report duplicate names, invalid metadata and other static findings | 2 |

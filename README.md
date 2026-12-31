@@ -52,6 +52,17 @@ Available packs are `essential`, `engineering`, `efficiency`, `documentation`, `
 
 The bundled packs require PilotSkill 0.1.0-beta.2 or newer. Existing beta 1 installations can download the new binary from GitHub Releases. The one-line installer preserves an existing different binary, so move it aside first if upgrading.
 
+### Project presets
+
+The source version also includes curated project presets. List them with `pilotskill skills presets`. Preview or install a preset with
+
+```sh
+pilotskill skills install web-dev
+pilotskill skills install web-dev --yes
+```
+
+Other presets include `rust-dev`, `security-review`, `docs-writing`, `lean-dev` and `product-planning`. Add `--skills-dir .agents/skills` to install inside a project. Presets require a build newer than beta 2.
+
 ## What you get
 
 - A Rust CLI with local SQLite search and deterministic skill recommendations.

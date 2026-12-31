@@ -164,14 +164,104 @@ fn matches(path: &Path, files: &BTreeMap<String, Vec<u8>>) -> Result<bool> {
     Ok(inspect_dir(path, path, files, &mut seen).is_ok() && seen.len() == files.len())
 }
 
+#[derive(Debug, Serialize)]
+pub struct Preset {
+    pub name: &'static str,
+    pub description: &'static str,
+    pub skills: &'static [&'static str],
+}
+
+pub fn presets() -> Vec<Preset> {
+    vec![
+        Preset {
+            name: "rust-dev",
+            description: "Rust implementation, debugging, testing and review",
+            skills: &[
+                "tdd",
+                "diagnosing-bugs",
+                "code-review",
+                "codebase-design",
+                "domain-modeling",
+                "cli-creator",
+            ],
+        },
+        Preset {
+            name: "web-dev",
+            description: "Web implementation, browser checks and security",
+            skills: &[
+                "tdd",
+                "diagnosing-bugs",
+                "code-review",
+                "prototype",
+                "playwright",
+                "security-best-practices",
+            ],
+        },
+        Preset {
+            name: "security-review",
+            description: "Security reviews and threat modeling",
+            skills: &[
+                "security-best-practices",
+                "security-threat-model",
+                "code-review",
+            ],
+        },
+        Preset {
+            name: "docs-writing",
+            description: "Agent documentation, PDFs and research",
+            skills: &["writing-for-agents", "pdf", "research", "to-spec"],
+        },
+        Preset {
+            name: "lean-dev",
+            description: "Lean implementation and review",
+            skills: &[
+                "ponytail",
+                "ponytail-audit",
+                "ponytail-review",
+                "tdd",
+                "code-review",
+            ],
+        },
+        Preset {
+            name: "product-planning",
+            description: "Explore requirements and break down work",
+            skills: &[
+                "grilling",
+                "grill-with-docs",
+                "to-spec",
+                "to-tickets",
+                "domain-modeling",
+            ],
+        },
+    ]
+}
+
 fn selection(name: &str) -> Result<Vec<Skill>> {
-    let skills: Vec<_> = catalog()?
+    let catalog = catalog()?;
+    let preset = presets().into_iter().find(|p| p.name == name);
+    if let Some(preset) = &preset {
+        ensure!(
+            preset
+                .skills
+                .iter()
+                .all(|name| catalog.iter().any(|s| s.name == *name)),
+            "invalid bundled preset"
+        );
+    }
+    let skills: Vec<_> = catalog
         .into_iter()
-        .filter(|s| name == "all" || s.pack == name || s.name == name)
+        .filter(|s| {
+            name == "all"
+                || s.pack == name
+                || s.name == name
+                || preset
+                    .as_ref()
+                    .is_some_and(|p| p.skills.contains(&s.name.as_str()))
+        })
         .collect();
     ensure!(
         !skills.is_empty(),
-        "unknown skill or pack: {name}; run pilotskill skills packs"
+        "unknown skill, pack or preset: {name}; run pilotskill skills packs or pilotskill skills presets"
     );
     Ok(skills)
 }

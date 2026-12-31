@@ -14,7 +14,7 @@ pilotskill skills uninstall essential
 pilotskill skills uninstall essential --yes
 ```
 
-Without `--yes`, install and uninstall only show a plan. For a separate approval step, pass the plan’s `approval` value with `--approve HASH`. Use `--skills-dir PATH` to select a different destination. The default is `~/.agents/skills`. Install a single skill with its name in place of a pack.
+Without `--yes`, install and uninstall only show a plan. For a separate approval step, pass the plan’s `approval` value with `--approve HASH`. Use `--skills-dir PATH` to select a different destination. The default is `~/.agents/skills`. Install a single skill with its name in place of a pack. Source builds after beta 2 also support project presets. List them with `pilotskill skills presets` and install one with `pilotskill skills install web-dev --yes`.
 
 Existing or modified directories are skipped. Uninstall removes only an unchanged copy with matching PilotSkill provenance. Restart Codex if it does not discover new skills immediately. Scan updates PilotSkill’s local registry. Installing skills does not configure Codex hooks or run their scripts.
 
