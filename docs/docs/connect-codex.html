@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review and approve optional MCP and hook integration safely.">
+  <meta property="og:title" content="Connect Codex · PilotSkill Docs">
+  <meta property="og:description" content="Review and approve optional MCP and hook integration safely.">
+  <link rel="canonical" href="https://bybykd.github.io/pilotskill/docs/connect-codex.html">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script src="../site.js" defer></script>
+  <script src="../search-index.js" defer></script>
+  <script src="../site-search.js" defer></script>
+  <title>Connect Codex · PilotSkill Docs</title>
+</head>
+<body class="docs-body">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+  <nav class="nav shell" aria-label="Main navigation">
+    <a class="brand" href="../index.html"><img src="../mark.svg" width="35" height="37" alt="">PilotSkill</a>
+    <div class="nav-links">
+      <a class="nav-detail" href="../index.html#how">How it works</a>
+      <a href="../docs/index.html" aria-current="page">Docs</a>
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+        <span>Search</span><kbd>⌘ K</kbd>
+      </button>
+      <a class="github" href="https://github.com/bybyKD/pilotskill">GitHub <span aria-hidden="true">↗</span></a>
+      <button class="theme" type="button" aria-label="Switch color theme" title="Switch color theme">◐</button>
+    </div>
+  </nav>
+</header>
+
+  <div class="docs-layout">
+    <aside class="docs-sidebar" aria-label="Documentation navigation"><nav class="guide-nav" aria-label="Guides"><div><p>Introduction</p><a href="index.html">Quick start</a><a href="overview.html">What is PilotSkill?</a><a href="install.html">Installation</a></div><div><p>Guides</p><a href="discovery.html">Discover skills</a><a href="routing.html">Route a task</a><a href="connect-codex.html" aria-current="page">Connect Codex</a><a href="token-tools.html">RTK and Ponytail</a><a href="troubleshooting.html">Troubleshooting</a></div><div><p>Reference</p><a href="cli.html">CLI reference</a><a href="privacy.html">Privacy and safety</a><a href="benchmarks.html">Benchmarks</a></div></nav></aside>
+    <main id="content" class="docs-content">
+      <details class="mobile-docs"><summary>Browse documentation</summary><nav class="guide-nav" aria-label="Guides"><div><p>Introduction</p><a href="index.html">Quick start</a><a href="overview.html">What is PilotSkill?</a><a href="install.html">Installation</a></div><div><p>Guides</p><a href="discovery.html">Discover skills</a><a href="routing.html">Route a task</a><a href="connect-codex.html" aria-current="page">Connect Codex</a><a href="token-tools.html">RTK and Ponytail</a><a href="troubleshooting.html">Troubleshooting</a></div><div><p>Reference</p><a href="cli.html">CLI reference</a><a href="privacy.html">Privacy and safety</a><a href="benchmarks.html">Benchmarks</a></div></nav></details>
+      <div class="breadcrumb"><a href="../index.html">PilotSkill</a><span>/</span><a href="index.html">Docs</a><span>/</span>Guides</div>
+      <p class="kicker">Guides</p>
+      <h1>Connect Codex</h1>
+      <p class="docs-lead">Review and approve optional MCP and hook integration safely.</p>
+      <article class="prose"><h2 id="before-connecting">Before connecting <a class="anchor" href="#before-connecting" aria-label="Link to Before connecting">#</a></h2>
+<p>The one-line installer adds only the executable. The optional integration changes Codex configuration and requires a separate reviewed approval.</p>
+<p>Scan the project you want advice for first</p>
+<div class="code-block"><div class="code-head"><span>sh</span><button type="button" data-code-copy>Copy</button></div><pre><code>cd /path/to/project
+pilotskill scan</code></pre><span class="code-status" role="status"></span></div>
+<h2 id="preview-the-plan">Preview the plan <a class="anchor" href="#preview-the-plan" aria-label="Link to Preview the plan">#</a></h2>
+<div class="code-block"><div class="code-head"><span>sh</span><button type="button" data-code-copy>Copy</button></div><pre><code>pilotskill install</code></pre><span class="code-status" role="status"></span></div>
+<p>The preview shows the resolved paths, owned changes and an approval hash. Review the plan before applying it. Existing unrelated settings and hooks are preserved.</p>
+<aside class="callout warning"><strong>Before you continue</strong><p>Applying the plan changes your Codex configuration. Review the paths and changes shown in the preview before using the approval hash.</p></aside>
+<h2 id="apply-the-reviewed-plan">Apply the reviewed plan <a class="anchor" href="#apply-the-reviewed-plan" aria-label="Link to Apply the reviewed plan">#</a></h2>
+<p>Replace the placeholder with the hash from your own preview</p>
+<div class="code-block"><div class="code-head"><span>sh</span><button type="button" data-code-copy>Copy</button></div><pre><code>pilotskill install --approve HASH_FROM_REVIEWED_PREVIEW
+pilotskill status</code></pre><span class="code-status" role="status"></span></div>
+<p>If relevant files changed, request a new preview. The installer manages the <code>skillpilot</code> MCP entry, a prompt hook and a marked instruction block for compatibility with existing installations.</p>
+<h2 id="review-hook-trust">Review hook trust <a class="anchor" href="#review-hook-trust" aria-label="Link to Review hook trust">#</a></h2>
+<p>Codex requires review of non-managed hooks. Open <code>/hooks</code> in Codex, inspect the hook and trust it only if you approve. Restart the session if needed. PilotSkill does not trust hooks on your behalf.</p>
+<h2 id="verify-the-scope">Verify the scope <a class="anchor" href="#verify-the-scope" aria-label="Link to Verify the scope">#</a></h2>
+<p>Hooks use the last scanned scope. Scan each working directory before expecting advice. The MCP server uses its startup working directory unless <code>--cwd</code> is supplied.</p>
+<h2 id="undo-changes">Undo changes <a class="anchor" href="#undo-changes" aria-label="Link to Undo changes">#</a></h2>
+<div class="code-block"><div class="code-head"><span>sh</span><button type="button" data-code-copy>Copy</button></div><pre><code>pilotskill rollback
+pilotskill uninstall</code></pre><span class="code-status" role="status"></span></div>
+<p>Both commands preview first. Use the approval hash from the reviewed plan to apply the desired operation. Backups can contain sensitive configuration and are retained for recovery.</p>
+<p>Read the full <a href="https://github.com/bybyKD/pilotskill/blob/main/docs/INSTALLATION.md">installation and rollback guide</a> for conflict handling and storage details.</p></article>
+      <nav class="page-nav" aria-label="Adjacent guides"><a href="routing.html"><span>Previous</span><strong>Route a task</strong></a><a href="token-tools.html"><span>Next</span><strong>RTK and Ponytail</strong></a></nav>
+    </main>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><nav><a href="#before-connecting">Before connecting</a><a href="#preview-the-plan">Preview the plan</a><a href="#apply-the-reviewed-plan">Apply the reviewed plan</a><a href="#review-hook-trust">Review hook trust</a><a href="#verify-the-scope">Verify the scope</a><a href="#undo-changes">Undo changes</a></nav></aside>
+  </div>
+  <footer><div class="shell footer-inner"><span>PilotSkill / MIT license</span><div><a href="../index.html">Home</a><a href="https://github.com/bybyKD/pilotskill">GitHub ↗</a></div></div></footer>
+  <dialog class="search-dialog" aria-labelledby="search-title">
+  <div class="search-box">
+    <div class="search-heading"><h2 id="search-title">Search documentation</h2><button type="button" class="search-close" aria-label="Close search">Esc</button></div>
+    <label class="sr-only" for="search-input">Search documentation</label>
+    <input id="search-input" type="search" placeholder="Search guides, commands, and topics…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="search-results">
+    <p class="search-label" aria-live="polite"></p>
+    <div id="search-results" role="listbox" aria-label="Documentation results"></div>
+    <p class="search-hint">↑ ↓ to navigate <span>·</span> Enter to open <span>·</span> Esc to close</p>
+  </div>
+</dialog>
+
+</body>
+</html>

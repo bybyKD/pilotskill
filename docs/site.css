@@ -12,7 +12,7 @@
   --button-ink:#182010; --hero:#e4e9d5;
 }
 * { box-sizing:border-box; }
-html { scroll-behavior:smooth; scroll-padding-top:20px; }
+html { scroll-behavior:smooth; scroll-padding-top:90px; }
 body { margin:0; background:var(--bg); color:var(--text); font-size:16px; line-height:1.55; }
 a { color:inherit; text-decoration:none; }
 button { font:inherit; cursor:pointer; }

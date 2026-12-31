@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Resolve common installation, discovery and integration issues.">
+  <meta property="og:title" content="Troubleshooting · PilotSkill Docs">
+  <meta property="og:description" content="Resolve common installation, discovery and integration issues.">
+  <link rel="canonical" href="https://bybykd.github.io/pilotskill/docs/troubleshooting.html">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script src="../site.js" defer></script>
+  <script src="../search-index.js" defer></script>
+  <script src="../site-search.js" defer></script>
+  <title>Troubleshooting · PilotSkill Docs</title>
+</head>
+<body class="docs-body">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+  <nav class="nav shell" aria-label="Main navigation">
+    <a class="brand" href="../index.html"><img src="../mark.svg" width="35" height="37" alt="">PilotSkill</a>
+    <div class="nav-links">
+      <a class="nav-detail" href="../index.html#how">How it works</a>
+      <a href="../docs/index.html" aria-current="page">Docs</a>
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+        <span>Search</span><kbd>⌘ K</kbd>
+      </button>
+      <a class="github" href="https://github.com/bybyKD/pilotskill">GitHub <span aria-hidden="true">↗</span></a>
+      <button class="theme" type="button" aria-label="Switch color theme" title="Switch color theme">◐</button>
+    </div>
+  </nav>
+</header>
+
+  <div class="docs-layout">
+    <aside class="docs-sidebar" aria-label="Documentation navigation"><nav class="guide-nav" aria-label="Guides"><div><p>Introduction</p><a href="index.html">Quick start</a><a href="overview.html">What is PilotSkill?</a><a href="install.html">Installation</a></div><div><p>Guides</p><a href="discovery.html">Discover skills</a><a href="routing.html">Route a task</a><a href="connect-codex.html">Connect Codex</a><a href="token-tools.html">RTK and Ponytail</a><a href="troubleshooting.html" aria-current="page">Troubleshooting</a></div><div><p>Reference</p><a href="cli.html">CLI reference</a><a href="privacy.html">Privacy and safety</a><a href="benchmarks.html">Benchmarks</a></div></nav></aside>
+    <main id="content" class="docs-content">
+      <details class="mobile-docs"><summary>Browse documentation</summary><nav class="guide-nav" aria-label="Guides"><div><p>Introduction</p><a href="index.html">Quick start</a><a href="overview.html">What is PilotSkill?</a><a href="install.html">Installation</a></div><div><p>Guides</p><a href="discovery.html">Discover skills</a><a href="routing.html">Route a task</a><a href="connect-codex.html">Connect Codex</a><a href="token-tools.html">RTK and Ponytail</a><a href="troubleshooting.html" aria-current="page">Troubleshooting</a></div><div><p>Reference</p><a href="cli.html">CLI reference</a><a href="privacy.html">Privacy and safety</a><a href="benchmarks.html">Benchmarks</a></div></nav></details>
+      <div class="breadcrumb"><a href="../index.html">PilotSkill</a><span>/</span><a href="index.html">Docs</a><span>/</span>Guides</div>
+      <p class="kicker">Guides</p>
+      <h1>Troubleshooting</h1>
+      <p class="docs-lead">Resolve common installation, discovery and integration issues.</p>
+      <article class="prose"><h2 id="the-command-is-not-found">The command is not found <a class="anchor" href="#the-command-is-not-found" aria-label="Link to The command is not found">#</a></h2>
+<p>Check whether the binary exists and whether its directory is on your PATH</p>
+<div class="code-block"><div class="code-head"><span>sh</span><button type="button" data-code-copy>Copy</button></div><pre><code>&quot;$HOME/.local/bin/pilotskill&quot; --version
+export PATH=&quot;$HOME/.local/bin:$PATH&quot;
+pilotskill --version</code></pre><span class="code-status" role="status"></span></div>
+<p>The one-line installer leaves your shell configuration unchanged.</p>
+<h2 id="no-skills-are-recommended">No skills are recommended <a class="anchor" href="#no-skills-are-recommended" aria-label="Link to No skills are recommended">#</a></h2>
+<p>Confirm the working directory and skill roots</p>
+<div class="code-block"><div class="code-head"><span>sh</span><button type="button" data-code-copy>Copy</button></div><pre><code>pilotskill doctor
+pilotskill preview &quot;Review this code&quot;
+pilotskill skills audit</code></pre><span class="code-status" role="status"></span></div>
+<p>If you use the indexed route, run <code>scan</code> again in the same scope. An explanatory question or a simple task may correctly produce no recommendation.</p>
+<h2 id="a-skill-is-missing">A skill is missing <a class="anchor" href="#a-skill-is-missing" aria-label="Link to A skill is missing">#</a></h2>
+<p>Check that the file is named <code>SKILL.md</code> and has valid frontmatter with a name and description. Plugin cache directories are not searched by default. Add a trusted root explicitly if needed.</p>
+<h2 id="installation-refuses-to-overwrite-a-file">Installation refuses to overwrite a file <a class="anchor" href="#installation-refuses-to-overwrite-a-file" aria-label="Link to Installation refuses to overwrite a file">#</a></h2>
+<p>The one-line installer preserves an existing different file or symbolic link at <code>~/.local/bin/pilotskill</code>. Inspect the existing path before moving it. A checksum mismatch stops the install before the destination is created.</p>
+<h2 id="codex-does-not-show-advice">Codex does not show advice <a class="anchor" href="#codex-does-not-show-advice" aria-label="Link to Codex does not show advice">#</a></h2>
+<p>Check <code>pilotskill status</code>, confirm the project was scanned and review hook trust in Codex. A recommendation does not prove Codex loaded a skill.</p>
+<h2 id="report-a-problem">Report a problem <a class="anchor" href="#report-a-problem" aria-label="Link to Report a problem">#</a></h2>
+<p>Open a <a href="https://github.com/bybyKD/pilotskill/issues">GitHub issue</a> with the command, platform, version and a minimal synthetic example. Remove private paths, prompts and credentials.</p></article>
+      <nav class="page-nav" aria-label="Adjacent guides"><a href="token-tools.html"><span>Previous</span><strong>RTK and Ponytail</strong></a><a href="cli.html"><span>Next</span><strong>CLI reference</strong></a></nav>
+    </main>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><nav><a href="#the-command-is-not-found">The command is not found</a><a href="#no-skills-are-recommended">No skills are recommended</a><a href="#a-skill-is-missing">A skill is missing</a><a href="#installation-refuses-to-overwrite-a-file">Installation refuses to overwrite a file</a><a href="#codex-does-not-show-advice">Codex does not show advice</a><a href="#report-a-problem">Report a problem</a></nav></aside>
+  </div>
+  <footer><div class="shell footer-inner"><span>PilotSkill / MIT license</span><div><a href="../index.html">Home</a><a href="https://github.com/bybyKD/pilotskill">GitHub ↗</a></div></div></footer>
+  <dialog class="search-dialog" aria-labelledby="search-title">
+  <div class="search-box">
+    <div class="search-heading"><h2 id="search-title">Search documentation</h2><button type="button" class="search-close" aria-label="Close search">Esc</button></div>
+    <label class="sr-only" for="search-input">Search documentation</label>
+    <input id="search-input" type="search" placeholder="Search guides, commands, and topics…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="search-results">
+    <p class="search-label" aria-live="polite"></p>
+    <div id="search-results" role="listbox" aria-label="Documentation results"></div>
+    <p class="search-hint">↑ ↓ to navigate <span>·</span> Enter to open <span>·</span> Esc to close</p>
+  </div>
+</dialog>
+
+</body>
+</html>

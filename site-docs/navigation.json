@@ -1,0 +1,13 @@
+[
+  {"slug":"index","group":"Introduction","title":"Quick start","description":"Install PilotSkill and run your first local skill preview.","keywords":"getting started setup install first command"},
+  {"slug":"overview","group":"Introduction","title":"What is PilotSkill?","description":"Understand the problem, the workflow and the limits of skill recommendations.","keywords":"overview automatic picker orchestrator architecture"},
+  {"slug":"install","group":"Introduction","title":"Installation","description":"Choose a supported download, verify it and make the CLI available.","keywords":"one line curl binary mac linux rust path"},
+  {"slug":"discovery","group":"Guides","title":"Discover skills","description":"Explore skill roots, scan a project and manage the local registry.","keywords":"scan search roots database audit"},
+  {"slug":"routing","group":"Guides","title":"Route a task","description":"Understand recommendations, budgets and reviewed relationships.","keywords":"route routing ranking selection prompt tokens"},
+  {"slug":"connect-codex","group":"Guides","title":"Connect Codex","description":"Review and approve optional MCP and hook integration safely.","keywords":"install approval hooks mcp rollback uninstall"},
+  {"slug":"token-tools","group":"Guides","title":"RTK and Ponytail","description":"See how token tools are recognized and what the pilot measured.","keywords":"rtk ponytail tokens savings benchmark"},
+  {"slug":"troubleshooting","group":"Guides","title":"Troubleshooting","description":"Resolve common installation, discovery and integration issues.","keywords":"errors help doctor missing fix"},
+  {"slug":"cli","group":"Reference","title":"CLI reference","description":"Look up commands, options and machine-readable output.","keywords":"commands flags json options"},
+  {"slug":"privacy","group":"Reference","title":"Privacy and safety","description":"Review local data, trust boundaries and configuration changes.","keywords":"security evidence backup privacy"},
+  {"slug":"benchmarks","group":"Reference","title":"Benchmarks","description":"Read the offline results, methods and limitations.","keywords":"performance accuracy evaluation tokens results"}
+]

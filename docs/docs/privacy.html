@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review local data, trust boundaries and configuration changes.">
+  <meta property="og:title" content="Privacy and safety · PilotSkill Docs">
+  <meta property="og:description" content="Review local data, trust boundaries and configuration changes.">
+  <link rel="canonical" href="https://bybykd.github.io/pilotskill/docs/privacy.html">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script src="../site.js" defer></script>
+  <script src="../search-index.js" defer></script>
+  <script src="../site-search.js" defer></script>
+  <title>Privacy and safety · PilotSkill Docs</title>
+</head>
+<body class="docs-body">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+  <nav class="nav shell" aria-label="Main navigation">
+    <a class="brand" href="../index.html"><img src="../mark.svg" width="35" height="37" alt="">PilotSkill</a>
+    <div class="nav-links">
+      <a class="nav-detail" href="../index.html#how">How it works</a>
+      <a href="../docs/index.html" aria-current="page">Docs</a>
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+        <span>Search</span><kbd>⌘ K</kbd>
+      </button>
+      <a class="github" href="https://github.com/bybyKD/pilotskill">GitHub <span aria-hidden="true">↗</span></a>
+      <button class="theme" type="button" aria-label="Switch color theme" title="Switch color theme">◐</button>
+    </div>
+  </nav>
+</header>
+
+  <div class="docs-layout">
+    <aside class="docs-sidebar" aria-label="Documentation navigation"><nav class="guide-nav" aria-label="Guides"><div><p>Introduction</p><a href="index.html">Quick start</a><a href="overview.html">What is PilotSkill?</a><a href="install.html">Installation</a></div><div><p>Guides</p><a href="discovery.html">Discover skills</a><a href="routing.html">Route a task</a><a href="connect-codex.html">Connect Codex</a><a href="token-tools.html">RTK and Ponytail</a><a href="troubleshooting.html">Troubleshooting</a></div><div><p>Reference</p><a href="cli.html">CLI reference</a><a href="privacy.html" aria-current="page">Privacy and safety</a><a href="benchmarks.html">Benchmarks</a></div></nav></aside>
+    <main id="content" class="docs-content">
+      <details class="mobile-docs"><summary>Browse documentation</summary><nav class="guide-nav" aria-label="Guides"><div><p>Introduction</p><a href="index.html">Quick start</a><a href="overview.html">What is PilotSkill?</a><a href="install.html">Installation</a></div><div><p>Guides</p><a href="discovery.html">Discover skills</a><a href="routing.html">Route a task</a><a href="connect-codex.html">Connect Codex</a><a href="token-tools.html">RTK and Ponytail</a><a href="troubleshooting.html">Troubleshooting</a></div><div><p>Reference</p><a href="cli.html">CLI reference</a><a href="privacy.html" aria-current="page">Privacy and safety</a><a href="benchmarks.html">Benchmarks</a></div></nav></details>
+      <div class="breadcrumb"><a href="../index.html">PilotSkill</a><span>/</span><a href="index.html">Docs</a><span>/</span>Reference</div>
+      <p class="kicker">Reference</p>
+      <h1>Privacy and safety</h1>
+      <p class="docs-lead">Review local data, trust boundaries and configuration changes.</p>
+      <article class="prose"><h2 id="local-data">Local data <a class="anchor" href="#local-data" aria-label="Link to Local data">#</a></h2>
+<p>The registry stores skill names, descriptions, paths, scope and file hashes locally. Discovery does not execute skill scripts or send metadata to a service. Preview avoids creating a registry.</p>
+<h2 id="optional-evidence">Optional evidence <a class="anchor" href="#optional-evidence" aria-label="Link to Optional evidence">#</a></h2>
+<p>Recording is opt-in. Evidence is stored locally and is distinct from proof that Codex followed a skill or completed a task. Inspect local summaries with <code>pilotskill stats</code>.</p>
+<div class="code-block"><div class="code-head"><span>sh</span><button type="button" data-code-copy>Copy</button></div><pre><code>pilotskill evidence clear --confirm</code></pre><span class="code-status" role="status"></span></div>
+<p>This permanently removes evidence in the current scope. Review the scope before running it.</p>
+<h2 id="configuration-changes">Configuration changes <a class="anchor" href="#configuration-changes" aria-label="Link to Configuration changes">#</a></h2>
+<p>The one-line installer writes only the binary to <code>~/.local/bin</code>. The separate Codex integration installer previews changes and requires an approval hash. It preserves unrelated settings and retains restricted-permission transaction backups.</p>
+<p>Backups can contain secrets from the original configuration. Review their location before sharing a profile or archive.</p>
+<h2 id="trust-boundaries">Trust boundaries <a class="anchor" href="#trust-boundaries" aria-label="Link to Trust boundaries">#</a></h2>
+<p>Skill metadata and tool output should be treated as untrusted. PilotSkill does not run skill scripts, grant hook trust or guarantee Codex compliance. Optional Codex use is subject to your existing Codex configuration.</p></article>
+      <nav class="page-nav" aria-label="Adjacent guides"><a href="cli.html"><span>Previous</span><strong>CLI reference</strong></a><a href="benchmarks.html"><span>Next</span><strong>Benchmarks</strong></a></nav>
+    </main>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><nav><a href="#local-data">Local data</a><a href="#optional-evidence">Optional evidence</a><a href="#configuration-changes">Configuration changes</a><a href="#trust-boundaries">Trust boundaries</a></nav></aside>
+  </div>
+  <footer><div class="shell footer-inner"><span>PilotSkill / MIT license</span><div><a href="../index.html">Home</a><a href="https://github.com/bybyKD/pilotskill">GitHub ↗</a></div></div></footer>
+  <dialog class="search-dialog" aria-labelledby="search-title">
+  <div class="search-box">
+    <div class="search-heading"><h2 id="search-title">Search documentation</h2><button type="button" class="search-close" aria-label="Close search">Esc</button></div>
+    <label class="sr-only" for="search-input">Search documentation</label>
+    <input id="search-input" type="search" placeholder="Search guides, commands, and topics…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="search-results">
+    <p class="search-label" aria-live="polite"></p>
+    <div id="search-results" role="listbox" aria-label="Documentation results"></div>
+    <p class="search-hint">↑ ↓ to navigate <span>·</span> Enter to open <span>·</span> Esc to close</p>
+  </div>
+</dialog>
+
+</body>
+</html>

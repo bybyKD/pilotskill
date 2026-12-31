@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Understand the problem, the workflow and the limits of skill recommendations.">
+  <meta property="og:title" content="What is PilotSkill? · PilotSkill Docs">
+  <meta property="og:description" content="Understand the problem, the workflow and the limits of skill recommendations.">
+  <link rel="canonical" href="https://bybykd.github.io/pilotskill/docs/overview.html">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script src="../site.js" defer></script>
+  <script src="../search-index.js" defer></script>
+  <script src="../site-search.js" defer></script>
+  <title>What is PilotSkill? · PilotSkill Docs</title>
+</head>
+<body class="docs-body">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+  <nav class="nav shell" aria-label="Main navigation">
+    <a class="brand" href="../index.html"><img src="../mark.svg" width="35" height="37" alt="">PilotSkill</a>
+    <div class="nav-links">
+      <a class="nav-detail" href="../index.html#how">How it works</a>
+      <a href="../docs/index.html" aria-current="page">Docs</a>
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+        <span>Search</span><kbd>⌘ K</kbd>
+      </button>
+      <a class="github" href="https://github.com/bybyKD/pilotskill">GitHub <span aria-hidden="true">↗</span></a>
+      <button class="theme" type="button" aria-label="Switch color theme" title="Switch color theme">◐</button>
+    </div>
+  </nav>
+</header>
+
+  <div class="docs-layout">
+    <aside class="docs-sidebar" aria-label="Documentation navigation"><nav class="guide-nav" aria-label="Guides"><div><p>Introduction</p><a href="index.html">Quick start</a><a href="overview.html" aria-current="page">What is PilotSkill?</a><a href="install.html">Installation</a></div><div><p>Guides</p><a href="discovery.html">Discover skills</a><a href="routing.html">Route a task</a><a href="connect-codex.html">Connect Codex</a><a href="token-tools.html">RTK and Ponytail</a><a href="troubleshooting.html">Troubleshooting</a></div><div><p>Reference</p><a href="cli.html">CLI reference</a><a href="privacy.html">Privacy and safety</a><a href="benchmarks.html">Benchmarks</a></div></nav></aside>
+    <main id="content" class="docs-content">
+      <details class="mobile-docs"><summary>Browse documentation</summary><nav class="guide-nav" aria-label="Guides"><div><p>Introduction</p><a href="index.html">Quick start</a><a href="overview.html" aria-current="page">What is PilotSkill?</a><a href="install.html">Installation</a></div><div><p>Guides</p><a href="discovery.html">Discover skills</a><a href="routing.html">Route a task</a><a href="connect-codex.html">Connect Codex</a><a href="token-tools.html">RTK and Ponytail</a><a href="troubleshooting.html">Troubleshooting</a></div><div><p>Reference</p><a href="cli.html">CLI reference</a><a href="privacy.html">Privacy and safety</a><a href="benchmarks.html">Benchmarks</a></div></nav></details>
+      <div class="breadcrumb"><a href="../index.html">PilotSkill</a><span>/</span><a href="index.html">Docs</a><span>/</span>Introduction</div>
+      <p class="kicker">Introduction</p>
+      <h1>What is PilotSkill?</h1>
+      <p class="docs-lead">Understand the problem, the workflow and the limits of skill recommendations.</p>
+      <article class="prose"><h2 id="the-problem">The problem <a class="anchor" href="#the-problem" aria-label="Link to The problem">#</a></h2>
+<p>A growing skill library makes it harder to remember which workflow fits a task. PilotSkill reads local skill metadata and recommends a small set of relevant skills with reasons.</p>
+<h2 id="what-happens-locally">What happens locally <a class="anchor" href="#what-happens-locally" aria-label="Link to What happens locally">#</a></h2>
+<ul><li>Discovery finds skill files in supported roots.</li><li>Routing uses deterministic rules and reviewed metadata to rank candidates.</li><li>Preview shows advice without creating a registry.</li><li>Optional MCP and hook adapters can provide recommendations to Codex.</li></ul>
+<h2 id="what-pilotskill-cannot-do">What PilotSkill cannot do <a class="anchor" href="#what-pilotskill-cannot-do" aria-label="Link to What PilotSkill cannot do">#</a></h2>
+<p>Codex controls its own skill loading and execution. A recommendation cannot prove that Codex read or followed a skill. PilotSkill does not execute skill scripts or call a model to rank them.</p>
+<h2 id="choose-your-path">Choose your path <a class="anchor" href="#choose-your-path" aria-label="Link to Choose your path">#</a></h2>
+<ul><li>Start with <a href="index.html">Quick start</a> for a first preview.</li><li>Read <a href="routing.html">Routing</a> to understand a decision.</li><li>Read <a href="privacy.html">Privacy and safety</a> before connecting integrations.</li></ul></article>
+      <nav class="page-nav" aria-label="Adjacent guides"><a href="index.html"><span>Previous</span><strong>Quick start</strong></a><a href="install.html"><span>Next</span><strong>Installation</strong></a></nav>
+    </main>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><nav><a href="#the-problem">The problem</a><a href="#what-happens-locally">What happens locally</a><a href="#what-pilotskill-cannot-do">What PilotSkill cannot do</a><a href="#choose-your-path">Choose your path</a></nav></aside>
+  </div>
+  <footer><div class="shell footer-inner"><span>PilotSkill / MIT license</span><div><a href="../index.html">Home</a><a href="https://github.com/bybyKD/pilotskill">GitHub ↗</a></div></div></footer>
+  <dialog class="search-dialog" aria-labelledby="search-title">
+  <div class="search-box">
+    <div class="search-heading"><h2 id="search-title">Search documentation</h2><button type="button" class="search-close" aria-label="Close search">Esc</button></div>
+    <label class="sr-only" for="search-input">Search documentation</label>
+    <input id="search-input" type="search" placeholder="Search guides, commands, and topics…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="search-results">
+    <p class="search-label" aria-live="polite"></p>
+    <div id="search-results" role="listbox" aria-label="Documentation results"></div>
+    <p class="search-hint">↑ ↓ to navigate <span>·</span> Enter to open <span>·</span> Esc to close</p>
+  </div>
+</dialog>
+
+</body>
+</html>

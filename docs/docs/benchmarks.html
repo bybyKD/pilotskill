@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read the offline results, methods and limitations.">
+  <meta property="og:title" content="Benchmarks · PilotSkill Docs">
+  <meta property="og:description" content="Read the offline results, methods and limitations.">
+  <link rel="canonical" href="https://bybykd.github.io/pilotskill/docs/benchmarks.html">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script src="../site.js" defer></script>
+  <script src="../search-index.js" defer></script>
+  <script src="../site-search.js" defer></script>
+  <title>Benchmarks · PilotSkill Docs</title>
+</head>
+<body class="docs-body">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+  <nav class="nav shell" aria-label="Main navigation">
+    <a class="brand" href="../index.html"><img src="../mark.svg" width="35" height="37" alt="">PilotSkill</a>
+    <div class="nav-links">
+      <a class="nav-detail" href="../index.html#how">How it works</a>
+      <a href="../docs/index.html" aria-current="page">Docs</a>
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+        <span>Search</span><kbd>⌘ K</kbd>
+      </button>
+      <a class="github" href="https://github.com/bybyKD/pilotskill">GitHub <span aria-hidden="true">↗</span></a>
+      <button class="theme" type="button" aria-label="Switch color theme" title="Switch color theme">◐</button>
+    </div>
+  </nav>
+</header>
+
+  <div class="docs-layout">
+    <aside class="docs-sidebar" aria-label="Documentation navigation"><nav class="guide-nav" aria-label="Guides"><div><p>Introduction</p><a href="index.html">Quick start</a><a href="overview.html">What is PilotSkill?</a><a href="install.html">Installation</a></div><div><p>Guides</p><a href="discovery.html">Discover skills</a><a href="routing.html">Route a task</a><a href="connect-codex.html">Connect Codex</a><a href="token-tools.html">RTK and Ponytail</a><a href="troubleshooting.html">Troubleshooting</a></div><div><p>Reference</p><a href="cli.html">CLI reference</a><a href="privacy.html">Privacy and safety</a><a href="benchmarks.html" aria-current="page">Benchmarks</a></div></nav></aside>
+    <main id="content" class="docs-content">
+      <details class="mobile-docs"><summary>Browse documentation</summary><nav class="guide-nav" aria-label="Guides"><div><p>Introduction</p><a href="index.html">Quick start</a><a href="overview.html">What is PilotSkill?</a><a href="install.html">Installation</a></div><div><p>Guides</p><a href="discovery.html">Discover skills</a><a href="routing.html">Route a task</a><a href="connect-codex.html">Connect Codex</a><a href="token-tools.html">RTK and Ponytail</a><a href="troubleshooting.html">Troubleshooting</a></div><div><p>Reference</p><a href="cli.html">CLI reference</a><a href="privacy.html">Privacy and safety</a><a href="benchmarks.html" aria-current="page">Benchmarks</a></div></nav></details>
+      <div class="breadcrumb"><a href="../index.html">PilotSkill</a><span>/</span><a href="index.html">Docs</a><span>/</span>Reference</div>
+      <p class="kicker">Reference</p>
+      <h1>Benchmarks</h1>
+      <p class="docs-lead">Read the offline results, methods and limitations.</p>
+      <article class="prose"><h2 id="run-offline-suites">Run offline suites <a class="anchor" href="#run-offline-suites" aria-label="Link to Run offline suites">#</a></h2>
+<div class="code-block"><div class="code-head"><span>sh</span><button type="button" data-code-copy>Copy</button></div><pre><code>pilotskill benchmark --suite all --iterations 20</code></pre><span class="code-status" role="status"></span></div>
+<p>The benchmark uses temporary synthetic catalogs and emits JSON. Choose <code>core</code>, <code>stress</code>, <code>holdout</code> or <code>all</code>. It does not need a model call.</p>
+<h2 id="recorded-routing-results">Recorded routing results <a class="anchor" href="#recorded-routing-results" aria-label="Link to Recorded routing results">#</a></h2>
+<p>The recorded development regression run matched 24 of 24 core cases, 15 of 16 stress cases and 23 of 24 holdout cases. No prohibited recommendations were recorded in those suites.</p>
+<p>These fixtures were authored during development. They provide regression coverage and do not establish accuracy on independent catalogs.</p>
+<h2 id="context-measurements">Context measurements <a class="anchor" href="#context-measurements" aria-label="Link to Context measurements">#</a></h2>
+<p>Four synthetic MCP requests showed 46.2% fewer text bytes with compact responses and a 66.6% smaller wire response. Path lengths and client behavior affect these measurements. Bytes do not measure model tokens or billing.</p>
+<h2 id="live-pilot-limitations">Live pilot limitations <a class="anchor" href="#live-pilot-limitations" aria-label="Link to Live pilot limitations">#</a></h2>
+<p>The <a href="token-tools.html">token tools report</a> covers eight live sessions and their narrow checks. It did not establish consistent token savings. New live runs need an agreed usage budget.</p>
+<p>Read the <a href="https://github.com/bybyKD/pilotskill/blob/main/BENCHMARKS.md">benchmark methodology</a> and <a href="../reports/ROUTING_IMPROVEMENT.json">routing report</a> for details.</p></article>
+      <nav class="page-nav" aria-label="Adjacent guides"><a href="privacy.html"><span>Previous</span><strong>Privacy and safety</strong></a></nav>
+    </main>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><nav><a href="#run-offline-suites">Run offline suites</a><a href="#recorded-routing-results">Recorded routing results</a><a href="#context-measurements">Context measurements</a><a href="#live-pilot-limitations">Live pilot limitations</a></nav></aside>
+  </div>
+  <footer><div class="shell footer-inner"><span>PilotSkill / MIT license</span><div><a href="../index.html">Home</a><a href="https://github.com/bybyKD/pilotskill">GitHub ↗</a></div></div></footer>
+  <dialog class="search-dialog" aria-labelledby="search-title">
+  <div class="search-box">
+    <div class="search-heading"><h2 id="search-title">Search documentation</h2><button type="button" class="search-close" aria-label="Close search">Esc</button></div>
+    <label class="sr-only" for="search-input">Search documentation</label>
+    <input id="search-input" type="search" placeholder="Search guides, commands, and topics…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="search-results">
+    <p class="search-label" aria-live="polite"></p>
+    <div id="search-results" role="listbox" aria-label="Documentation results"></div>
+    <p class="search-hint">↑ ↓ to navigate <span>·</span> Enter to open <span>·</span> Esc to close</p>
+  </div>
+</dialog>
+
+</body>
+</html>

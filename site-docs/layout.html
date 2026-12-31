@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{description}}">
+  <meta property="og:title" content="{{title}} · PilotSkill Docs">
+  <meta property="og:description" content="{{description}}">
+  <link rel="canonical" href="https://bybykd.github.io/pilotskill/docs/{{filename}}">
+  <link rel="icon" href="{{root}}mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{root}}site.css">
+  <link rel="stylesheet" href="{{root}}docs.css">
+  <script src="{{root}}site.js" defer></script>
+  <script src="{{root}}search-index.js" defer></script>
+  <script src="{{root}}site-search.js" defer></script>
+  <title>{{title}} · PilotSkill Docs</title>
+</head>
+<body class="docs-body">
+  <a class="skip" href="#content">Skip to content</a>
+  {{header}}
+  <div class="docs-layout">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">{{sidebar}}</aside>
+    <main id="content" class="docs-content">
+      <details class="mobile-docs"><summary>Browse documentation</summary>{{sidebar}}</details>
+      <div class="breadcrumb"><a href="{{root}}index.html">PilotSkill</a><span>/</span><a href="index.html">Docs</a><span>/</span>{{group}}</div>
+      <p class="kicker">{{group}}</p>
+      <h1>{{title}}</h1>
+      <p class="docs-lead">{{description}}</p>
+      <article class="prose">{{body}}</article>
+      <nav class="page-nav" aria-label="Adjacent guides">{{adjacent}}</nav>
+    </main>
+    <aside class="toc" aria-label="On this page"><p>On this page</p>{{toc}}</aside>
+  </div>
+  <footer><div class="shell footer-inner"><span>PilotSkill / MIT license</span><div><a href="{{root}}index.html">Home</a><a href="https://github.com/bybyKD/pilotskill">GitHub ↗</a></div></div></footer>
+  {{search}}
+</body>
+</html>

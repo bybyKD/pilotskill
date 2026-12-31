@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-root="">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,23 +11,32 @@
   <link rel="canonical" href="https://bybykd.github.io/pilotskill/">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="docs.css">
   <script src="site.js" defer></script>
+  <script src="search-index.js" defer></script>
+  <script src="site-search.js" defer></script>
+  <script src="examples.js" defer></script>
+  <script src="lab.js" defer></script>
   <title>PilotSkill — Codex Skill Orchestrator</title>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
-    <nav class="nav shell" aria-label="Main navigation">
-      <a class="brand" href="./"><img src="mark.svg" width="35" height="37" alt="">PilotSkill</a>
-      <div class="nav-links">
-        <a class="nav-detail" href="#how">How it works</a>
-        <a class="nav-detail" href="#faq">FAQ</a>
-        <a href="#install">Install</a>
-        <a class="github" href="https://github.com/bybyKD/pilotskill">GitHub <span aria-hidden="true">↗</span></a>
-        <button class="theme" type="button" aria-label="Switch color theme" title="Switch color theme">◐</button>
-      </div>
-    </nav>
-  </header>
+  <nav class="nav shell" aria-label="Main navigation">
+    <a class="brand" href="index.html"><img src="mark.svg" width="35" height="37" alt="">PilotSkill</a>
+    <div class="nav-links">
+      <a class="nav-detail" href="index.html#how">How it works</a>
+      <a href="docs/index.html" >Docs</a>
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+        <span>Search</span><kbd>⌘ K</kbd>
+      </button>
+      <a class="github" href="https://github.com/bybyKD/pilotskill">GitHub <span aria-hidden="true">↗</span></a>
+      <button class="theme" type="button" aria-label="Switch color theme" title="Switch color theme">◐</button>
+    </div>
+  </nav>
+</header>
+
   <main id="main" class="shell">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
@@ -69,17 +78,31 @@
     </section>
     <section id="demo" class="demo-section" aria-labelledby="demo-title">
       <div class="section-head">
-        <p class="kicker">02 / In action</p>
-        <h2 id="demo-title">A task in. Clear recommendations out.</h2>
-        <p class="muted">Preview a task against your local skill files. Each result includes a reason and a context estimate.</p>
+        <p class="kicker">02 / Routing lab</p>
+        <h2 id="demo-title">Explore a recommendation.</h2>
+        <p class="muted">Choose a task to inspect a real preview from an isolated sample skill catalog.</p>
       </div>
-      <figure class="terminal">
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="demo-still.png">
+      <div class="lab">
+        <div class="lab-tasks" role="tablist" aria-label="Sample tasks" aria-orientation="vertical">
+          <button type="button" role="tab" id="task-0" aria-selected="true" aria-controls="lab-output" data-example="0">Debug a bug <span>↗</span></button>
+          <button type="button" role="tab" id="task-1" aria-selected="false" aria-controls="lab-output" tabindex="-1" data-example="1">Review code <span>↗</span></button>
+          <button type="button" role="tab" id="task-2" aria-selected="false" aria-controls="lab-output" tabindex="-1" data-example="2">Prototype a UI <span>↗</span></button>
+          <button type="button" role="tab" id="task-3" aria-selected="false" aria-controls="lab-output" tabindex="-1" data-example="3">Ask a question <span>↗</span></button>
+        </div>
+        <div class="lab-console" id="lab-output" role="tabpanel" aria-labelledby="task-0" tabindex="0">
+          <div class="console-bar"><span class="console-dots" aria-hidden="true">● ● ●</span> Sample preview</div>
+          <pre><code id="example-output">pilotskill preview "Diagnose the bug and write regression tests"
+
+tdd — test development
+diagnosing-bugs — debugging</code></pre>
+        </div>
+      </div>
+      <p class="lab-note">Examples use synthetic skills and recorded CLI output. Your installed catalog may produce different results.</p>
+      <details class="recording"><summary>Watch the recorded terminal demo</summary>
+        <figure class="terminal"><picture><source media="(prefers-reduced-motion: reduce)" srcset="demo-still.png">
           <img src="demo.gif" width="1000" height="540" alt="A synthetic preview recommends tdd for test development and diagnosing-bugs for debugging.">
-        </picture>
-        <figcaption>Recorded with an isolated sample catalog.</figcaption>
-      </figure>
+        </picture><figcaption>Recorded with an isolated sample catalog.</figcaption></figure>
+      </details>
     </section>
     <section id="how" class="how" aria-labelledby="how-title">
       <div class="section-head">
@@ -93,8 +116,18 @@
       </div>
       <p class="text-link"><a href="https://github.com/bybyKD/pilotskill/blob/main/docs/INSTALLATION.md">Read the integration guide ↗</a></p>
     </section>
+    <section class="learn" aria-labelledby="learn-title">
+      <div class="section-head"><p class="kicker">04 / Field guide</p><h2 id="learn-title">Learn PilotSkill.</h2>
+        <p class="muted">Start with the basics or jump straight to the details you need.</p></div>
+      <div class="learn-grid">
+        <a href="docs/index.html"><span>01 / Start here</span><strong>Quick start</strong><p>Install, preview and run your first recommendation.</p><b>Read guide ↗</b></a>
+        <a href="docs/connect-codex.html"><span>02 / Integration</span><strong>Connect Codex</strong><p>Review the configuration changes before applying them.</p><b>Read guide ↗</b></a>
+        <a href="docs/routing.html"><span>03 / Reference</span><strong>How routing works</strong><p>Understand selection, budgets and limitations.</p><b>Read guide ↗</b></a>
+      </div>
+      <p class="text-link"><a href="docs/index.html">Explore all documentation ↗</a></p>
+    </section>
     <section id="faq" class="faq" aria-labelledby="faq-title">
-      <div class="section-head"><p class="kicker">04 / FAQ</p><h2 id="faq-title">Good to know.</h2></div>
+      <div class="section-head"><p class="kicker">05 / FAQ</p><h2 id="faq-title">Good to know.</h2></div>
       <details><summary>Does PilotSkill automatically activate skills?</summary><p>PilotSkill recommends skills and can provide advisory context through optional integrations. Codex decides whether to load and follow them.</p></details>
       <details><summary>Does the installer change my Codex configuration?</summary><p>The one-line installer only adds the verified executable to <code>~/.local/bin</code>. Run <code>pilotskill install</code> to preview optional integration changes. Applying them requires the approval hash shown in the preview.</p></details>
       <details><summary>Which platforms are supported?</summary><p>The beta installer supports Apple Silicon macOS and x86-64 Linux. Other platforms can build from source with Rust and Cargo.</p></details>
@@ -105,8 +138,19 @@
   <footer>
     <div class="shell footer-inner">
       <span>PilotSkill <span class="muted">/ MIT license</span></span>
-      <div><a href="https://github.com/bybyKD/pilotskill">GitHub ↗</a><a href="https://github.com/bybyKD/pilotskill/releases">Releases ↗</a><a href="https://github.com/bybyKD/pilotskill/issues">Issues ↗</a></div>
+      <div><a href="docs/index.html">Docs</a><a href="https://github.com/bybyKD/pilotskill">GitHub ↗</a><a href="https://github.com/bybyKD/pilotskill/releases">Releases ↗</a><a href="https://github.com/bybyKD/pilotskill/issues">Issues ↗</a></div>
     </div>
   </footer>
+  <dialog class="search-dialog" aria-labelledby="search-title">
+  <div class="search-box">
+    <div class="search-heading"><h2 id="search-title">Search documentation</h2><button type="button" class="search-close" aria-label="Close search">Esc</button></div>
+    <label class="sr-only" for="search-input">Search documentation</label>
+    <input id="search-input" type="search" placeholder="Search guides, commands, and topics…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="search-results">
+    <p class="search-label" aria-live="polite"></p>
+    <div id="search-results" role="listbox" aria-label="Documentation results"></div>
+    <p class="search-hint">↑ ↓ to navigate <span>·</span> Enter to open <span>·</span> Esc to close</p>
+  </div>
+</dialog>
+
 </body>
 </html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Install PilotSkill and run your first local skill preview.">
+  <meta property="og:title" content="Quick start · PilotSkill Docs">
+  <meta property="og:description" content="Install PilotSkill and run your first local skill preview.">
+  <link rel="canonical" href="https://bybykd.github.io/pilotskill/docs/index.html">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script src="../site.js" defer></script>
+  <script src="../search-index.js" defer></script>
+  <script src="../site-search.js" defer></script>
+  <title>Quick start · PilotSkill Docs</title>
+</head>
+<body class="docs-body">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+  <nav class="nav shell" aria-label="Main navigation">
+    <a class="brand" href="../index.html"><img src="../mark.svg" width="35" height="37" alt="">PilotSkill</a>
+    <div class="nav-links">
+      <a class="nav-detail" href="../index.html#how">How it works</a>
+      <a href="../docs/index.html" aria-current="page">Docs</a>
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+        <span>Search</span><kbd>⌘ K</kbd>
+      </button>
+      <a class="github" href="https://github.com/bybyKD/pilotskill">GitHub <span aria-hidden="true">↗</span></a>
+      <button class="theme" type="button" aria-label="Switch color theme" title="Switch color theme">◐</button>
+    </div>
+  </nav>
+</header>
+
+  <div class="docs-layout">
+    <aside class="docs-sidebar" aria-label="Documentation navigation"><nav class="guide-nav" aria-label="Guides"><div><p>Introduction</p><a href="index.html" aria-current="page">Quick start</a><a href="overview.html">What is PilotSkill?</a><a href="install.html">Installation</a></div><div><p>Guides</p><a href="discovery.html">Discover skills</a><a href="routing.html">Route a task</a><a href="connect-codex.html">Connect Codex</a><a href="token-tools.html">RTK and Ponytail</a><a href="troubleshooting.html">Troubleshooting</a></div><div><p>Reference</p><a href="cli.html">CLI reference</a><a href="privacy.html">Privacy and safety</a><a href="benchmarks.html">Benchmarks</a></div></nav></aside>
+    <main id="content" class="docs-content">
+      <details class="mobile-docs"><summary>Browse documentation</summary><nav class="guide-nav" aria-label="Guides"><div><p>Introduction</p><a href="index.html" aria-current="page">Quick start</a><a href="overview.html">What is PilotSkill?</a><a href="install.html">Installation</a></div><div><p>Guides</p><a href="discovery.html">Discover skills</a><a href="routing.html">Route a task</a><a href="connect-codex.html">Connect Codex</a><a href="token-tools.html">RTK and Ponytail</a><a href="troubleshooting.html">Troubleshooting</a></div><div><p>Reference</p><a href="cli.html">CLI reference</a><a href="privacy.html">Privacy and safety</a><a href="benchmarks.html">Benchmarks</a></div></nav></details>
+      <div class="breadcrumb"><a href="../index.html">PilotSkill</a><span>/</span><a href="index.html">Docs</a><span>/</span>Introduction</div>
+      <p class="kicker">Introduction</p>
+      <h1>Quick start</h1>
+      <p class="docs-lead">Install PilotSkill and run your first local skill preview.</p>
+      <article class="prose"><h2 id="what-youll-do">What you’ll do <a class="anchor" href="#what-youll-do" aria-label="Link to What you’ll do">#</a></h2>
+<p>Install the CLI, preview a task against your local skill files and optionally connect PilotSkill to Codex. The first preview does not change your Codex settings.</p>
+<h2 id="1-install-the-binary">1. Install the binary <a class="anchor" href="#1-install-the-binary" aria-label="Link to 1. Install the binary">#</a></h2>
+<p>On Apple Silicon macOS or x86-64 Linux, run</p>
+<div class="code-block"><div class="code-head"><span>sh</span><button type="button" data-code-copy>Copy</button></div><pre><code>curl -fsSL https://bybykd.github.io/pilotskill/install.sh | sh</code></pre><span class="code-status" role="status"></span></div>
+<p>The installer downloads a pinned beta, verifies its SHA-256 and places <code>pilotskill</code> in <code>~/.local/bin</code>. It refuses to overwrite a different existing file.</p>
+<p>If that directory is not on your PATH, run the binary by its full path or add it for your current shell</p>
+<div class="code-block"><div class="code-head"><span>sh</span><button type="button" data-code-copy>Copy</button></div><pre><code>export PATH=&quot;$HOME/.local/bin:$PATH&quot;
+pilotskill --version</code></pre><span class="code-status" role="status"></span></div>
+<p>Review the <a href="../install.sh">installer source</a> or see <a href="install.html">installation options</a> for other platforms.</p>
+<h2 id="2-try-a-preview">2. Try a preview <a class="anchor" href="#2-try-a-preview" aria-label="Link to 2. Try a preview">#</a></h2>
+<p>Run this from a project directory that contains or can discover your skills</p>
+<div class="code-block"><div class="code-head"><span>sh</span><button type="button" data-code-copy>Copy</button></div><pre><code>pilotskill preview &quot;Diagnose the bug and write regression tests&quot;</code></pre><span class="code-status" role="status"></span></div>
+<p>PilotSkill lists relevant skills and a short reason for each. An empty result can be useful when the task does not need a skill. To try the bundled sample catalog without any installed skills, run <code>pilotskill demo</code>.</p>
+<aside class="callout note"><strong>Good to know</strong><p>An empty preview is normal when the task has no matching skill. Run <code>pilotskill demo</code> to see a sample recommendation.</p></aside>
+<h2 id="3-connect-codex-if-you-want">3. Connect Codex if you want <a class="anchor" href="#3-connect-codex-if-you-want" aria-label="Link to 3. Connect Codex if you want">#</a></h2>
+<p>Preview the integration plan first</p>
+<div class="code-block"><div class="code-head"><span>sh</span><button type="button" data-code-copy>Copy</button></div><pre><code>pilotskill install</code></pre><span class="code-status" role="status"></span></div>
+<p>Review the paths, changes and approval hash. Apply only after reviewing the plan. Continue with <a href="connect-codex.html">Connect Codex</a> for the approval and hook-trust steps.</p>
+<h2 id="next-steps">Next steps <a class="anchor" href="#next-steps" aria-label="Link to Next steps">#</a></h2>
+<ul><li><a href="discovery.html">Discover skills</a> explains which folders are searched.</li><li><a href="routing.html">Route a task</a> covers the local registry and context budget.</li><li><a href="troubleshooting.html">Troubleshoot</a> if a command or recommendation looks wrong.</li></ul></article>
+      <nav class="page-nav" aria-label="Adjacent guides"><a href="overview.html"><span>Next</span><strong>What is PilotSkill?</strong></a></nav>
+    </main>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><nav><a href="#what-youll-do">What you’ll do</a><a href="#1-install-the-binary">1. Install the binary</a><a href="#2-try-a-preview">2. Try a preview</a><a href="#3-connect-codex-if-you-want">3. Connect Codex if you want</a><a href="#next-steps">Next steps</a></nav></aside>
+  </div>
+  <footer><div class="shell footer-inner"><span>PilotSkill / MIT license</span><div><a href="../index.html">Home</a><a href="https://github.com/bybyKD/pilotskill">GitHub ↗</a></div></div></footer>
+  <dialog class="search-dialog" aria-labelledby="search-title">
+  <div class="search-box">
+    <div class="search-heading"><h2 id="search-title">Search documentation</h2><button type="button" class="search-close" aria-label="Close search">Esc</button></div>
+    <label class="sr-only" for="search-input">Search documentation</label>
+    <input id="search-input" type="search" placeholder="Search guides, commands, and topics…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="search-results">
+    <p class="search-label" aria-live="polite"></p>
+    <div id="search-results" role="listbox" aria-label="Documentation results"></div>
+    <p class="search-hint">↑ ↓ to navigate <span>·</span> Enter to open <span>·</span> Esc to close</p>
+  </div>
+</dialog>
+
+</body>
+</html>

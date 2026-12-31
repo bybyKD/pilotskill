@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Look up commands, options and machine-readable output.">
+  <meta property="og:title" content="CLI reference · PilotSkill Docs">
+  <meta property="og:description" content="Look up commands, options and machine-readable output.">
+  <link rel="canonical" href="https://bybykd.github.io/pilotskill/docs/cli.html">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script src="../site.js" defer></script>
+  <script src="../search-index.js" defer></script>
+  <script src="../site-search.js" defer></script>
+  <title>CLI reference · PilotSkill Docs</title>
+</head>
+<body class="docs-body">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+  <nav class="nav shell" aria-label="Main navigation">
+    <a class="brand" href="../index.html"><img src="../mark.svg" width="35" height="37" alt="">PilotSkill</a>
+    <div class="nav-links">
+      <a class="nav-detail" href="../index.html#how">How it works</a>
+      <a href="../docs/index.html" aria-current="page">Docs</a>
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+        <span>Search</span><kbd>⌘ K</kbd>
+      </button>
+      <a class="github" href="https://github.com/bybyKD/pilotskill">GitHub <span aria-hidden="true">↗</span></a>
+      <button class="theme" type="button" aria-label="Switch color theme" title="Switch color theme">◐</button>
+    </div>
+  </nav>
+</header>
+
+  <div class="docs-layout">
+    <aside class="docs-sidebar" aria-label="Documentation navigation"><nav class="guide-nav" aria-label="Guides"><div><p>Introduction</p><a href="index.html">Quick start</a><a href="overview.html">What is PilotSkill?</a><a href="install.html">Installation</a></div><div><p>Guides</p><a href="discovery.html">Discover skills</a><a href="routing.html">Route a task</a><a href="connect-codex.html">Connect Codex</a><a href="token-tools.html">RTK and Ponytail</a><a href="troubleshooting.html">Troubleshooting</a></div><div><p>Reference</p><a href="cli.html" aria-current="page">CLI reference</a><a href="privacy.html">Privacy and safety</a><a href="benchmarks.html">Benchmarks</a></div></nav></aside>
+    <main id="content" class="docs-content">
+      <details class="mobile-docs"><summary>Browse documentation</summary><nav class="guide-nav" aria-label="Guides"><div><p>Introduction</p><a href="index.html">Quick start</a><a href="overview.html">What is PilotSkill?</a><a href="install.html">Installation</a></div><div><p>Guides</p><a href="discovery.html">Discover skills</a><a href="routing.html">Route a task</a><a href="connect-codex.html">Connect Codex</a><a href="token-tools.html">RTK and Ponytail</a><a href="troubleshooting.html">Troubleshooting</a></div><div><p>Reference</p><a href="cli.html" aria-current="page">CLI reference</a><a href="privacy.html">Privacy and safety</a><a href="benchmarks.html">Benchmarks</a></div></nav></details>
+      <div class="breadcrumb"><a href="../index.html">PilotSkill</a><span>/</span><a href="index.html">Docs</a><span>/</span>Reference</div>
+      <p class="kicker">Reference</p>
+      <h1>CLI reference</h1>
+      <p class="docs-lead">Look up commands, options and machine-readable output.</p>
+      <article class="prose"><h2 id="inspect-commands">Inspect commands <a class="anchor" href="#inspect-commands" aria-label="Link to Inspect commands">#</a></h2>
+<div class="code-block"><div class="code-head"><span>sh</span><button type="button" data-code-copy>Copy</button></div><pre><code>pilotskill --help
+pilotskill route --help
+pilotskill install --help</code></pre><span class="code-status" role="status"></span></div>
+<p>Global options include <code>--cwd</code>, <code>--root</code>, <code>--no-default-roots</code>, <code>--db</code> and <code>--json</code>.</p>
+<h2 id="read-only-previews">Read-only previews <a class="anchor" href="#read-only-previews" aria-label="Link to Read-only previews">#</a></h2>
+<ul><li><code>pilotskill demo</code> runs a temporary sample catalog.</li><li><code>pilotskill preview &quot;your task&quot;</code> reads current skill files without creating a registry.</li><li><code>pilotskill doctor</code> checks local health and discovered roots.</li><li><code>pilotskill status</code> inspects installation state.</li></ul>
+<h2 id="registry-and-routing">Registry and routing <a class="anchor" href="#registry-and-routing" aria-label="Link to Registry and routing">#</a></h2>
+<ul><li><code>pilotskill scan</code> updates the local index for a scope.</li><li><code>pilotskill search testing</code> searches the last scan.</li><li><code>pilotskill skills list</code> lists indexed skills.</li><li><code>pilotskill skills audit</code> reports metadata and duplicate-name findings.</li><li><code>pilotskill route &quot;your task&quot;</code> recommends up to three skills.</li><li><code>pilotskill benchmark</code> runs offline synthetic suites.</li></ul>
+<h2 id="integration-and-evidence">Integration and evidence <a class="anchor" href="#integration-and-evidence" aria-label="Link to Integration and evidence">#</a></h2>
+<ul><li><code>pilotskill install</code> previews optional Codex integration.</li><li><code>pilotskill update</code> previews a local binary integration update.</li><li><code>pilotskill rollback</code> previews restoration of the last owned change.</li><li><code>pilotskill uninstall</code> previews removal of owned entries.</li><li><code>pilotskill stats</code> summarizes opt-in local evidence.</li><li><code>pilotskill feedback RUN_ID helpful</code> records an explicit rating.</li></ul>
+<p>Mutation commands require the approval hash from a reviewed preview. See <a href="connect-codex.html">Connect Codex</a> for the workflow.</p>
+<h2 id="machine-readable-output">Machine-readable output <a class="anchor" href="#machine-readable-output" aria-label="Link to Machine-readable output">#</a></h2>
+<div class="code-block"><div class="code-head"><span>sh</span><button type="button" data-code-copy>Copy</button></div><pre><code>pilotskill --json preview &quot;Review this code&quot;
+pilotskill route &quot;Review this code&quot; --json</code></pre><span class="code-status" role="status"></span></div>
+<p>The MCP server offers compact route responses by default. Clients that need the full response can request full detail. See the <a href="https://github.com/bybyKD/pilotskill/blob/main/docs/INTEGRATION.md">integration reference</a>.</p></article>
+      <nav class="page-nav" aria-label="Adjacent guides"><a href="troubleshooting.html"><span>Previous</span><strong>Troubleshooting</strong></a><a href="privacy.html"><span>Next</span><strong>Privacy and safety</strong></a></nav>
+    </main>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><nav><a href="#inspect-commands">Inspect commands</a><a href="#read-only-previews">Read-only previews</a><a href="#registry-and-routing">Registry and routing</a><a href="#integration-and-evidence">Integration and evidence</a><a href="#machine-readable-output">Machine-readable output</a></nav></aside>
+  </div>
+  <footer><div class="shell footer-inner"><span>PilotSkill / MIT license</span><div><a href="../index.html">Home</a><a href="https://github.com/bybyKD/pilotskill">GitHub ↗</a></div></div></footer>
+  <dialog class="search-dialog" aria-labelledby="search-title">
+  <div class="search-box">
+    <div class="search-heading"><h2 id="search-title">Search documentation</h2><button type="button" class="search-close" aria-label="Close search">Esc</button></div>
+    <label class="sr-only" for="search-input">Search documentation</label>
+    <input id="search-input" type="search" placeholder="Search guides, commands, and topics…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="search-results">
+    <p class="search-label" aria-live="polite"></p>
+    <div id="search-results" role="listbox" aria-label="Documentation results"></div>
+    <p class="search-hint">↑ ↓ to navigate <span>·</span> Enter to open <span>·</span> Esc to close</p>
+  </div>
+</dialog>
+
+</body>
+</html>

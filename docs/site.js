@@ -33,3 +33,23 @@
     });
   });
 })();
+
+document.querySelectorAll("[data-code-copy]").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const block = button.closest(".code-block");
+    const code = block.querySelector("code");
+    const status = block.querySelector(".code-status");
+    try {
+      if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(code.textContent);
+      status.textContent = "Copied.";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = "Code selected. Copy it with your keyboard.";
+    }
+  });
+});

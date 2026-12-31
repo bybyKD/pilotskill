@@ -123,7 +123,7 @@ Default discovery checks `.agents/skills` from the working directory up to the G
 
 The registry stores names, descriptions, paths, scope and file hashes locally. It does not execute skill scripts or send data to a service. Discovery describes files found on disk and cannot establish which skills are enabled in the current Codex session. Duplicate names are reported without merging their paths. Scan warnings identify skipped metadata or links.
 
-Visit the [PilotSkill landing page](https://bybyKD.github.io/pilotskill/) for a quick overview.
+Visit the [PilotSkill landing page](https://bybyKD.github.io/pilotskill/) or browse the [documentation](https://bybyKD.github.io/pilotskill/docs/) for guides and searchable commands.
 
 ## Guides
 
