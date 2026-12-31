@@ -6,11 +6,13 @@ PilotSkill is a local-first tool for AI agent skill routing. It automatically pi
 
 PilotSkill recommends skills. It cannot guarantee that Codex loaded or followed them. Global integration is preview-first and requires explicit approval.
 
-![PilotSkill sample routing demo](assets/demo.svg)
+![PilotSkill preview demo](docs/demo.gif)
 
 ## Try it in one minute
 
-With a release binary on your PATH, run `pilotskill demo`. From source, run
+Download a native beta archive from [GitHub Releases](https://github.com/bybyKD/pilotskill/releases), verify its checksum and follow the [release guide](docs/RELEASING.md). Builds are provided for Apple Silicon macOS and x86-64 Linux.
+
+With the binary on your PATH, run `pilotskill demo`. From source, run
 
 ```sh
 cargo run --locked -- demo
@@ -111,6 +113,8 @@ Scan and search must use the same working directory and root options. The databa
 Default discovery checks `.agents/skills` from the working directory up to the Git root, the user's `~/.agents/skills`, and `/etc/codex/skills`. Without a Git root, only the working directory's project root is checked. Additional roots can be supplied with `--root`. Plugin caches and other locations are excluded unless explicitly supplied.
 
 The registry stores names, descriptions, paths, scope and file hashes locally. It does not execute skill scripts or send data to a service. Discovery describes files found on disk and cannot establish which skills are enabled in the current Codex session. Duplicate names are reported without merging their paths. Scan warnings identify skipped metadata or links.
+
+Visit the [PilotSkill landing page](https://bybyKD.github.io/pilotskill/) for a quick overview.
 
 ## Guides
 
