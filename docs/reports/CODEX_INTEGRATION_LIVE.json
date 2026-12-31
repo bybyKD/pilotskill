@@ -1,0 +1,44 @@
+{
+  "model_requested": "gpt-6-luna",
+  "effort": "medium",
+  "max_runs": 2,
+  "integration": "MCP only; hooks and host skill discovery disabled",
+  "runs": [
+    {
+      "case": "debug",
+      "expected_skill": "diagnosing-bugs",
+      "status": "completed",
+      "route_calls": 1,
+      "route_success": true,
+      "answer_markers": {
+        "empty": true,
+        "zero": true
+      },
+      "usage": {
+        "input_tokens": 56876,
+        "cached_input_tokens": 53589,
+        "output_tokens": 504,
+        "reasoning_output_tokens": 84
+      },
+      "expected_skill_observed": null
+    },
+    {
+      "case": "review",
+      "expected_skill": "code-review",
+      "status": "completed",
+      "route_calls": 1,
+      "route_success": true,
+      "answer_markers": {
+        "18": true
+      },
+      "usage": {
+        "input_tokens": 54904,
+        "cached_input_tokens": 52383,
+        "output_tokens": 382,
+        "reasoning_output_tokens": 124
+      },
+      "expected_skill_observed": null
+    }
+  ],
+  "evidence_limit": "The live run recorded completed route tool calls and answer markers. Returned skill names were not captured, so the expected skill in the live tool response is unverified. Hooks were disabled."
+}

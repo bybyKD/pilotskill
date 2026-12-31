@@ -319,6 +319,40 @@ impl Intents {
             .to_lowercase()
             .replace("don't", "do not")
             .replace("don’t", "do not");
+        // Recognize explicit source filenames as code during intent matching.
+        // Preserve punctuation so sentence and negation boundaries still apply.
+        let normalized = normalized
+            .split_inclusive(char::is_whitespace)
+            .map(|token| {
+                let word = token.trim_end();
+                let suffix = &token[word.len()..];
+                let core = word.trim_end_matches(['.', ',', ':']);
+                let punctuation = &word[core.len()..];
+                let is_code = core.rsplit_once('.').is_some_and(|(stem, ext)| {
+                    !stem.is_empty()
+                        && matches!(
+                            ext,
+                            "rs" | "py"
+                                | "js"
+                                | "ts"
+                                | "tsx"
+                                | "jsx"
+                                | "go"
+                                | "java"
+                                | "rb"
+                                | "c"
+                                | "cpp"
+                                | "h"
+                                | "cs"
+                        )
+                });
+                if is_code {
+                    format!("code{punctuation}{suffix}")
+                } else {
+                    token.to_owned()
+                }
+            })
+            .collect::<String>();
         let mut sentences = Vec::new();
         let mut sentence = String::new();
         let mut chars = normalized.chars().peekable();

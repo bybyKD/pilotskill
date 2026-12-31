@@ -1,0 +1,19 @@
+{
+  "integration": "local MCP protocol checks; no Codex session",
+  "cases": [
+    {
+      "case": "debug",
+      "returned_skills": [
+        "diagnosing-bugs"
+      ],
+      "expected_skill_observed": true
+    },
+    {
+      "case": "review",
+      "returned_skills": [
+        "code-review"
+      ],
+      "expected_skill_observed": true
+    }
+  ]
+}

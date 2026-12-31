@@ -1,0 +1,13 @@
+{
+  "integration": "local synthetic hook events; no live Codex hook trust tested",
+  "cases": [
+    {
+      "case": "positive",
+      "passed": true
+    },
+    {
+      "case": "negative",
+      "passed": true
+    }
+  ]
+}

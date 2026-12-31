@@ -50,6 +50,11 @@ fn routes_distinct_tasks_and_avoids_trivial_or_negated_requests() {
     assert!(selected.contains(&"diagnosing-bugs".into()));
     assert!(selected.contains(&"tdd".into()));
     assert_eq!(names("Review this code").len(), 1);
+    assert!(
+        names("Review access.py for correctness and explain the boundary issue")
+            .iter()
+            .any(|name| name == "code-review" || name == "ponytail-review")
+    );
     assert_eq!(names("Review this code"), names("Review this code"));
     assert_eq!(names("Use copywriting and use tdd").len(), 2);
 }

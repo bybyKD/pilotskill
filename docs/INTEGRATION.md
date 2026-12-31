@@ -68,7 +68,13 @@ The installed CLI reported version 0.164.0 and the hooks feature was enabled. Sa
 
 To repeat schema validation, build with `cargo build --locked`, install Python's `jsonschema` in a development environment, then run `python3 scripts/validate-codex-hooks.py`. The script fetches the pinned public schemas. Set `CODEX_SCHEMA_DIR` to use local copies.
 
-A live Codex hook or MCP session has not been tested. It requires separate approval for a trusted test configuration. Desktop and cloud behavior may differ from the local CLI.
+Two read-only Codex CLI sessions with PilotSkill MCP completed a route tool call and returned answers containing the expected markers. The [redacted live report](reports/CODEX_INTEGRATION_LIVE.json) records usage and limitations. The run did not capture returned skill names, so it does not establish that the expected skill reached the model or was followed. The test explicitly requested the MCP tool and disabled hooks and host skill discovery.
+
+A separate [local MCP protocol check](reports/CODEX_MCP_OFFLINE.json) verifies expected skill names in actual tool responses using synthetic requests. This check exposed a missing code-review match for a filename. The source now recognizes common code filenames, and the local check passed after that fix. The live sessions ran before the fix. The local check does not establish which arguments the live model sent or how it used the response.
+
+The [local hook checks](reports/CODEX_HOOK_OFFLINE.json) passed synthetic positive and negative events. A trusted live Codex hook session remains untested. It requires separate review and hook trust in Codex. Desktop and cloud behavior may differ from the local CLI.
+
+To repeat the offline hook checks, build with `cargo build --release --locked` and run `python3 scripts/validate-live-codex.py --check-hooks` or `python3 scripts/validate-live-codex.py --check-mcp`. The live validator defaults to a plan. Running it requires a separately approved budget and `--execute --approve-runs 2`, which consumes Codex usage. Choose a new `--output` path to preserve earlier reports. The validator never retries a failed session.
 
 ## Official references
 

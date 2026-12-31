@@ -124,6 +124,10 @@ python3 scripts/measure-mcp-context.py --binary target/release/pilotskill
 
 See the [context review](docs/CONTEXT_REVIEW.md) for the method and compatibility details.
 
+### Codex integration validation
+
+Two read-only Codex CLI sessions completed PilotSkill MCP route calls. The [live report](docs/reports/CODEX_INTEGRATION_LIVE.json) records usage and evidence limits. [Synthetic hook checks](docs/reports/CODEX_HOOK_OFFLINE.json) passed locally. Live hook trust and automatic skill compliance remain unverified.
+
 ### Live Codex pilot
 
 Two disposable coding tasks ran once per configuration with GPT-6 Luna at medium effort. The table totals both tasks.
