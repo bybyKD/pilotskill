@@ -14,7 +14,7 @@ FILES = {
     "docs/TOKEN_TOOLS.md", "docs/CONTEXT_REVIEW.md", "docs/MODEL_ROUTING_RESEARCH.md",
     "docs/RELEASING.md", "docs/MANAGER.md",
 }
-PREFIXES = ("marketplace/", "bundles/", "src/", "tests/", "fixtures/", "scripts/", "assets/", ".github/",
+PREFIXES = ("web/", "marketplace/", "bundles/", "src/", "tests/", "fixtures/", "scripts/", "assets/", ".github/",
             "docs/reports/")
 PATTERNS = [
     re.compile(rb"/(?:Users|home)/[A-Za-z0-9_.-]+"),

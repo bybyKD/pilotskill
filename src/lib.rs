@@ -16,3 +16,4 @@ pub mod marketplace;
 pub mod profiles;
 pub mod sources;
 pub mod ui;
+pub mod web;

@@ -14,7 +14,7 @@ python3 scripts/package-release.py --binary target/release/pilotskill --output d
 After a reviewed release is published, download the archive matching your operating system and architecture together with its `.sha256` file. Verify it from the download directory, then extract it.
 
 ```sh
-ARCHIVE=pilotskill-0.1.0-beta.3-darwin-arm64.tar.gz
+ARCHIVE=pilotskill-0.1.0-beta.4-darwin-arm64.tar.gz
 shasum -a 256 -c "$ARCHIVE.sha256"
 tar -xzf "$ARCHIVE"
 ./pilotskill demo

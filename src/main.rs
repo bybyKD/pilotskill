@@ -7,7 +7,7 @@ use skillpilot::discovery::{discover, roots, scope_key};
 use skillpilot::installer::{Action, Installer};
 use skillpilot::registry::{Registry, check_fts5};
 use skillpilot::routing;
-use skillpilot::{bundles, dashboard, manager, marketplace, profiles, sources, ui};
+use skillpilot::{bundles, dashboard, manager, marketplace, profiles, sources, ui, web};
 use std::io::{BufRead, IsTerminal, Read, Write};
 use std::path::{Path, PathBuf};
 
@@ -74,6 +74,18 @@ enum Command {
     Ui {
         #[arg(long)]
         skills_dir: Option<PathBuf>,
+    },
+    /// Serve a local browser workspace on 127.0.0.1
+    Web {
+        /// Local port, or 0 to select an available port
+        #[arg(long, default_value_t = 0)]
+        port: u16,
+        /// Skill destination (default: project .agents/skills)
+        #[arg(long)]
+        skills_dir: Option<PathBuf>,
+        /// Optional local measurement report
+        #[arg(long)]
+        measurements: Option<PathBuf>,
     },
     /// Export or apply a reproducible team profile
     Profile {
@@ -398,6 +410,44 @@ fn current_skills(cli: &Cli) -> Result<Vec<skillpilot::discovery::Skill>> {
 
 fn handle_manager(cli: &Cli) -> Result<bool> {
     match &cli.command {
+        Command::Web {
+            port,
+            skills_dir,
+            measurements,
+        } => {
+            let cwd = cli
+                .cwd
+                .clone()
+                .unwrap_or(std::env::current_dir()?)
+                .canonicalize()?;
+            let home = std::env::var_os("HOME").map(PathBuf::from);
+            let roots = roots(&cwd, !cli.no_default_roots, &cli.root, home.as_deref())?;
+            let scope = scope_key(&cwd, !cli.no_default_roots, &cli.root, home.as_deref())?;
+            let db = match cli
+                .db
+                .clone()
+                .or_else(|| std::env::var_os("SKILLPILOT_DB").map(PathBuf::from))
+            {
+                Some(db) => db,
+                None => default_database(home.as_deref())?,
+            };
+            let skills_dir = match skills_dir {
+                Some(path) if path.is_absolute() => path.clone(),
+                Some(path) => cwd.join(path),
+                None => cwd.join(".agents/skills"),
+            };
+            web::serve(
+                web::Config {
+                    cwd,
+                    skills_dir,
+                    roots,
+                    db,
+                    scope,
+                    measurements: measurements.clone(),
+                },
+                *port,
+            )?;
+        }
         Command::Ui { skills_dir } => ui::browse(&skill_directory(skills_dir.as_deref())?)?,
         Command::Profile {
             command: ProfileCommand::Export { preset, output },
@@ -940,6 +990,7 @@ fn run(cli: Cli) -> Result<()> {
         }
         Command::Sources { .. }
         | Command::Ui { .. }
+        | Command::Web { .. }
         | Command::Profile { .. }
         | Command::Dashboard { .. }
         | Command::Marketplace { .. }

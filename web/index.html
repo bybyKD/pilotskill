@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="pilotskill-token" content="__TOKEN__">
+<title>PilotSkill · Workspace</title>
+<link rel="stylesheet" href="/app.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<aside>
+  <a class="brand" href="#overview"><span class="mark">P</span><span>PilotSkill<small>LOCAL WORKSPACE</small></span></a>
+  <nav aria-label="Workspace">
+    <a href="#overview" data-page="overview">◫ <span>Overview</span></a>
+    <a href="#library" data-page="library">▤ <span>Skill library</span></a>
+    <a href="#recommend" data-page="recommend">⌕ <span>Recommendations</span></a>
+    <a href="#updates" data-page="updates">↻ <span>Updates</span></a>
+    <a href="#analytics" data-page="analytics">▥ <span>Analytics</span></a>
+    <a href="#marketplace" data-page="marketplace">◇ <span>Marketplace</span></a>
+  </nav>
+  <div class="local"><i></i> Local connection</div>
+</aside>
+<main>
+  <header><span class="eyebrow">PILOTSKILL / WORKSPACE</span><span class="badge">Local only</span></header>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <section id="view" aria-live="polite"></section>
+</main>
+</div>
+<dialog id="preview"><h2>Review changes</h2><pre id="plan"></pre><div class="actions"><button id="cancel" class="secondary">Cancel</button><button id="apply">Apply changes</button></div></dialog>
+</body>
+</html>

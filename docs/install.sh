@@ -82,9 +82,14 @@ if [ -e "$dest" ]; then
   fi
   [ "$upgrade" = true ] || fail "A different file already exists at $dest. Use --upgrade for a verified older PilotSkill installation."
   old_hash=$(checksum "$dest")
-  # Binary hashes extracted from verified official beta 1 and beta 2 archives.
+  # Binary hashes extracted from verified official beta 1, 2 and 3 archives.
   case "$platform:$old_hash" in
-    darwin-arm64:044afdc6c5e8d10eb01544784fd1c007615218b735d18207b7c3cb700c515376|    darwin-arm64:5d7cde21a407aec9283fce58436164ad13a33e1c9932396f956b7a46268070b2|    linux-x86_64:561b5041a341d5e06ea0f8e1d75e2062c5dea210883b5b88604386ccfe05a0c9|    linux-x86_64:968fdc776baacbbc946cc7c6b850de9b827cc6142e7abcdc8f64a0e1401e8621) ;;
+    darwin-arm64:0c6df8469642a387efe6617c8d4f46c94407d64c8a1d452495963db6934c7e32|\
+    linux-x86_64:bd48f6e2e56ca80195cb51d42151e473815b08e94499fa1d178ca10bcee6d853|\
+    darwin-arm64:044afdc6c5e8d10eb01544784fd1c007615218b735d18207b7c3cb700c515376|\
+    darwin-arm64:5d7cde21a407aec9283fce58436164ad13a33e1c9932396f956b7a46268070b2|\
+    linux-x86_64:561b5041a341d5e06ea0f8e1d75e2062c5dea210883b5b88604386ccfe05a0c9|\
+    linux-x86_64:968fdc776baacbbc946cc7c6b850de9b827cc6142e7abcdc8f64a0e1401e8621) ;;
     *) fail 'Existing binary does not match a supported official release. Nothing was replaced.' ;;
   esac
 fi

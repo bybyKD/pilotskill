@@ -78,6 +78,7 @@ pilotskill skills detect
 pilotskill skills recommend "Diagnose the bug and write regression tests"
 pilotskill skills doctor
 pilotskill ui
+pilotskill web
 ```
 
 Beta 3 adds trusted GitHub sources with reviewed update previews, pinned team profiles, user-labeled routing evaluation, HTML reports and a maintainer-reviewed marketplace. Skill installation supports Codex and Claude directory targets. See the [complete manager guide](docs/MANAGER.md) for commands, limitations and the submission process.

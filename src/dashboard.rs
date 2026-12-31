@@ -1,15 +1,15 @@
 //! Local, self-contained HTML reports from explicitly supplied measurements.
 use anyhow::{Result, ensure};
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use std::{
     fs::{self, OpenOptions},
     io::Write,
     path::Path,
 };
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
-struct Measurement {
+pub struct Measurement {
     configuration: String,
     task: String,
     input_tokens: u64,
@@ -27,7 +27,7 @@ fn escape(s: &str) -> String {
         .replace('\'', "&#39;")
 }
 
-pub fn write(input: Option<&Path>, output: &Path) -> Result<()> {
+pub fn load(input: Option<&Path>) -> Result<Vec<Measurement>> {
     let rows: Vec<Measurement> = match input {
         Some(path) => {
             ensure!(
@@ -72,6 +72,17 @@ pub fn write(input: Option<&Path>, output: &Path) -> Result<()> {
         None => Vec::new(),
     };
     ensure!(rows.len() <= 1000, "too many measurements");
+    for row in &rows {
+        ensure!(
+            row.checks_passed <= row.checks_total && row.cached_input_tokens <= row.input_tokens,
+            "invalid measurement counts"
+        );
+    }
+    Ok(rows)
+}
+
+pub fn write(input: Option<&Path>, output: &Path) -> Result<()> {
+    let rows = load(input)?;
     let mut html = String::from(
         "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\"><title>PilotSkill results</title><style>body{font:16px system-ui;background:#141719;color:#eee;max-width:960px;margin:3rem auto;padding:0 1rem}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:.7rem;border-bottom:1px solid #45494c}.bar{height:9px;background:#b5dd74;border-radius:4px}small{color:#b8c1bc}h1{letter-spacing:-.04em}</style><h1>PilotSkill results</h1><p>Measured task outcomes and token counts. Total input includes cached input, which is shown separately.</p>",
     );

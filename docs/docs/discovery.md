@@ -66,6 +66,9 @@ pilotskill skills detect
 pilotskill skills recommend "Build a React website"
 pilotskill skills doctor
 pilotskill ui
+pilotskill web
 ~~~
 
 Use [the manager guide](https://github.com/bybyKD/pilotskill/blob/main/docs/MANAGER.md) for trusted source updates, team profiles, evaluation, dashboards and marketplace submissions.
+
+The browser workspace opens at the local address printed by `pilotskill web`. It provides project detection, a searchable library, reviewed installation previews, recommendations, source checks and local analytics. Add `--measurements PATH` to view a saved report. The workspace defaults to the project skill directory and stops with Ctrl+C.

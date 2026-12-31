@@ -21,6 +21,7 @@ jobs:
       - run: python3 scripts/test-install.py
       - run: python3 scripts/build-docs.py --check
       - run: python3 scripts/test-site.py
+      - run: node --check web/app.js
       - run: cargo fmt --check
       - run: cargo test --all-targets --locked
       - run: cargo clippy --locked --all-targets -- -D warnings

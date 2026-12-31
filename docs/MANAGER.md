@@ -17,6 +17,17 @@ For the interactive terminal browser, use `pilotskill ui` for the default user d
 
 The default destination is `~/.agents/skills`. `--project` selects `.agents/skills` under the working directory. `--agent claude` selects `~/.claude/skills` or `.claude/skills` with `--project`. Agent support covers skill files. Some upstream instructions mention Codex-specific tools and may need adaptation. PilotSkill does not configure Claude hooks or MCP. Use `--skills-dir` for an explicit destination instead.
 
+## Local browser workspace
+
+```sh
+pilotskill web
+pilotskill --cwd /path/to/project web --measurements /path/to/results.json
+```
+
+Open the printed loopback address. The workspace shows project detection, the skill library, recommendations, trusted source checks, measurements and the marketplace. It installs into the project's `.agents/skills` by default. Use `--skills-dir PATH` to choose another destination and `--port NUMBER` for a fixed port. Stop it with Ctrl+C.
+
+Installation and removal require a reviewed preview. Existing modified skill files are preserved. Source checks contact GitHub only when requested. The server listens on 127.0.0.1 and uses a per-session token and origin checks for changes. Do not expose or proxy the workspace to the internet. Measurements are read from the supplied local file and evidence is shown only when a local registry exists.
+
 ## Health and updates
 
 ```sh
