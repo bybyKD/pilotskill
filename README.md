@@ -1,8 +1,8 @@
 # PilotSkill
 
-**Codex Skill Orchestrator**
+**Automatic skill picker and Codex skill orchestrator**
 
-PilotSkill is an independent, local-first skill advisor. It discovers skills on disk, recommends relevant workflows for a task and provides optional MCP and hook integrations. It also recognizes Ponytail workflows and can advise on using an existing RTK setup.
+PilotSkill is a local-first tool for AI agent skill routing. It automatically picks relevant Codex skills for a task, explains its recommendations and provides optional MCP and hook integrations. It also recognizes Ponytail workflows and can advise on using an existing RTK setup.
 
 PilotSkill recommends skills. It cannot guarantee that Codex loaded or followed them. Global integration is preview-first and requires explicit approval.
 
