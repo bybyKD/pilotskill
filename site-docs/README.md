@@ -19,3 +19,5 @@ python3 scripts/build-docs.py
 ~~~
 
 The homepage template and shared navigation live alongside the guide sources. Styles and browser behavior live in `docs/site.css`, `docs/docs.css` and the JavaScript files under `docs/`.
+
+Design guidance adapted from [Unslop by Damir Sokolovsky](https://heydamir.design/unslop), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

@@ -12,6 +12,7 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="docs.css">
+  <link rel="stylesheet" href="scene.css">
   <script src="site.js" defer></script>
   <script src="search-index.js" defer></script>
   <script src="site-search.js" defer></script>
@@ -41,7 +42,8 @@
 </header>
 
   <main id="main" class="shell">
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero scene-hero" aria-labelledby="hero-title">
+      <canvas class="scene-canvas hero-scene" aria-hidden="true"></canvas>
       <div class="hero-copy">
         <p class="eyebrow"><span class="signal"></span> Open source / Codex tools</p>
         <h1 id="hero-title">Find the right <em>skills for Codex.</em></h1>
@@ -50,34 +52,18 @@
           <a class="primary" href="#install">Install PilotSkill <span aria-hidden="true">↗</span></a>
           <a class="secondary" href="#demo">See the demo <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="hero-command command-wrap">
-          <div class="command">
-            <code id="hero-install-command">curl -fsSL https://bybykd.github.io/pilotskill/install.sh | sh</code>
-            <button type="button" class="copy" data-copy="hero-install-command" aria-label="Copy install command">Copy</button>
-          </div>
-          <span class="copy-status" role="status" aria-live="polite"></span>
-        </div>
         <p class="hero-meta">Local-first <span>·</span> MIT licensed <span>·</span> Built in Rust</p>
+        <button class="motion-toggle" type="button" hidden>Pause motion</button>
       </div>
-      <div class="hero-art">
-        <div class="sphere-stage" aria-hidden="true">
-          <img src="orbit.svg" width="640" height="610" alt="">
-          <canvas class="route-sphere"></canvas>
-        </div>
-        <div class="hero-terminal" aria-label="Recorded sample routing preview">
-          <div class="hero-terminal-bar"><span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>pilotskill / preview</span><span class="terminal-badge">Sample</span></div>
-          <pre aria-hidden="true"><code class="hero-terminal-output">$ pilotskill preview "Diagnose the bug and write regression tests"
+      <div class="hero-terminal" aria-label="Recorded sample routing preview">
+        <div class="hero-terminal-bar"><span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>pilotskill / preview</span><span class="terminal-badge">Sample</span></div>
+        <pre aria-hidden="true"><code class="hero-terminal-output">$ pilotskill preview "Diagnose the bug and write regression tests"
 
 tdd — test development
 diagnosing-bugs — debugging
 
 Estimated context: 52/8000 tokens</code></pre>
-        </div>
         <span class="sr-only">Sample output recommends tdd for test development and diagnosing-bugs for debugging.</span>
-        <div class="art-controls">
-          <span class="art-caption" aria-hidden="true">FIG. 01 <i></i> SKILL ROUTING</span>
-          <button class="motion-toggle" type="button" hidden>Pause motion</button>
-        </div>
       </div>
     </section>
     <section id="install" class="install strip" aria-labelledby="install-title">
@@ -101,7 +87,15 @@ Estimated context: 52/8000 tokens</code></pre>
         <h2 id="demo-title">Explore a recommendation.</h2>
         <p class="muted">Choose a task to inspect a real preview from an isolated sample skill catalog.</p>
       </div>
+      <div class="showcase-scene">
+        <canvas class="scene-canvas landscape-scene" aria-hidden="true"></canvas>
       <div class="lab">
+        <div class="showcase-install command-wrap">
+          <span>Try it out</span>
+          <code id="showcase-install-command">curl -fsSL https://bybykd.github.io/pilotskill/install.sh | sh</code>
+          <button type="button" class="copy" data-copy="showcase-install-command" aria-label="Copy install command">Copy</button>
+          <span class="copy-status" role="status" aria-live="polite"></span>
+        </div>
         <div class="lab-tasks" role="tablist" aria-label="Sample tasks" aria-orientation="vertical">
           <button type="button" role="tab" id="task-0" aria-selected="true" aria-controls="lab-output" data-example="0">Debug a bug <span>↗</span></button>
           <button type="button" role="tab" id="task-1" aria-selected="false" aria-controls="lab-output" tabindex="-1" data-example="1">Review code <span>↗</span></button>
@@ -116,6 +110,8 @@ tdd — test development
 diagnosing-bugs — debugging</code></pre>
         </div>
       </div>
+      <p class="showcase-caption">PilotSkill reads your local skill catalog and returns a shortlist with reasons. You decide what to use.</p>
+      </div>
       <p class="lab-note">Examples use synthetic skills and recorded CLI output. Your installed catalog may produce different results.</p>
       <details class="recording"><summary>Watch the recorded terminal demo</summary>
         <figure class="terminal"><picture><source media="(prefers-reduced-motion: reduce)" srcset="demo-still.png">
@@ -128,10 +124,28 @@ diagnosing-bugs — debugging</code></pre>
         <p class="kicker">03 / How it works</p>
         <h2 id="how-title">From task to skill.</h2>
       </div>
-      <div class="steps">
-        <article><span>01</span><h3>Discover</h3><p>Read skill metadata from your project and user directories. Skill scripts stay unexecuted.</p></article>
-        <article><span>02</span><h3>Recommend</h3><p>Match the task to relevant skills with reasons and a bounded context estimate.</p></article>
-        <article><span>03</span><h3>Connect</h3><p>Optionally preview the MCP and hook configuration before approving any Codex changes.</p></article>
+      <div class="steps feature-panels">
+        <article class="feature-panel feature-discover">
+          <h3>Discover local skills.</h3>
+          <p>Read skill metadata from project and user directories. Skill scripts stay unexecuted.</p>
+          <div class="feature-print" aria-hidden="true"></div>
+          <a href="docs/discovery.html">Explore discovery ↗</a>
+        </article>
+        <article class="feature-panel">
+          <h3>Recommend with reasons.</h3>
+          <p>Match the task to relevant skills with a bounded context estimate. Review the reasons behind each match.</p>
+          <a href="docs/routing.html">Read about routing ↗</a>
+        </article>
+        <article class="feature-panel">
+          <h3>Connect to Codex.</h3>
+          <p>Preview optional MCP and hook configuration before approving changes to your Codex setup.</p>
+          <a href="docs/connect-codex.html">Connect Codex ↗</a>
+        </article>
+        <article class="feature-panel">
+          <h3>Stay in control.</h3>
+          <p>Run the registry and routing locally. Choose which integrations to enable and inspect their changes first.</p>
+          <a href="docs/privacy.html">Read about privacy ↗</a>
+        </article>
       </div>
       <p class="text-link"><a href="https://github.com/bybyKD/pilotskill/blob/main/docs/INSTALLATION.md">Read the integration guide ↗</a></p>
     </section>
