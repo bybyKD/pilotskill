@@ -36,7 +36,7 @@ To keep a local registry, run `pilotskill scan` followed by `pilotskill route "y
 
 ## Install ready-to-use skills
 
-The source build includes **26 optional skills** for engineering, testing, security, documentation and lean implementation. Choose a pack or install everything in one command. No separate skill downloads are needed.
+PilotSkill includes **26 optional skills** for engineering, testing, security, documentation and lean implementation. Choose a pack or install everything in one command. No separate skill downloads are needed.
 
 ```sh
 pilotskill skills packs
@@ -50,7 +50,7 @@ Available packs are `essential`, `engineering`, `efficiency`, `documentation`, `
 
 [Browse every skill, upstream source and license](bundles/README.md). Bundled instructions can require external tools. Scripts are never run by the skill installer. The Playwright wrapper can download a package when you run it, so review it first.
 
-**Release availability:** The published beta installer above predates bundled packs. To use them before the next binary release, build from source with `cargo build --release --locked` and replace `pilotskill` in the commands above with `./target/release/pilotskill`.
+The bundled packs require PilotSkill 0.1.0-beta.2 or newer. Existing beta 1 installations can download the new binary from GitHub Releases. The one-line installer preserves an existing different binary, so move it aside first if upgrading.
 
 ## What you get
 

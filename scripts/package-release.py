@@ -26,7 +26,13 @@ def main():
         raise SystemExit("Refusing to overwrite an existing artifact")
     with tarfile.open(archive, "w:gz") as tar:
         for path, name in ((binary, "pilotskill"), (ROOT / "LICENSE", "LICENSE"),
-                           (ROOT / "README.md", "README.md")):
+                           (ROOT / "README.md", "README.md"),
+                           (ROOT / "bundles/README.md", "THIRD_PARTY.md"),
+                           (ROOT / "bundles/catalog.json", "third-party-licenses/catalog.json"),
+                           (ROOT / "bundles/skills/tdd/LICENSE.upstream", "third-party-licenses/matt-pocock.txt"),
+                           (ROOT / "bundles/skills/ponytail/LICENSE.upstream", "third-party-licenses/ponytail.txt"),
+                           (ROOT / "bundles/skills/playwright/LICENSE.txt", "third-party-licenses/apache-2.0.txt"),
+                           (ROOT / "bundles/skills/playwright/NOTICE.txt", "third-party-licenses/playwright-notice.txt")):
             tar.add(path, arcname=name, recursive=False)
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     archive.with_suffix(archive.suffix + ".sha256").write_text(f"{digest}  {archive.name}\n")

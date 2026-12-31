@@ -29,7 +29,12 @@ class BetaToolsTests(unittest.TestCase):
             checksum = archive.with_suffix(archive.suffix + ".sha256").read_text().split()[0]
             self.assertEqual(hashlib.sha256(archive.read_bytes()).hexdigest(), checksum)
             with tarfile.open(archive) as tar:
-                self.assertEqual(set(tar.getnames()), {"pilotskill", "LICENSE", "README.md"})
+                self.assertEqual(set(tar.getnames()), {
+                    "pilotskill", "LICENSE", "README.md", "THIRD_PARTY.md",
+                    "third-party-licenses/catalog.json", "third-party-licenses/matt-pocock.txt",
+                    "third-party-licenses/ponytail.txt", "third-party-licenses/apache-2.0.txt",
+                    "third-party-licenses/playwright-notice.txt",
+                })
                 self.assertTrue(tar.getmember("pilotskill").mode & 0o111)
             self.assertNotEqual(subprocess.run(cmd, capture_output=True).returncode, 0)
 
