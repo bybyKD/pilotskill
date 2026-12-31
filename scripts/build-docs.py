@@ -135,10 +135,19 @@ def build():
     header = (SOURCE / "header.html").read_text()
     search = (SOURCE / "search.html").read_text()
     layout = (SOURCE / "layout.html").read_text()
+    examples = json.loads((SOURCE / "examples.json").read_text())
+    sample = examples[0]
+    skills = "".join(
+        '<li><strong>' + html.escape(skill["name"]) + '</strong><span>' +
+        html.escape(", ".join(skill["reasons"])) + '</span></li>'
+        for skill in sample["recommendations"]
+    )
     generated = {}
     index = []
     generated["index.html"] = fill((SOURCE / "home.html").read_text(), {
         "header": header, "search": search, "root": "", "docs_current": "",
+        "sample_prompt": html.escape(sample["prompt"]), "sample_skills": skills,
+        "sample_estimate": html.escape(str(sample["estimated_tokens"])),
     })
     for n, page in enumerate(pages):
         slug = page["slug"]
@@ -165,7 +174,6 @@ def build():
                       "headings": [{"title": h["title"], "id": h["id"]} for h in headings],
                       "text": re.sub(r"\s+", " ", raw)})
     generated["search-index.js"] = "window.PILOTSKILL_DOCS = " + json.dumps(index, ensure_ascii=True, separators=(",", ":")) + ";\n"
-    examples = json.loads((SOURCE / "examples.json").read_text())
     generated["examples.js"] = "window.PILOTSKILL_EXAMPLES = " + json.dumps(examples, ensure_ascii=True, separators=(",", ":")) + ";\n"
     base = "https://bybykd.github.io/pilotskill/"
     locations = [base] + [base + "docs/" + page["slug"] + ".html" for page in pages]
