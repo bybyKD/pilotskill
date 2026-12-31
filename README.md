@@ -34,6 +34,24 @@ The demo uses a temporary sample catalog. Preview reads your current skill files
 
 To keep a local registry, run `pilotskill scan` followed by `pilotskill route "your task"`. To connect Codex, review the [installation guide](docs/INSTALLATION.md) first. The installer requires an explicit approval hash before changing configuration.
 
+## Install ready-to-use skills
+
+The source build includes **26 optional skills** for engineering, testing, security, documentation and lean implementation. Choose a pack or install everything in one command. No separate skill downloads are needed.
+
+```sh
+pilotskill skills packs
+pilotskill skills install essential       # preview
+pilotskill skills install essential --yes # install the three essentials
+pilotskill skills install all --yes       # or install all 26
+pilotskill scan                           # refresh PilotSkill’s registry
+```
+
+Available packs are `essential`, `engineering`, `efficiency`, `documentation`, `security` and `testing`. You can also install one skill, for example `pilotskill skills install tdd --yes`. Existing or modified skill directories are skipped. Remove an unchanged bundled pack with `pilotskill skills uninstall essential --yes`. Use `--skills-dir PATH` for a different location. Restart Codex if it does not discover the skills immediately.
+
+[Browse every skill, upstream source and license](bundles/README.md). Bundled instructions can require external tools. Scripts are never run by the skill installer. The Playwright wrapper can download a package when you run it, so review it first.
+
+**Release availability:** The published beta installer above predates bundled packs. To use them before the next binary release, build from source with `cargo build --release --locked` and replace `pilotskill` in the commands above with `./target/release/pilotskill`.
+
 ## What you get
 
 - A Rust CLI with local SQLite search and deterministic skill recommendations.

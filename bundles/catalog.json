@@ -1,0 +1,184 @@
+[
+  {
+    "name": "cli-creator",
+    "pack": "engineering",
+    "source": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/cli-creator",
+    "revision": "49f948faa9258a0c61caceaf225e179651397431",
+    "license": "Apache-2.0"
+  },
+  {
+    "name": "code-review",
+    "pack": "essential",
+    "source": "https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/code-review",
+    "revision": "558baad362af1352fb24c7998d758ba15ed8d581",
+    "license": "MIT"
+  },
+  {
+    "name": "codebase-design",
+    "pack": "engineering",
+    "source": "https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/codebase-design",
+    "revision": "558baad362af1352fb24c7998d758ba15ed8d581",
+    "license": "MIT"
+  },
+  {
+    "name": "diagnosing-bugs",
+    "pack": "essential",
+    "source": "https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/diagnosing-bugs",
+    "revision": "558baad362af1352fb24c7998d758ba15ed8d581",
+    "license": "MIT"
+  },
+  {
+    "name": "domain-modeling",
+    "pack": "engineering",
+    "source": "https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/domain-modeling",
+    "revision": "558baad362af1352fb24c7998d758ba15ed8d581",
+    "license": "MIT"
+  },
+  {
+    "name": "grill-with-docs",
+    "pack": "engineering",
+    "source": "https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/grill-with-docs",
+    "revision": "558baad362af1352fb24c7998d758ba15ed8d581",
+    "license": "MIT"
+  },
+  {
+    "name": "grilling",
+    "pack": "engineering",
+    "source": "https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/grilling",
+    "revision": "558baad362af1352fb24c7998d758ba15ed8d581",
+    "license": "MIT"
+  },
+  {
+    "name": "handoff",
+    "pack": "engineering",
+    "source": "https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/handoff",
+    "revision": "558baad362af1352fb24c7998d758ba15ed8d581",
+    "license": "MIT"
+  },
+  {
+    "name": "implement",
+    "pack": "engineering",
+    "source": "https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/implement",
+    "revision": "558baad362af1352fb24c7998d758ba15ed8d581",
+    "license": "MIT"
+  },
+  {
+    "name": "implement-spec",
+    "pack": "engineering",
+    "source": "https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/implement-spec",
+    "revision": "558baad362af1352fb24c7998d758ba15ed8d581",
+    "license": "MIT"
+  },
+  {
+    "name": "improve-codebase-architecture",
+    "pack": "engineering",
+    "source": "https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/improve-codebase-architecture",
+    "revision": "558baad362af1352fb24c7998d758ba15ed8d581",
+    "license": "MIT"
+  },
+  {
+    "name": "pdf",
+    "pack": "documentation",
+    "source": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/pdf",
+    "revision": "49f948faa9258a0c61caceaf225e179651397431",
+    "license": "Apache-2.0"
+  },
+  {
+    "name": "playwright",
+    "pack": "testing",
+    "source": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright",
+    "revision": "49f948faa9258a0c61caceaf225e179651397431",
+    "license": "Apache-2.0"
+  },
+  {
+    "name": "ponytail",
+    "pack": "efficiency",
+    "source": "https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67/skills/ponytail",
+    "revision": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+    "license": "MIT"
+  },
+  {
+    "name": "ponytail-audit",
+    "pack": "efficiency",
+    "source": "https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67/skills/ponytail-audit",
+    "revision": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+    "license": "MIT"
+  },
+  {
+    "name": "ponytail-review",
+    "pack": "efficiency",
+    "source": "https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67/skills/ponytail-review",
+    "revision": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+    "license": "MIT"
+  },
+  {
+    "name": "pr",
+    "pack": "engineering",
+    "source": "https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/pr",
+    "revision": "558baad362af1352fb24c7998d758ba15ed8d581",
+    "license": "MIT"
+  },
+  {
+    "name": "prototype",
+    "pack": "engineering",
+    "source": "https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/prototype",
+    "revision": "558baad362af1352fb24c7998d758ba15ed8d581",
+    "license": "MIT"
+  },
+  {
+    "name": "research",
+    "pack": "engineering",
+    "source": "https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/research",
+    "revision": "558baad362af1352fb24c7998d758ba15ed8d581",
+    "license": "MIT"
+  },
+  {
+    "name": "security-best-practices",
+    "pack": "security",
+    "source": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-best-practices",
+    "revision": "49f948faa9258a0c61caceaf225e179651397431",
+    "license": "Apache-2.0"
+  },
+  {
+    "name": "security-threat-model",
+    "pack": "security",
+    "source": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-threat-model",
+    "revision": "49f948faa9258a0c61caceaf225e179651397431",
+    "license": "Apache-2.0"
+  },
+  {
+    "name": "tdd",
+    "pack": "essential",
+    "source": "https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/tdd",
+    "revision": "558baad362af1352fb24c7998d758ba15ed8d581",
+    "license": "MIT"
+  },
+  {
+    "name": "teach",
+    "pack": "engineering",
+    "source": "https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/teach",
+    "revision": "558baad362af1352fb24c7998d758ba15ed8d581",
+    "license": "MIT"
+  },
+  {
+    "name": "to-spec",
+    "pack": "engineering",
+    "source": "https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/to-spec",
+    "revision": "558baad362af1352fb24c7998d758ba15ed8d581",
+    "license": "MIT"
+  },
+  {
+    "name": "to-tickets",
+    "pack": "engineering",
+    "source": "https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/to-tickets",
+    "revision": "558baad362af1352fb24c7998d758ba15ed8d581",
+    "license": "MIT"
+  },
+  {
+    "name": "writing-for-agents",
+    "pack": "documentation",
+    "source": "https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/writing-for-agents",
+    "revision": "558baad362af1352fb24c7998d758ba15ed8d581",
+    "license": "MIT"
+  }
+]

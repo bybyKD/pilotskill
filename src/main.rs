@@ -3,6 +3,7 @@ use clap::{Args, Parser, Subcommand};
 use serde::Serialize;
 use skillpilot::adapters::{self, AdapterConfig, hooks::Event};
 use skillpilot::benchmark::{self, Suite};
+use skillpilot::bundles;
 use skillpilot::discovery::{discover, roots, scope_key};
 use skillpilot::installer::{Action, Installer};
 use skillpilot::registry::{Registry, check_fts5};
@@ -177,6 +178,27 @@ enum SkillsCommand {
     List,
     /// Report duplicates, scan warnings and changed files
     Audit,
+    /// List bundled skill packs and their upstream licenses
+    Packs,
+    /// Preview or install a bundled pack or skill
+    Install(BundleOptions),
+    /// Preview or remove unchanged PilotSkill-managed bundled skills
+    Uninstall(BundleOptions),
+}
+
+#[derive(Args)]
+struct BundleOptions {
+    /// Pack name, skill name, or all
+    selection: String,
+    /// Destination skill root (defaults to ~/.agents/skills)
+    #[arg(long)]
+    skills_dir: Option<PathBuf>,
+    /// Apply the exact preview identified by this hash
+    #[arg(long, conflicts_with = "yes")]
+    approve: Option<String>,
+    /// Apply the current preview without a second command
+    #[arg(long)]
+    yes: bool,
 }
 
 #[derive(Serialize)]
@@ -256,6 +278,70 @@ fn run(cli: Cli) -> Result<()> {
     }
     if let Command::Benchmark { suite, iterations } = &cli.command {
         return print_json(&benchmark::run(*suite, *iterations as usize)?);
+    }
+    if matches!(
+        &cli.command,
+        Command::Skills {
+            command: SkillsCommand::Packs
+        }
+    ) {
+        let catalog = bundles::catalog()?;
+        if cli.json {
+            return print_json(&catalog);
+        }
+        let mut packs = std::collections::BTreeMap::<String, Vec<String>>::new();
+        for skill in catalog {
+            packs
+                .entry(skill.pack)
+                .or_default()
+                .push(format!("{} ({})", skill.name, skill.license));
+        }
+        for (pack, skills) in packs {
+            println!(
+                "{pack} [{}]
+  {}",
+                skills.len(),
+                skills.join(", ")
+            );
+        }
+        println!("Use `pilotskill skills install <pack|skill|all>` to preview.");
+        return Ok(());
+    }
+    if let Command::Skills {
+        command: SkillsCommand::Install(options) | SkillsCommand::Uninstall(options),
+    } = &cli.command
+    {
+        let action = if matches!(
+            &cli.command,
+            Command::Skills {
+                command: SkillsCommand::Install(_)
+            }
+        ) {
+            bundles::Action::Install
+        } else {
+            bundles::Action::Uninstall
+        };
+        let dir = match &options.skills_dir {
+            Some(path) => path.clone(),
+            None => PathBuf::from(
+                std::env::var_os("HOME").context("HOME is not set; use --skills-dir")?,
+            )
+            .join(".agents/skills"),
+        };
+        let plan = bundles::plan(action, &options.selection, &dir)?;
+        if options.yes {
+            print_json(&plan)?;
+            if let Some(approval) = plan.approval.as_deref() {
+                bundles::execute(action, &options.selection, &dir, approval)?;
+                eprintln!("Bundled skill operation completed.");
+            }
+        } else if let Some(approval) = &options.approve {
+            bundles::execute(action, &options.selection, &dir, approval)?;
+            eprintln!("Bundled skill operation completed.");
+        } else {
+            print_json(&plan)?;
+        }
+        return Ok(());
     }
     let management = match &cli.command {
         Command::Install(options) => Some((Action::Install, options)),
@@ -375,6 +461,9 @@ fn run(cli: Cli) -> Result<()> {
         Command::Skills { command } => {
             let registry = Registry::read_only(&db)?;
             match command {
+                SkillsCommand::Packs | SkillsCommand::Install(_) | SkillsCommand::Uninstall(_) => {
+                    unreachable!("bundle commands handled before registry access")
+                }
                 SkillsCommand::List => {
                     let skills = registry.list(&scope)?;
                     if cli.json {

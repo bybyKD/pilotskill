@@ -2,6 +2,10 @@
 
 The installer supports macOS and Linux. It manages the PilotSkill MCP entry, one prompt hook, a bounded global instruction block and a local copy of the executable. No installation has been applied to the owner's Codex home during development.
 
+## Bundled skills
+
+Bundled skills are independent of the Codex integration installer. Run `pilotskill skills packs` to list them and `pilotskill skills install essential` to preview the destination. Add `--yes` to install, or use `--approve HASH` with the reviewed preview hash. The default destination is `~/.agents/skills`. Use `--skills-dir PATH` to override it. See the [catalog and licenses](../bundles/README.md). Existing or modified skills are skipped. Run `pilotskill scan` after installation.
+
 ## Preview and approval
 
 Build the binary you intend to install. Running the binary from a release build avoids copying a debug build.

@@ -8,13 +8,13 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = {
-    ".gitignore", "Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "README.md",
+    ".gitignore", ".gitattributes", "build.rs", "Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "README.md",
     "LICENSE", "SECURITY.md", "CONTRIBUTING.md", "BENCHMARKS.md",
     "docs/CLI.md", "docs/INSTALLATION.md", "docs/INTEGRATION.md", "docs/ROUTING.md",
     "docs/TOKEN_TOOLS.md", "docs/CONTEXT_REVIEW.md", "docs/MODEL_ROUTING_RESEARCH.md",
     "docs/RELEASING.md",
 }
-PREFIXES = ("src/", "tests/", "fixtures/", "scripts/", "assets/", ".github/",
+PREFIXES = ("bundles/", "src/", "tests/", "fixtures/", "scripts/", "assets/", ".github/",
             "docs/reports/")
 PATTERNS = [
     re.compile(rb"/(?:Users|home)/[A-Za-z0-9_.-]+"),

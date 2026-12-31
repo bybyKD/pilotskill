@@ -126,6 +126,56 @@ const RULES: &[Rule] = &[
         ],
     },
     Rule {
+        intent: "security review",
+        skills: &["security-best-practices"],
+        actions: &["review", "audit", "assess", "check", "inspect"],
+        objects: &["security", "vulnerabilities", "security practices"],
+    },
+    Rule {
+        intent: "threat modeling",
+        skills: &["security-threat-model"],
+        actions: &["create", "build", "write", "perform", "conduct"],
+        objects: &["threat model", "threat modeling", "threat modelling"],
+    },
+    Rule {
+        intent: "browser automation",
+        skills: &["playwright"],
+        actions: &["test", "automate", "verify", "debug", "run"],
+        objects: &[
+            "browser",
+            "browser tests",
+            "browser interaction",
+            "e2e tests",
+            "end to end tests",
+        ],
+    },
+    Rule {
+        intent: "PDF documents",
+        skills: &["pdf"],
+        actions: &[
+            "create", "extract", "merge", "read", "inspect", "generate", "edit",
+        ],
+        objects: &["pdf", "pdfs", "pdf document", "pdf files"],
+    },
+    Rule {
+        intent: "CLI development",
+        skills: &["cli-creator"],
+        actions: &["build", "create", "implement", "scaffold"],
+        objects: &["cli tool", "command line tool", "composable cli"],
+    },
+    Rule {
+        intent: "specification writing",
+        skills: &["to-spec"],
+        actions: &["write", "create", "draft", "produce"],
+        objects: &["product spec", "specification", "prd"],
+    },
+    Rule {
+        intent: "ticket breakdown",
+        skills: &["to-tickets"],
+        actions: &["create", "write", "break down", "split"],
+        objects: &["tickets", "issues", "implementation tasks"],
+    },
+    Rule {
         intent: "copywriting",
         skills: &["copywriting"],
         actions: &[
