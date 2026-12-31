@@ -25,31 +25,30 @@
   <main id="main" class="shell">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="signal"></span> Open source · Codex tools</p>
-        <h1 id="hero-title">Find the right skills for Codex.</h1>
+        <p class="eyebrow"><span class="signal"></span> Open source / Codex tools</p>
+        <h1 id="hero-title">Find the right <em>skills for Codex.</em></h1>
         <p class="intro">PilotSkill picks relevant local skills for your task and explains each recommendation. Spend less time searching through skill folders.</p>
         <div class="hero-actions">
           <a class="primary" href="#install">Install PilotSkill <span aria-hidden="true">↗</span></a>
-          <a class="secondary" href="#demo">Explore the routing lab <span aria-hidden="true">↓</span></a>
+          <a class="secondary" href="#demo">See the demo <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-command command-wrap">
+          <div class="command">
+            <code id="hero-install-command">curl -fsSL https://bybykd.github.io/pilotskill/install.sh | sh</code>
+            <button type="button" class="copy" data-copy="hero-install-command" aria-label="Copy install command">Copy</button>
+          </div>
+          <span class="copy-status" role="status" aria-live="polite"></span>
         </div>
         <p class="hero-meta">Local-first <span>·</span> MIT licensed <span>·</span> Built in Rust</p>
       </div>
-      <figure class="hero-preview" aria-label="Sample skill routing preview">
-        <figcaption class="preview-heading"><span>Routing preview</span><span>Sample catalog</span></figcaption>
-        <div class="preview-body">
-          <p class="preview-label">Task</p>
-          <p class="preview-task">{{sample_prompt}}</p>
-          <div class="route-path">
-            <p class="preview-label">Recommended skills</p>
-            <ul>{{sample_skills}}</ul>
-          </div>
-        </div>
-        <div class="preview-footer">Estimated context <strong>{{sample_estimate}} tokens</strong></div>
-      </figure>
+      <div class="hero-art">
+        <img src="orbit.svg" width="640" height="610" alt="A dotted sphere connecting a task to a skill recommendation">
+        <span class="art-caption" aria-hidden="true">FIG. 01 <i></i> SKILL ROUTING</span>
+      </div>
     </section>
     <section id="install" class="install strip" aria-labelledby="install-title">
       <div>
-        <p class="kicker">Get started</p>
+        <p class="kicker">01 / Get started</p>
         <h2 id="install-title">One command to install.</h2>
         <p class="muted">Apple Silicon macOS and x86-64 Linux.</p>
       </div>
@@ -64,7 +63,7 @@
     </section>
     <section id="demo" class="demo-section" aria-labelledby="demo-title">
       <div class="section-head">
-        <p class="kicker">Routing lab</p>
+        <p class="kicker">02 / Routing lab</p>
         <h2 id="demo-title">Explore a recommendation.</h2>
         <p class="muted">Choose a task to inspect a real preview from an isolated sample skill catalog.</p>
       </div>
@@ -92,7 +91,7 @@ diagnosing-bugs — debugging</code></pre>
     </section>
     <section id="how" class="how" aria-labelledby="how-title">
       <div class="section-head">
-        <p class="kicker">How it works</p>
+        <p class="kicker">03 / How it works</p>
         <h2 id="how-title">From task to skill.</h2>
       </div>
       <div class="steps">
@@ -103,17 +102,17 @@ diagnosing-bugs — debugging</code></pre>
       <p class="text-link"><a href="https://github.com/bybyKD/pilotskill/blob/main/docs/INSTALLATION.md">Read the integration guide ↗</a></p>
     </section>
     <section class="learn" aria-labelledby="learn-title">
-      <div class="section-head"><p class="kicker">Field guide</p><h2 id="learn-title">Learn PilotSkill.</h2>
+      <div class="section-head"><p class="kicker">04 / Field guide</p><h2 id="learn-title">Learn PilotSkill.</h2>
         <p class="muted">Start with the basics or jump straight to the details you need.</p></div>
       <div class="learn-grid">
-        <a href="docs/index.html"><span>Start here</span><strong>Quick start</strong><p>Install, preview and run your first recommendation.</p><b>Read guide ↗</b></a>
-        <a href="docs/connect-codex.html"><span>Integration</span><strong>Connect Codex</strong><p>Review the configuration changes before applying them.</p><b>Read guide ↗</b></a>
-        <a href="docs/routing.html"><span>Reference</span><strong>How routing works</strong><p>Understand selection, budgets and limitations.</p><b>Read guide ↗</b></a>
+        <a href="docs/index.html"><span>01 / Start here</span><strong>Quick start</strong><p>Install, preview and run your first recommendation.</p><b>Read guide ↗</b></a>
+        <a href="docs/connect-codex.html"><span>02 / Integration</span><strong>Connect Codex</strong><p>Review the configuration changes before applying them.</p><b>Read guide ↗</b></a>
+        <a href="docs/routing.html"><span>03 / Reference</span><strong>How routing works</strong><p>Understand selection, budgets and limitations.</p><b>Read guide ↗</b></a>
       </div>
       <p class="text-link"><a href="docs/index.html">Explore all documentation ↗</a></p>
     </section>
     <section id="faq" class="faq" aria-labelledby="faq-title">
-      <div class="section-head"><p class="kicker">FAQ</p><h2 id="faq-title">Good to know.</h2></div>
+      <div class="section-head"><p class="kicker">05 / FAQ</p><h2 id="faq-title">Good to know.</h2></div>
       <details><summary>Does PilotSkill automatically activate skills?</summary><p>PilotSkill recommends skills and can provide advisory context through optional integrations. Codex decides whether to load and follow them.</p></details>
       <details><summary>Does the installer change my Codex configuration?</summary><p>The one-line installer only adds the verified executable to <code>~/.local/bin</code>. Run <code>pilotskill install</code> to preview optional integration changes. Applying them requires the approval hash shown in the preview.</p></details>
       <details><summary>Which platforms are supported?</summary><p>The beta installer supports Apple Silicon macOS and x86-64 Linux. Other platforms can build from source with Rust and Cargo.</p></details>
