@@ -1,0 +1,201 @@
+{
+  "platform": "Darwin arm64",
+  "upstream_source_sha256": "504535acaa8b703f8300c95beaba0261793dfd920bb26c4b1bd3d391803dc45a",
+  "suites": [
+    {
+      "suite": "core",
+      "eligible": 19,
+      "excluded_multi_group": 5,
+      "pilot_correct": 19,
+      "router_correct": 11,
+      "differences": [
+        {
+          "case": 1,
+          "pilot": "diagnosing-bugs",
+          "router": null,
+          "pilot_correct": true,
+          "router_correct": false
+        },
+        {
+          "case": 11,
+          "pilot": "unslop",
+          "router": "codebase-design",
+          "pilot_correct": true,
+          "router_correct": false
+        },
+        {
+          "case": 14,
+          "pilot": null,
+          "router": "ponytail-review",
+          "pilot_correct": true,
+          "router_correct": false
+        },
+        {
+          "case": 15,
+          "pilot": null,
+          "router": "code-review",
+          "pilot_correct": true,
+          "router_correct": false
+        },
+        {
+          "case": 16,
+          "pilot": null,
+          "router": "domain-modeling",
+          "pilot_correct": true,
+          "router_correct": false
+        },
+        {
+          "case": 18,
+          "pilot": null,
+          "router": "writing-for-agents",
+          "pilot_correct": true,
+          "router_correct": false
+        },
+        {
+          "case": 21,
+          "pilot": null,
+          "router": "obsidian-markdown",
+          "pilot_correct": true,
+          "router_correct": false
+        },
+        {
+          "case": 22,
+          "pilot": null,
+          "router": "prototype",
+          "pilot_correct": true,
+          "router_correct": false
+        }
+      ]
+    },
+    {
+      "suite": "stress",
+      "eligible": 12,
+      "excluded_multi_group": 4,
+      "pilot_correct": 12,
+      "router_correct": 5,
+      "differences": [
+        {
+          "case": 1,
+          "pilot": "code-review",
+          "router": "tdd",
+          "pilot_correct": true,
+          "router_correct": false
+        },
+        {
+          "case": 2,
+          "pilot": "diagnosing-bugs",
+          "router": null,
+          "pilot_correct": true,
+          "router_correct": false
+        },
+        {
+          "case": 6,
+          "pilot": null,
+          "router": "code-review",
+          "pilot_correct": true,
+          "router_correct": false
+        },
+        {
+          "case": 7,
+          "pilot": null,
+          "router": "tdd",
+          "pilot_correct": true,
+          "router_correct": false
+        },
+        {
+          "case": 8,
+          "pilot": null,
+          "router": "obsidian-markdown",
+          "pilot_correct": true,
+          "router_correct": false
+        },
+        {
+          "case": 9,
+          "pilot": null,
+          "router": "prototype",
+          "pilot_correct": true,
+          "router_correct": false
+        },
+        {
+          "case": 13,
+          "pilot": null,
+          "router": "domain-modeling",
+          "pilot_correct": true,
+          "router_correct": false
+        }
+      ]
+    },
+    {
+      "suite": "holdout",
+      "eligible": 21,
+      "excluded_multi_group": 3,
+      "pilot_correct": 21,
+      "router_correct": 12,
+      "differences": [
+        {
+          "case": 4,
+          "pilot": "tdd",
+          "router": null,
+          "pilot_correct": true,
+          "router_correct": false
+        },
+        {
+          "case": 15,
+          "pilot": "code-review",
+          "router": "tdd",
+          "pilot_correct": true,
+          "router_correct": false
+        },
+        {
+          "case": 16,
+          "pilot": null,
+          "router": "code-review",
+          "pilot_correct": true,
+          "router_correct": false
+        },
+        {
+          "case": 17,
+          "pilot": null,
+          "router": "prototype",
+          "pilot_correct": true,
+          "router_correct": false
+        },
+        {
+          "case": 18,
+          "pilot": null,
+          "router": "obsidian-markdown",
+          "pilot_correct": true,
+          "router_correct": false
+        },
+        {
+          "case": 19,
+          "pilot": null,
+          "router": "tdd",
+          "pilot_correct": true,
+          "router_correct": false
+        },
+        {
+          "case": 20,
+          "pilot": null,
+          "router": "copywriting",
+          "pilot_correct": true,
+          "router_correct": false
+        },
+        {
+          "case": 21,
+          "pilot": null,
+          "router": "domain-modeling",
+          "pilot_correct": true,
+          "router_correct": false
+        },
+        {
+          "case": 22,
+          "pilot": null,
+          "router": "prototype",
+          "pilot_correct": true,
+          "router_correct": false
+        }
+      ]
+    }
+  ]
+}

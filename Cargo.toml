@@ -1,0 +1,19 @@
+[package]
+name = "skillpilot"
+default-run = "pilotskill"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT"
+description = "Codex skill orchestration with local, explainable routing"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4.6", features = ["derive"] }
+rusqlite = { version = "0.44", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["arbitrary_precision"] }
+serde_norway = "0.9"
+sha2 = "0.11"
+toml_edit = "0.23"
+tempfile = "3"

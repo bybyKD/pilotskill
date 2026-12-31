@@ -1,0 +1,27 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - run: rustup component add rustfmt clippy
+      - run: python3 scripts/test-audit-rustsec.py
+      - run: python3 scripts/test-beta-tools.py
+      - run: cargo fmt --check
+      - run: cargo test --all-targets --locked
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo build --release --locked
+      - run: ./target/release/pilotskill demo
+      - run: ./target/release/pilotskill benchmark --suite all --iterations 20
+      - run: python3 scripts/measure-mcp-context.py --binary target/release/pilotskill

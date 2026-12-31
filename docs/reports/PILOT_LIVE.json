@@ -1,0 +1,76 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "integration": "MCP only; hooks disabled",
+  "max_runs": 4,
+  "runs": [
+    {
+      "task": "debug",
+      "assisted": false,
+      "status": "completed",
+      "route_calls": 0,
+      "route_success": false,
+      "quality_markers": {
+        "empty": true,
+        "zero": true
+      },
+      "usage": {
+        "input_tokens": 42326,
+        "cached_input_tokens": 27329,
+        "output_tokens": 610,
+        "reasoning_output_tokens": 164
+      }
+    },
+    {
+      "task": "debug",
+      "assisted": true,
+      "status": "completed",
+      "route_calls": 1,
+      "route_success": true,
+      "quality_markers": {
+        "empty": true,
+        "zero": true
+      },
+      "usage": {
+        "input_tokens": 72732,
+        "cached_input_tokens": 57464,
+        "output_tokens": 900,
+        "reasoning_output_tokens": 215
+      }
+    },
+    {
+      "task": "review",
+      "assisted": true,
+      "status": "completed",
+      "route_calls": 1,
+      "route_success": true,
+      "quality_markers": {
+        "18": true,
+        "boundary": false
+      },
+      "usage": {
+        "input_tokens": 57612,
+        "cached_input_tokens": 42577,
+        "output_tokens": 563,
+        "reasoning_output_tokens": 105
+      }
+    },
+    {
+      "task": "review",
+      "assisted": false,
+      "status": "completed",
+      "route_calls": 0,
+      "route_success": false,
+      "quality_markers": {
+        "18": true,
+        "boundary": false
+      },
+      "usage": {
+        "input_tokens": 41101,
+        "cached_input_tokens": 27223,
+        "output_tokens": 300,
+        "reasoning_output_tokens": 23
+      }
+    }
+  ]
+}

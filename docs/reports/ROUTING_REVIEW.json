@@ -1,0 +1,100 @@
+{
+  "format_version": 1,
+  "catalog_version": "synthetic-v1",
+  "os": "macos",
+  "arch": "aarch64",
+  "warm_iterations": 20,
+  "suites": [
+    {
+      "suite": "core-v1",
+      "cases": 24,
+      "exact_cases": 24,
+      "required_groups": 21,
+      "covered_groups": 21,
+      "missed_groups": 0,
+      "extra_recommendations": 0,
+      "prohibited_hits": 0,
+      "first_pass": {
+        "samples": 24,
+        "p50_us": 57,
+        "p95_us": 109
+      },
+      "warm": {
+        "samples": 480,
+        "p50_us": 48,
+        "p95_us": 109
+      },
+      "mismatches": []
+    },
+    {
+      "suite": "stress-v1",
+      "cases": 16,
+      "exact_cases": 15,
+      "required_groups": 14,
+      "covered_groups": 13,
+      "missed_groups": 1,
+      "extra_recommendations": 0,
+      "prohibited_hits": 0,
+      "first_pass": {
+        "samples": 16,
+        "p50_us": 43,
+        "p95_us": 79
+      },
+      "warm": {
+        "samples": 320,
+        "p50_us": 35,
+        "p95_us": 72
+      },
+      "mismatches": [
+        {
+          "id": "stress-v1-12",
+          "selected": [
+            "diagnosing-bugs"
+          ],
+          "missed_groups": [
+            [
+              "tdd"
+            ]
+          ],
+          "extra": [],
+          "prohibited": []
+        }
+      ]
+    },
+    {
+      "suite": "holdout-v1",
+      "cases": 24,
+      "exact_cases": 23,
+      "required_groups": 20,
+      "covered_groups": 19,
+      "missed_groups": 1,
+      "extra_recommendations": 0,
+      "prohibited_hits": 0,
+      "first_pass": {
+        "samples": 24,
+        "p50_us": 36,
+        "p95_us": 39
+      },
+      "warm": {
+        "samples": 480,
+        "p50_us": 30,
+        "p95_us": 57
+      },
+      "mismatches": [
+        {
+          "id": "holdout-v1-23",
+          "selected": [
+            "tdd"
+          ],
+          "missed_groups": [
+            [
+              "diagnosing-bugs"
+            ]
+          ],
+          "extra": [],
+          "prohibited": []
+        }
+      ]
+    }
+  ]
+}

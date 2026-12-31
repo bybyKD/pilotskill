@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "checks": [
+    "synthetic scan",
+    "routing",
+    "disposable installation",
+    "simulated hook and fail-open",
+    "local MCP handshake and route",
+    "uninstall and preservation"
+  ],
+  "live_codex": false
+}

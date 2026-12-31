@@ -1,0 +1,161 @@
+{
+  "format_version": 1,
+  "catalog_version": "synthetic-v1",
+  "os": "macos",
+  "arch": "aarch64",
+  "warm_iterations": 20,
+  "suites": [
+    {
+      "suite": "core-v1",
+      "cases": 24,
+      "exact_cases": 24,
+      "required_groups": 21,
+      "covered_groups": 21,
+      "missed_groups": 0,
+      "extra_recommendations": 0,
+      "prohibited_hits": 0,
+      "first_pass": {
+        "samples": 24,
+        "p50_us": 35,
+        "p95_us": 56
+      },
+      "warm": {
+        "samples": 480,
+        "p50_us": 31,
+        "p95_us": 54
+      },
+      "mismatches": []
+    },
+    {
+      "suite": "stress-v1",
+      "cases": 16,
+      "exact_cases": 7,
+      "required_groups": 14,
+      "covered_groups": 7,
+      "missed_groups": 7,
+      "extra_recommendations": 3,
+      "prohibited_hits": 3,
+      "first_pass": {
+        "samples": 16,
+        "p50_us": 12,
+        "p95_us": 50
+      },
+      "warm": {
+        "samples": 320,
+        "p50_us": 11,
+        "p95_us": 49
+      },
+      "mismatches": [
+        {
+          "id": "stress-v1-01",
+          "selected": [],
+          "missed_groups": [
+            [
+              "code-review",
+              "ponytail-review"
+            ]
+          ],
+          "extra": [],
+          "prohibited": []
+        },
+        {
+          "id": "stress-v1-02",
+          "selected": [],
+          "missed_groups": [
+            [
+              "diagnosing-bugs"
+            ]
+          ],
+          "extra": [],
+          "prohibited": []
+        },
+        {
+          "id": "stress-v1-03",
+          "selected": [],
+          "missed_groups": [
+            [
+              "tdd"
+            ]
+          ],
+          "extra": [],
+          "prohibited": []
+        },
+        {
+          "id": "stress-v1-04",
+          "selected": [],
+          "missed_groups": [
+            [
+              "copywriting"
+            ]
+          ],
+          "extra": [],
+          "prohibited": []
+        },
+        {
+          "id": "stress-v1-05",
+          "selected": [],
+          "missed_groups": [
+            [
+              "prototype"
+            ]
+          ],
+          "extra": [],
+          "prohibited": []
+        },
+        {
+          "id": "stress-v1-07",
+          "selected": [
+            "code-review"
+          ],
+          "missed_groups": [],
+          "extra": [
+            "code-review"
+          ],
+          "prohibited": [
+            "code-review"
+          ]
+        },
+        {
+          "id": "stress-v1-08",
+          "selected": [
+            "obsidian-markdown"
+          ],
+          "missed_groups": [],
+          "extra": [
+            "obsidian-markdown"
+          ],
+          "prohibited": [
+            "obsidian-markdown"
+          ]
+        },
+        {
+          "id": "stress-v1-09",
+          "selected": [
+            "prototype"
+          ],
+          "missed_groups": [],
+          "extra": [
+            "prototype"
+          ],
+          "prohibited": [
+            "prototype"
+          ]
+        },
+        {
+          "id": "stress-v1-12",
+          "selected": [],
+          "missed_groups": [
+            [
+              "diagnosing-bugs"
+            ],
+            [
+              "tdd"
+            ]
+          ],
+          "extra": [],
+          "prohibited": []
+        }
+      ]
+    }
+  ]
+}

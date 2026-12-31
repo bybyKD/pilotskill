@@ -1,0 +1,129 @@
+# PilotSkill
+
+**Codex Skill Orchestrator**
+
+PilotSkill is an independent, local-first skill advisor. It discovers skills on disk, recommends relevant workflows for a task and provides optional MCP and hook integrations. It also recognizes Ponytail workflows and can advise on using an existing RTK setup.
+
+PilotSkill recommends skills. It cannot guarantee that Codex loaded or followed them. Global integration is preview-first and requires explicit approval.
+
+![PilotSkill sample routing demo](assets/demo.svg)
+
+## Try it in one minute
+
+With a release binary on your PATH, run `pilotskill demo`. From source, run
+
+```sh
+cargo run --locked -- demo
+cargo run --locked -- preview "Diagnose the bug and write regression tests"
+```
+
+The public command is `pilotskill`. Existing integrations retain their `skillpilot` configuration key for compatibility.
+
+The demo uses a temporary sample catalog. Preview reads your current skill files and explains recommendations without creating a registry or changing Codex settings. Use `--cwd /path/to/project` to preview another project. Run `pilotskill preview` without a task to enter one interactively. Preview uses the default routing rules. For reviewed relationships and custom budgets, scan and use `route`.
+
+To keep a local registry, run `pilotskill scan` followed by `pilotskill route "your task"`. To connect Codex, review the [installation guide](docs/INSTALLATION.md) first. The installer requires an explicit approval hash before changing configuration.
+
+## What you get
+
+- A Rust CLI with local SQLite search and deterministic skill recommendations.
+- Recommendations with paths, reasons, context budgets and safety checks.
+- Optional MCP and command-hook adapters, with opt-in local evidence.
+- A preview-first installer with rollback and uninstall support.
+- Offline benchmarks and disposable integration tests.
+
+## Testing and results
+
+The automated checks run locally. The first build may download Rust dependencies. The offline tests and benchmark do not need a Codex subscription or model calls.
+
+```sh
+cargo fmt --check
+cargo test --all-targets --locked
+cargo clippy --locked --all-targets -- -D warnings
+cargo build --release --locked
+./target/release/pilotskill benchmark --suite all --iterations 20
+```
+
+### Offline routing
+
+The bundled synthetic suites measured the following exact matches in the recorded regression run.
+
+| Suite | Exact matches | Prohibited recommendations |
+| --- | ---: | ---: |
+| Core | 24/24 | 0 |
+| Stress | 15/16 | 0 |
+| Holdout | 23/24 | 0 |
+
+These fixtures were authored during development. They provide regression coverage and do not establish accuracy on an independent skill catalog. The [routing report](docs/reports/ROUTING_IMPROVEMENT.json) includes mismatches and timings.
+
+### MCP context size
+
+In four synthetic requests, compact responses used **46.2% fewer text bytes** than full responses. The compact wire response was 66.6% smaller than the full response. These measurements depend on path length and client behavior and do not establish model-token savings.
+
+```sh
+python3 scripts/measure-mcp-context.py --binary target/release/pilotskill
+```
+
+See the [context review](docs/CONTEXT_REVIEW.md) for the method and compatibility details.
+
+### Live Codex pilot
+
+Two disposable coding tasks ran once per configuration with GPT-6 Luna at medium effort. The table totals both tasks.
+
+| Configuration | Input tokens | Uncached input | Output tokens | Checks passed |
+| --- | ---: | ---: | ---: | ---: |
+| Baseline | 176,858 | 12,035 | 1,367 | 2/2 |
+| PilotSkill | 244,686 | 17,071 | 1,708 | 2/2 |
+| PilotSkill + RTK | 196,262 | 23,898 | 1,607 | 2/2 |
+| PilotSkill + RTK + Ponytail | 253,877 | 11,435 | 2,060 | 2/2 |
+
+The pilot used explicit RTK commands and a copied Ponytail skill with hooks disabled. The checks cover specified behavior and test preservation. This small sample does not establish general quality gains, token savings or subscription quota savings. [Read the full pilot report](docs/TOKEN_TOOLS.md).
+
+Live tests consume Codex usage and require an agreed budget. The [pilot runner](scripts/pilot-token-tools.py) defaults to a plan and requires `--execute` to start model sessions.
+
+## Run locally
+
+Install a stable Rust toolchain with Cargo, then run from this repository. The lockfile pins dependencies.
+
+```sh
+cargo test --all-targets --locked
+cargo run --release --locked -- benchmark --suite all --iterations 20
+cargo run --locked -- doctor
+cargo run --locked -- scan
+cargo run --locked -- search debugging --limit 5
+cargo run --locked -- skills list
+cargo run --locked -- skills audit
+cargo run --locked -- route "Diagnose the bug and add regression tests"
+```
+
+The first build may download dependencies. Once built, the CLI works offline. Use `--help` for options.
+
+```sh
+cargo run --locked -- --cwd /path/to/project scan
+cargo run --locked -- --cwd /path/to/project search testing
+cargo run --locked -- --no-default-roots --root /path/to/skills --db /path/to/registry.sqlite3 scan --json
+cargo run --locked -- --no-default-roots --root /path/to/skills --db /path/to/registry.sqlite3 search testing --json
+```
+
+Scan and search must use the same working directory and root options. The database defaults to the user application-data directory. Override it with `--db` or `SKILLPILOT_DB`. Search reads the last successful scan for that scope. Run scan again after skill files change.
+
+## Discovery and privacy
+
+Default discovery checks `.agents/skills` from the working directory up to the Git root, the user's `~/.agents/skills`, and `/etc/codex/skills`. Without a Git root, only the working directory's project root is checked. Additional roots can be supplied with `--root`. Plugin caches and other locations are excluded unless explicitly supplied.
+
+The registry stores names, descriptions, paths, scope and file hashes locally. It does not execute skill scripts or send data to a service. Discovery describes files found on disk and cannot establish which skills are enabled in the current Codex session. Duplicate names are reported without merging their paths. Scan warnings identify skipped metadata or links.
+
+## Guides
+
+- [Installation, updates and rollback](docs/INSTALLATION.md)
+- [Beta packaging and release guide](docs/RELEASING.md)
+- [Codex integration](docs/INTEGRATION.md)
+- [Routing and relationships](docs/ROUTING.md)
+- [CLI reference](docs/CLI.md)
+- [Security and privacy](SECURITY.md)
+- [Contributing](CONTRIBUTING.md)
+- [Benchmark methodology](BENCHMARKS.md)
+- [Model routing research](docs/MODEL_ROUTING_RESEARCH.md)
+
+## License
+
+[MIT](LICENSE)

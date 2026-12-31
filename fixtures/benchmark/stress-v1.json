@@ -1,0 +1,18 @@
+[
+  {"prompt":"Could you look over this patch for subtle regressions?","groups":[["code-review","ponytail-review"]]},
+  {"prompt":"The service keeps crashing after reconnecting. Track down the cause.","groups":[["diagnosing-bugs"]]},
+  {"prompt":"Write tests first, then implement the parser.","groups":[["tdd"]]},
+  {"prompt":"Prepare a landing page tagline for our bakery.","groups":[["copywriting"]]},
+  {"prompt":"Explore a rough interaction before committing to the UI.","groups":[["prototype"]]},
+  {"prompt":"Explain what code review means.","groups":[],"prohibited":["code-review","ponytail-review"]},
+  {"prompt":"Do not use tdd or code review. Summarize the note.","groups":[],"prohibited":["tdd","code-review","ponytail-review"]},
+  {"prompt":"We discussed Obsidian yesterday. What is 2 + 2?","groups":[],"prohibited":["obsidian-markdown"]},
+  {"prompt":"Rename the prototype button to Continue.","groups":[],"prohibited":["prototype"]},
+  {"prompt":"Review the code and diagnose the regression.","groups":[["code-review","ponytail-review"],["diagnosing-bugs"]]},
+  {"prompt":"Use copywriting and use tdd for the demo.","groups":[["copywriting"],["tdd"]]},
+  {"prompt":"Explain the bug and fix it with regression tests.","groups":[["diagnosing-bugs"],["tdd"]]},
+  {"prompt":"What is a domain model?","groups":[],"prohibited":["domain-modeling"]},
+  {"prompt":"Edit my Obsidian daily note template.","groups":[["obsidian-markdown"]]},
+  {"prompt":"Design the module interface and clarify domain terminology.","groups":[["codebase-design"],["domain-modeling"]]},
+  {"prompt":"Answer in one sentence without debugging or testing.","groups":[],"prohibited":["diagnosing-bugs","tdd"]}
+]

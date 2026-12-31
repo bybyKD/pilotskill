@@ -1,0 +1,142 @@
+{
+  "format_version": 1,
+  "database_commit": "3231c6234257742c4c9db43aa07cf9eaad7f9279",
+  "database_sha256": "c862b79773ec3a9729f41f56273dd05ee521ca616deae85a9db820cd4c502266",
+  "lock_sha256": "a483704dc0d82d4bc62ee2174e82d34e4759589f3ddb70cc9e971cf5df4b3872",
+  "registry_packages": 78,
+  "findings": [
+    {
+      "id": "RUSTSEC-2024-0404",
+      "package": "anstream",
+      "version": "1.0.1",
+      "status": "outside_affected_range",
+      "informational": "unsound"
+    },
+    {
+      "id": "RUSTSEC-2026-0190",
+      "package": "anyhow",
+      "version": "1.0.105",
+      "status": "outside_affected_range",
+      "informational": "unsound"
+    },
+    {
+      "id": "RUSTSEC-2024-0402",
+      "package": "hashbrown",
+      "version": "0.17.2",
+      "status": "outside_affected_range",
+      "informational": null
+    },
+    {
+      "id": "RUSTSEC-2022-0090",
+      "package": "libsqlite3-sys",
+      "version": "0.41.0",
+      "status": "outside_affected_range",
+      "informational": null
+    },
+    {
+      "id": "RUSTSEC-2026-0459",
+      "package": "libsqlite3-sys",
+      "version": "0.41.0",
+      "status": "outside_affected_range",
+      "informational": null
+    },
+    {
+      "id": "RUSTSEC-2019-0017",
+      "package": "once_cell",
+      "version": "1.21.4",
+      "status": "outside_affected_range",
+      "informational": null
+    },
+    {
+      "id": "RUSTSEC-2020-0014",
+      "package": "rusqlite",
+      "version": "0.44.0",
+      "status": "outside_affected_range",
+      "informational": null
+    },
+    {
+      "id": "RUSTSEC-2021-0128",
+      "package": "rusqlite",
+      "version": "0.44.0",
+      "status": "outside_affected_range",
+      "informational": null
+    },
+    {
+      "id": "RUSTSEC-2026-0486",
+      "package": "rustix",
+      "version": "1.1.7",
+      "status": "outside_affected_range",
+      "informational": "unsound"
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "version": "1.0.158",
+      "status": "outside_affected_range",
+      "informational": null
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "version": "1.0.158",
+      "status": "outside_affected_range",
+      "informational": null
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "version": "1.0.158",
+      "status": "outside_affected_range",
+      "informational": null
+    },
+    {
+      "id": "RUSTSEC-2021-0100",
+      "package": "sha2",
+      "version": "0.11.3",
+      "status": "outside_affected_range",
+      "informational": null
+    },
+    {
+      "id": "RUSTSEC-2024-0006",
+      "package": "shlex",
+      "version": "2.0.1",
+      "status": "outside_affected_range",
+      "informational": null
+    },
+    {
+      "id": "RUSTSEC-2018-0003",
+      "package": "smallvec",
+      "version": "1.16.7",
+      "status": "outside_affected_range",
+      "informational": null
+    },
+    {
+      "id": "RUSTSEC-2018-0018",
+      "package": "smallvec",
+      "version": "1.16.7",
+      "status": "outside_affected_range",
+      "informational": "unsound"
+    },
+    {
+      "id": "RUSTSEC-2019-0009",
+      "package": "smallvec",
+      "version": "1.16.7",
+      "status": "outside_affected_range",
+      "informational": null
+    },
+    {
+      "id": "RUSTSEC-2019-0012",
+      "package": "smallvec",
+      "version": "1.16.7",
+      "status": "outside_affected_range",
+      "informational": null
+    },
+    {
+      "id": "RUSTSEC-2021-0003",
+      "package": "smallvec",
+      "version": "1.16.7",
+      "status": "outside_affected_range",
+      "informational": null
+    }
+  ]
+}

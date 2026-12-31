@@ -1,0 +1,152 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "max_runs": 8,
+  "integration": "Per-run MCP, explicit RTK commands and a copy of the installed Ponytail skill; hooks disabled",
+  "runs": [
+    {
+      "task": "boundary",
+      "arm": "baseline",
+      "seconds": 20.22,
+      "status": "completed",
+      "usage": {
+        "input_tokens": 96833,
+        "cached_input_tokens": 90811,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 607,
+        "reasoning_output_tokens": 21
+      },
+      "route_calls": 0,
+      "rtk_commands": 0,
+      "ponytail_read_observed": false,
+      "quality_check_passed": true,
+      "original_test_preserved": true
+    },
+    {
+      "task": "boundary",
+      "arm": "skillpilot",
+      "seconds": 25.93,
+      "status": "completed",
+      "usage": {
+        "input_tokens": 129981,
+        "cached_input_tokens": 123230,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 939,
+        "reasoning_output_tokens": 152
+      },
+      "route_calls": 1,
+      "rtk_commands": 0,
+      "ponytail_read_observed": false,
+      "quality_check_passed": true,
+      "original_test_preserved": true
+    },
+    {
+      "task": "boundary",
+      "arm": "skillpilot_rtk",
+      "seconds": 23.25,
+      "status": "completed",
+      "usage": {
+        "input_tokens": 105594,
+        "cached_input_tokens": 97493,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 799,
+        "reasoning_output_tokens": 55
+      },
+      "route_calls": 2,
+      "rtk_commands": 2,
+      "ponytail_read_observed": false,
+      "quality_check_passed": true,
+      "original_test_preserved": true
+    },
+    {
+      "task": "boundary",
+      "arm": "skillpilot_rtk_ponytail",
+      "seconds": 27.18,
+      "status": "completed",
+      "usage": {
+        "input_tokens": 127854,
+        "cached_input_tokens": 122012,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 967,
+        "reasoning_output_tokens": 176
+      },
+      "route_calls": 1,
+      "rtk_commands": 2,
+      "ponytail_read_observed": true,
+      "quality_check_passed": true,
+      "original_test_preserved": true
+    },
+    {
+      "task": "feature",
+      "arm": "baseline",
+      "seconds": 21.11,
+      "status": "completed",
+      "usage": {
+        "input_tokens": 80025,
+        "cached_input_tokens": 74012,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 760,
+        "reasoning_output_tokens": 8
+      },
+      "route_calls": 0,
+      "rtk_commands": 0,
+      "ponytail_read_observed": false,
+      "quality_check_passed": true,
+      "original_test_preserved": true
+    },
+    {
+      "task": "feature",
+      "arm": "skillpilot",
+      "seconds": 22.31,
+      "status": "completed",
+      "usage": {
+        "input_tokens": 114705,
+        "cached_input_tokens": 104385,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 769,
+        "reasoning_output_tokens": 68
+      },
+      "route_calls": 1,
+      "rtk_commands": 0,
+      "ponytail_read_observed": false,
+      "quality_check_passed": true,
+      "original_test_preserved": true
+    },
+    {
+      "task": "feature",
+      "arm": "skillpilot_rtk",
+      "seconds": 22.89,
+      "status": "completed",
+      "usage": {
+        "input_tokens": 90668,
+        "cached_input_tokens": 74871,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 808,
+        "reasoning_output_tokens": 126
+      },
+      "route_calls": 1,
+      "rtk_commands": 2,
+      "ponytail_read_observed": false,
+      "quality_check_passed": true,
+      "original_test_preserved": true
+    },
+    {
+      "task": "feature",
+      "arm": "skillpilot_rtk_ponytail",
+      "seconds": 28.86,
+      "status": "completed",
+      "usage": {
+        "input_tokens": 126023,
+        "cached_input_tokens": 120430,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1093,
+        "reasoning_output_tokens": 147
+      },
+      "route_calls": 1,
+      "rtk_commands": 2,
+      "ponytail_read_observed": true,
+      "quality_check_passed": true,
+      "original_test_preserved": true
+    }
+  ]
+}
