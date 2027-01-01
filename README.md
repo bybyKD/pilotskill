@@ -4,9 +4,9 @@
 
 PilotSkill is a local-first tool for AI agent skill routing. It automatically picks relevant Codex skills for a task, explains its recommendations and provides optional MCP and hook integrations. It also recognizes Ponytail workflows and can advise on using an existing RTK setup.
 
-PilotSkill recommends skills. It cannot guarantee that Codex loaded or followed them. Global integration is preview-first and requires explicit approval.
+Recommendations stay local and include reasons. Optional Codex integration requires your approval. PilotSkill cannot guarantee that Codex loaded or followed a skill.
 
-![PilotSkill preview demo](docs/demo.gif)
+[Quick start](https://bybykd.github.io/pilotskill/) · [Documentation](https://bybykd.github.io/pilotskill/docs/) · [Releases](https://github.com/bybyKD/pilotskill/releases) · [Discussions](https://github.com/bybyKD/pilotskill/discussions)
 
 ## Try it in one minute
 
@@ -15,6 +15,8 @@ On Apple Silicon macOS or x86-64 Linux, install the verified beta with
 ```sh
 curl -fsSL https://bybykd.github.io/pilotskill/install.sh | sh
 ```
+
+![PilotSkill routing a debugging task and skipping an unrelated question](docs/demo-tour.gif)
 
 The [installer source](docs/install.sh) pins the release checksums and places the binary in `~/.local/bin`. It leaves Codex settings and your PATH unchanged. If that directory is not on your PATH, run the binary by its full path or add the directory to your shell configuration. The installer refuses to overwrite a different existing file.
 
@@ -50,7 +52,7 @@ Available packs are `essential`, `engineering`, `efficiency`, `documentation`, `
 
 [Browse every skill, upstream source and license](bundles/README.md). Bundled instructions can require external tools. Scripts are never run by the skill installer. The Playwright wrapper can download a package when you run it, so review it first.
 
-The bundled packs require PilotSkill 0.1.0-beta.2 or newer. Existing installations can download the new binary from GitHub Releases. To upgrade an official beta 1 or beta 2 installation, run
+The bundled packs require PilotSkill 0.1.0-beta.2 or newer. To upgrade an official beta 1, 2 or 3 installation, run
 
 ```sh
 curl -fsSL https://bybykd.github.io/pilotskill/install.sh | sh -s -- --upgrade
@@ -81,7 +83,7 @@ pilotskill ui
 pilotskill web
 ```
 
-Beta 3 adds trusted GitHub sources with reviewed update previews, pinned team profiles, user-labeled routing evaluation, HTML reports and a maintainer-reviewed marketplace. Skill installation supports Codex and Claude directory targets. See the [complete manager guide](docs/MANAGER.md) for commands, limitations and the submission process.
+The browser workspace brings these tools together locally. PilotSkill also supports trusted GitHub sources with reviewed update previews, pinned team profiles, user-labeled routing evaluation, HTML reports and a maintainer-reviewed marketplace. Skill installation supports Codex and Claude directory targets. See the [complete manager guide](docs/MANAGER.md) for commands, limitations and the submission process.
 
 ## What you get
 
@@ -90,6 +92,10 @@ Beta 3 adds trusted GitHub sources with reviewed update previews, pinned team pr
 - Optional MCP and command-hook adapters, with opt-in local evidence.
 - A preview-first installer with rollback and uninstall support.
 - Offline benchmarks and disposable integration tests.
+
+## Community
+
+Share routing examples in [Discussions](https://github.com/bybyKD/pilotskill/discussions), or report reproducible problems in [Issues](https://github.com/bybyKD/pilotskill/issues). See the [launch kit](docs/LAUNCH.md) for sharing materials.
 
 ## Testing and results
 
