@@ -225,7 +225,7 @@ fn read_pending(root: &Path) -> Result<Option<String>> {
     Ok(Some(id))
 }
 
-#[cfg(test)]
+#[cfg(all(test, unix))]
 mod tests {
     use super::*;
     use crate::installer::{Action, Installer};

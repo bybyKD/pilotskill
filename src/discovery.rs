@@ -97,6 +97,7 @@ pub fn roots(
                 explicit: false,
             });
         }
+        #[cfg(unix)]
         result.push(Root {
             path: PathBuf::from("/etc/codex/skills"),
             scope: "admin".into(),

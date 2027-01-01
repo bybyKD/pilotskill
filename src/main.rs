@@ -387,9 +387,9 @@ fn main() {
 fn skill_directory(path: Option<&Path>) -> Result<PathBuf> {
     match path {
         Some(p) => Ok(p.to_owned()),
-        None => Ok(
-            PathBuf::from(std::env::var_os("HOME").context("HOME not set")?).join(".agents/skills"),
-        ),
+        None => Ok(skillpilot::user_home()
+            .context("user home is not set")?
+            .join(".agents/skills")),
     }
 }
 
@@ -399,7 +399,7 @@ fn current_skills(cli: &Cli) -> Result<Vec<skillpilot::discovery::Skill>> {
         .clone()
         .unwrap_or(std::env::current_dir()?)
         .canonicalize()?;
-    let home = std::env::var_os("HOME").map(PathBuf::from);
+    let home = skillpilot::user_home();
     let roots = roots(&cwd, !cli.no_default_roots, &cli.root, home.as_deref())?;
     let report = discover(&roots)?;
     for warning in report.warnings {
@@ -420,7 +420,7 @@ fn handle_manager(cli: &Cli) -> Result<bool> {
                 .clone()
                 .unwrap_or(std::env::current_dir()?)
                 .canonicalize()?;
-            let home = std::env::var_os("HOME").map(PathBuf::from);
+            let home = skillpilot::user_home();
             let roots = roots(&cwd, !cli.no_default_roots, &cli.root, home.as_deref())?;
             let scope = scope_key(&cwd, !cli.no_default_roots, &cli.root, home.as_deref())?;
             let db = match cli
@@ -635,7 +635,7 @@ fn run(cli: Cli) -> Result<()> {
             .clone()
             .unwrap_or(std::env::current_dir()?)
             .canonicalize()?;
-        let home = std::env::var_os("HOME").map(PathBuf::from);
+        let home = skillpilot::user_home();
         let roots = roots(&cwd, !cli.no_default_roots, &cli.root, home.as_deref())?;
         let discovery = discover(&roots)?;
         for warning in &discovery.warnings {
@@ -731,9 +731,7 @@ fn run(cli: Cli) -> Result<()> {
                 let base = if options.project {
                     cli.cwd.clone().unwrap_or(std::env::current_dir()?)
                 } else {
-                    PathBuf::from(
-                        std::env::var_os("HOME").context("HOME is not set; use --skills-dir")?,
-                    )
+                    skillpilot::user_home().context("user home is not set; use --skills-dir")?
                 };
                 let relative = match options.agent.unwrap_or(Agent::Codex) {
                     Agent::Codex => ".agents/skills",
@@ -781,7 +779,7 @@ fn run(cli: Cli) -> Result<()> {
         let installer = Installer::new(&codex_home(home.as_deref())?, &std::env::current_exe()?)?;
         return print_json(&installer.status()?);
     }
-    let home = std::env::var_os("HOME").map(PathBuf::from);
+    let home = skillpilot::user_home();
     let db = match cli
         .db
         .clone()
@@ -1067,7 +1065,9 @@ fn codex_home(explicit: Option<&Path>) -> Result<PathBuf> {
     if let Some(path) = std::env::var_os("CODEX_HOME") {
         return Ok(path.into());
     }
-    Ok(PathBuf::from(std::env::var_os("HOME").context("set CODEX_HOME or HOME")?).join(".codex"))
+    Ok(skillpilot::user_home()
+        .context("set CODEX_HOME or user home")?
+        .join(".codex"))
 }
 
 fn default_database(home: Option<&Path>) -> Result<PathBuf> {
@@ -1077,7 +1077,15 @@ fn default_database(home: Option<&Path>) -> Result<PathBuf> {
             .context("HOME is required for the default database")?
             .join("Library/Application Support/SkillPilot/registry.sqlite3"))
     }
-    #[cfg(not(target_os = "macos"))]
+    #[cfg(windows)]
+    {
+        let base = std::env::var_os("LOCALAPPDATA")
+            .map(PathBuf::from)
+            .or_else(|| home.map(|h| h.join("AppData/Local")))
+            .context("LOCALAPPDATA or user home is required for the default database")?;
+        Ok(base.join("PilotSkill/registry.sqlite3"))
+    }
+    #[cfg(all(not(target_os = "macos"), not(windows)))]
     {
         let base = std::env::var_os("XDG_DATA_HOME")
             .map(PathBuf::from)

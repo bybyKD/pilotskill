@@ -69,7 +69,9 @@ pub fn state_dir(override_dir: Option<&Path>) -> Result<PathBuf> {
     if let Some(path) = std::env::var_os("PILOTSKILL_STATE_DIR") {
         return Ok(path.into());
     }
-    Ok(PathBuf::from(std::env::var_os("HOME").context("HOME not set")?).join(".config/pilotskill"))
+    Ok(crate::user_home()
+        .context("user home is not set")?
+        .join(".config/pilotskill"))
 }
 
 pub fn load(dir: &Path) -> Result<Sources> {

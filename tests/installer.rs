@@ -1,3 +1,5 @@
+#![cfg(unix)]
+
 use skillpilot::installer::{Action, Installer};
 use std::fs;
 use std::path::Path;

@@ -19,6 +19,7 @@ jobs:
       - run: python3 scripts/test-audit-rustsec.py
       - run: python3 scripts/test-beta-tools.py
       - run: python3 scripts/test-install.py
+      - run: python3 scripts/test-package-release.py
       - run: python3 scripts/build-docs.py --check
       - run: python3 scripts/test-site.py
       - run: node --check web/app.js
@@ -29,3 +30,18 @@ jobs:
       - run: ./target/release/pilotskill demo
       - run: ./target/release/pilotskill benchmark --suite all --iterations 20
       - run: python3 scripts/measure-mcp-context.py --binary target/release/pilotskill
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - run: cargo test --all-targets --locked
+      - run: cargo build --release --locked
+      - run: ./target/release/pilotskill.exe demo
+      - run: ./target/release/pilotskill.exe --no-default-roots skills recommend "Diagnose the bug and write regression tests"
+      - run: python scripts/test-package-release.py
+      - run: python scripts/package-release.py --binary target/release/pilotskill.exe --output dist
+      - run: ./scripts/test-install-windows.ps1
+        shell: pwsh
