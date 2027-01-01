@@ -1,8 +1,8 @@
 #!/bin/sh
 # Install the pinned PilotSkill release without changing Codex settings or PATH.
 set -eu
-version='0.1.0-beta.3'
-base='https://github.com/bybyKD/pilotskill/releases/download/v0.1.0-beta.3'
+version='0.1.0-beta.4'
+base='https://github.com/bybyKD/pilotskill/releases/download/v0.1.0-beta.4'
 fail() { printf 'PilotSkill: %s\n' "$*" >&2; exit 1; }
 upgrade=false
 case "${1:-}" in
@@ -15,10 +15,10 @@ esac
 case "$(uname -s):$(uname -m)" in
   Darwin:arm64)
     platform='darwin-arm64'
-    expected='a4fed433875a9c9cc4393d86a7ba6d54450bc08524e01a47eed3e9941bfeece2' ;;
+    expected='b176a11dd23b4f8e4c1b5505c32f1bfebe834479471710ae04f9ddc243167322' ;;
   Linux:x86_64)
     platform='linux-x86_64'
-    expected='4a4f7c8a5fa2e0ddd889d322000121e68192a78d7c781d42d4763c9dea821079' ;;
+    expected='def618cafcaf569ad1c798bd83e1569349c57eaff623e3d05f1f47d1d7227b3e' ;;
   *) fail 'This beta supports Apple Silicon macOS and x86-64 Linux.' ;;
 esac
 
@@ -48,7 +48,7 @@ trap cleanup 0
 trap 'exit 1' HUP INT TERM
 archive="pilotskill-${version}-${platform}.tar.gz"
 printf 'Downloading PilotSkill %s for %s...\n' "$version" "$platform"
-curl --fail --location --silent --show-error --proto '=https' --proto-redir '=https' --tlsv1.2 \
+curl --fail --location --silent --show-error --connect-timeout 20 --max-time 180 --proto '=https' --proto-redir '=https' --tlsv1.2 \
   "$base/$archive" --output "$tmp/$archive" || fail 'Download failed.'
 if [ "$hash_tool" = sha256sum ]; then
   actual=$(sha256sum "$tmp/$archive")

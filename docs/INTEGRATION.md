@@ -72,7 +72,7 @@ Two read-only Codex CLI sessions with PilotSkill MCP completed a route tool call
 
 A separate [local MCP protocol check](reports/CODEX_MCP_OFFLINE.json) verifies expected skill names in actual tool responses using synthetic requests. This check exposed a missing code-review match for a filename. The source now recognizes common code filenames, and the local check passed after that fix. The live sessions ran before the fix. The local check does not establish which arguments the live model sent or how it used the response.
 
-The [local hook checks](reports/CODEX_HOOK_OFFLINE.json) passed synthetic positive and negative events. A trusted live Codex hook session remains untested. It requires separate review and hook trust in Codex. Desktop and cloud behavior may differ from the local CLI.
+The [local hook checks](reports/CODEX_HOOK_OFFLINE.json) passed synthetic positive and negative events. Two approved local Codex CLI sessions also exercised a reviewed and trusted disposable project hook. The debugging event returned the expected skill and the arithmetic event returned no recommendation. See the [redacted live hook report](reports/CODEX_HOOK_LIVE.json). Desktop and cloud behavior may differ from the local CLI.
 
 To repeat the offline hook checks, build with `cargo build --release --locked` and run `python3 scripts/validate-live-codex.py --check-hooks` or `python3 scripts/validate-live-codex.py --check-mcp`. The live validator defaults to a plan. Running it requires a separately approved budget and `--execute --approve-runs 2`, which consumes Codex usage. Choose a new `--output` path to preserve earlier reports. The validator never retries a failed session.
 

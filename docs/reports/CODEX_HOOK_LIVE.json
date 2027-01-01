@@ -1,0 +1,34 @@
+{
+  "integration": "Codex CLI UserPromptSubmit, disposable trusted project",
+  "codex_cli": "0.164.0",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "pilotskill_version": "0.1.0-beta.4",
+  "approved_sessions": 2,
+  "method": "Reviewed and trusted one project-local command hook through the normal Codex UI. A local wrapper forwarded the event to PilotSkill and recorded only redacted booleans and exit status. One interactive session and one non-interactive session were used.",
+  "cases": [
+    {
+      "case": "debugging",
+      "event_observed": true,
+      "expected_skill_returned": true,
+      "hook_exit_code": 0,
+      "input_tokens": 53876,
+      "cached_input_tokens": 47438,
+      "output_tokens": 246
+    },
+    {
+      "case": "arithmetic",
+      "event_observed": true,
+      "expected_skill_returned": false,
+      "hook_exit_code": 0,
+      "input_tokens": 13176,
+      "cached_input_tokens": 11520,
+      "output_tokens": 5
+    }
+  ],
+  "limitations": [
+    "Two tasks in one local CLI environment only.",
+    "Input includes cached input. Usage is observational and does not establish savings or billing.",
+    "A returned recommendation does not prove skill compliance. No raw prompts, session identifiers or local paths are included."
+  ]
+}
