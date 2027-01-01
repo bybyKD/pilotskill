@@ -49,11 +49,22 @@
         <span role="status" data-markdown-status></span>
       </div>
       <article class="prose"><h2 id="supported-downloads">Supported downloads <a class="anchor" href="#supported-downloads" aria-label="Link to Supported downloads">#</a></h2>
-<p>The pinned beta includes Apple Silicon macOS and x86-64 Linux archives. Other platforms can build from source with a stable Rust toolchain and Cargo.</p>
-<h2 id="one-line-installation">One-line installation <a class="anchor" href="#one-line-installation" aria-label="Link to One-line installation">#</a></h2>
+<p>The beta supports Apple Silicon macOS, x86-64 Linux and x86-64 Windows. Other platforms can build from source with a stable Rust toolchain and Cargo.</p>
+<h2 id="windows-installation">Windows installation <a class="anchor" href="#windows-installation" aria-label="Link to Windows installation">#</a></h2>
+<p>Open PowerShell on x86-64 Windows and run</p>
+<div class="code-block"><div class="code-head"><span>powershell</span><button type="button" data-code-copy>Copy</button></div><pre><code>irm https://bybykd.github.io/pilotskill/install.ps1 | iex</code></pre><span class="code-status" role="status"></span></div>
+<p>Review the <a href="../install.ps1">PowerShell installer</a> first if you prefer. It verifies the pinned ZIP checksum and installs to <code>%LOCALAPPDATA%\Programs\PilotSkill\bin</code>. It does not require administrator access or change your PATH or Codex settings.</p>
+<p>Run the installed binary directly</p>
+<div class="code-block"><div class="code-head"><span>powershell</span><button type="button" data-code-copy>Copy</button></div><pre><code>&amp; &quot;$env:LOCALAPPDATA\Programs\PilotSkill\bin\pilotskill.exe&quot; demo</code></pre><span class="code-status" role="status"></span></div>
+<p>To use <code>pilotskill</code> in the current PowerShell session, add the directory to PATH</p>
+<div class="code-block"><div class="code-head"><span>powershell</span><button type="button" data-code-copy>Copy</button></div><pre><code>$env:Path = &quot;$env:LOCALAPPDATA\Programs\PilotSkill\bin;$env:Path&quot;
+pilotskill --version</code></pre><span class="code-status" role="status"></span></div>
+<p>For a permanent PATH entry, add that directory in Windows Environment Variables. The separate PilotSkill Codex configuration installer currently supports macOS and Linux. Some bundled skills contain shell scripts that require a compatible shell.</p>
+<p>To replace a verified older Windows installation, save the installer and run it with <code>-Upgrade</code>. The installer preserves a backup and refuses unknown binaries.</p>
+<h2 id="macos-and-linux-installation">macOS and Linux installation <a class="anchor" href="#macos-and-linux-installation" aria-label="Link to macOS and Linux installation">#</a></h2>
 <p>Review <a href="../install.sh">install.sh</a> before running it if you want to inspect the script. It downloads a release archive over HTTPS, verifies a pinned SHA-256 and creates <code>~/.local/bin/pilotskill</code> without changing Codex settings.</p>
 <div class="code-block"><div class="code-head"><span>sh</span><button type="button" data-code-copy>Copy</button></div><pre><code>curl -fsSL https://bybykd.github.io/pilotskill/install.sh | sh</code></pre><span class="code-status" role="status"></span></div>
-<p>The script does not edit your shell profile or use sudo. To upgrade an official beta 1 or beta 2 binary, run</p>
+<p>The script does not edit your shell profile or use sudo. To upgrade an official beta 1, 2, 3 or 4 binary, run</p>
 <div class="code-block"><div class="code-head"><span>sh</span><button type="button" data-code-copy>Copy</button></div><pre><code>curl -fsSL https://bybykd.github.io/pilotskill/install.sh | sh -s -- --upgrade</code></pre><span class="code-status" role="status"></span></div>
 <p>The installer verifies the old binary against known release hashes and preserves a backup under <code>~/.local/bin/.pilotskill-backup.*</code>. Unknown binaries and symlinks are left untouched. Codex settings remain unchanged. If you connected Codex previously, review <code>pilotskill update</code> before applying its approval hash.</p>
 <h2 id="make-the-command-available">Make the command available <a class="anchor" href="#make-the-command-available" aria-label="Link to Make the command available">#</a></h2>
@@ -70,14 +81,15 @@ cargo build --release --locked
 <p>The first build may download Rust dependencies. Use the built binary directly or install it into a directory on your PATH.</p>
 <h2 id="verify-a-manual-download">Verify a manual download <a class="anchor" href="#verify-a-manual-download" aria-label="Link to Verify a manual download">#</a></h2>
 <p>Download the archive and matching checksum from <a href="https://github.com/bybyKD/pilotskill/releases">GitHub Releases</a>. Verify the filename for your platform before extracting.</p>
-<div class="code-block"><div class="code-head"><span>sh</span><button type="button" data-code-copy>Copy</button></div><pre><code>ARCHIVE=pilotskill-0.1.0-beta.4-darwin-arm64.tar.gz
+<p>On Windows, verify the ZIP in PowerShell with <code>Get-FileHash -Algorithm SHA256</code> and compare the result with the matching <code>.sha256</code> file. Extract it with <code>Expand-Archive</code>.</p>
+<div class="code-block"><div class="code-head"><span>sh</span><button type="button" data-code-copy>Copy</button></div><pre><code>ARCHIVE=pilotskill-0.1.0-beta.5-darwin-arm64.tar.gz
 shasum -a 256 -c &quot;$ARCHIVE.sha256&quot;
 tar -xzf &quot;$ARCHIVE&quot;
 ./pilotskill demo</code></pre><span class="code-status" role="status"></span></div>
 <p>Checksums detect corruption. The one-line installer also pins the expected archive digest in its source.</p></article>
       <nav class="page-nav" aria-label="Adjacent guides"><a href="overview.html"><span>Previous</span><strong>What is PilotSkill?</strong></a><a href="discovery.html"><span>Next</span><strong>Discover skills</strong></a></nav>
     </main>
-    <aside class="toc" aria-label="On this page"><p>On this page</p><nav><a href="#supported-downloads">Supported downloads</a><a href="#one-line-installation">One-line installation</a><a href="#make-the-command-available">Make the command available</a><a href="#build-from-source">Build from source</a><a href="#verify-a-manual-download">Verify a manual download</a></nav></aside>
+    <aside class="toc" aria-label="On this page"><p>On this page</p><nav><a href="#supported-downloads">Supported downloads</a><a href="#windows-installation">Windows installation</a><a href="#macos-and-linux-installation">macOS and Linux installation</a><a href="#make-the-command-available">Make the command available</a><a href="#build-from-source">Build from source</a><a href="#verify-a-manual-download">Verify a manual download</a></nav></aside>
   </div>
   <footer><div class="shell footer-inner"><span>PilotSkill / MIT license</span><div><a href="../index.html">Home</a><a href="https://github.com/bybyKD/pilotskill">GitHub ↗</a></div></div></footer>
   <dialog class="search-dialog" aria-labelledby="search-title">

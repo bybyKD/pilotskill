@@ -10,7 +10,7 @@ Recommendations stay local and include reasons. Optional Codex integration requi
 
 ## Try it in one minute
 
-On Apple Silicon macOS or x86-64 Linux, install the verified beta with
+On x86-64 Windows, open PowerShell and run
 
 ```sh
 curl -fsSL https://bybykd.github.io/pilotskill/install.sh | sh
@@ -21,7 +21,7 @@ curl -fsSL https://bybykd.github.io/pilotskill/install.sh | sh
 The [installer source](docs/install.sh) pins the release checksums and places the binary in `~/.local/bin`. It leaves Codex settings and your PATH unchanged. If that directory is not on your PATH, run the binary by its full path or add the directory to your shell configuration. The installer refuses to overwrite a different existing file.
 
 
-Download a native beta archive from [GitHub Releases](https://github.com/bybyKD/pilotskill/releases), verify its checksum and follow the [release guide](docs/RELEASING.md). Builds are provided for Apple Silicon macOS and x86-64 Linux.
+Download a native beta archive from [GitHub Releases](https://github.com/bybyKD/pilotskill/releases), verify its checksum and follow the [release guide](docs/RELEASING.md). Builds are provided for Apple Silicon macOS, x86-64 Linux and x86-64 Windows.
 
 With the binary on your PATH, run `pilotskill demo`. From source, run
 
@@ -52,7 +52,7 @@ Available packs are `essential`, `engineering`, `efficiency`, `documentation`, `
 
 [Browse every skill, upstream source and license](bundles/README.md). Bundled instructions can require external tools. Scripts are never run by the skill installer. The Playwright wrapper can download a package when you run it, so review it first.
 
-The bundled packs require PilotSkill 0.1.0-beta.2 or newer. To upgrade an official beta 1, 2 or 3 installation, run
+The bundled packs require PilotSkill 0.1.0-beta.2 or newer. To upgrade an official macOS or Linux beta 1, 2, 3 or 4 installation, run
 
 ```sh
 curl -fsSL https://bybykd.github.io/pilotskill/install.sh | sh -s -- --upgrade

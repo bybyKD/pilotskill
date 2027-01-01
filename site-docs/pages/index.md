@@ -50,3 +50,13 @@ Review the paths, changes and approval hash. Apply only after reviewing the plan
 - [Discover skills](discovery.html) explains which folders are searched.
 - [Route a task](routing.html) covers the local registry and context budget.
 - [Troubleshoot](troubleshooting.html) if a command or recommendation looks wrong.
+
+## Windows
+
+On x86-64 Windows, open PowerShell and run
+
+~~~powershell
+irm https://bybykd.github.io/pilotskill/install.ps1 | iex
+~~~
+
+See [installation options](install.html) for the installed path and upgrade instructions.

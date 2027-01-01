@@ -14,7 +14,7 @@ python3 scripts/package-release.py --binary target/release/pilotskill --output d
 After a reviewed release is published, download the archive matching your operating system and architecture together with its `.sha256` file. Verify it from the download directory, then extract it.
 
 ```sh
-ARCHIVE=pilotskill-0.1.0-beta.4-darwin-arm64.tar.gz
+ARCHIVE=pilotskill-0.1.0-beta.5-darwin-arm64.tar.gz
 shasum -a 256 -c "$ARCHIVE.sha256"
 tar -xzf "$ARCHIVE"
 ./pilotskill demo
@@ -41,3 +41,13 @@ The exporter includes an explicit set of product files and omits development his
 Create a fresh public repository from the reviewed snapshot only after the owner approves publication. Initialize its Git history separately. Review commit author identity before committing. Do not change the visibility of the development repository.
 
 After the public repository exists, build artifacts from its reviewed release commit and publish the approved archives and checksums in a GitHub Release. Record the source revision and supported architecture. This guide does not publish anything automatically.
+
+## Windows installer
+
+The Windows release contains a native x86-64 ZIP and a matching SHA-256 file. Download both from the successful artifact workflow for the exact tagged commit. Generate the pinned installer from the verified archive:
+
+```sh
+python3 scripts/render-windows-installer.py --archive pilotskill-0.1.0-beta.5-windows-x86_64.zip
+```
+
+For future releases, pass each supported prior Windows archive with `--previous-archive PATH` and its adjacent checksum file. The installer only upgrades recognized binaries and keeps a backup. Publish the release assets before publishing the updated installer. Run the manually triggered Windows release smoke workflow after the website deploys.

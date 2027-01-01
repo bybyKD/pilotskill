@@ -1,8 +1,8 @@
 #!/bin/sh
 # Install the pinned PilotSkill release without changing Codex settings or PATH.
 set -eu
-version='0.1.0-beta.4'
-base='https://github.com/bybyKD/pilotskill/releases/download/v0.1.0-beta.4'
+version='0.1.0-beta.5'
+base='https://github.com/bybyKD/pilotskill/releases/download/v0.1.0-beta.5'
 fail() { printf 'PilotSkill: %s\n' "$*" >&2; exit 1; }
 upgrade=false
 case "${1:-}" in
@@ -15,10 +15,10 @@ esac
 case "$(uname -s):$(uname -m)" in
   Darwin:arm64)
     platform='darwin-arm64'
-    expected='b176a11dd23b4f8e4c1b5505c32f1bfebe834479471710ae04f9ddc243167322' ;;
+    expected='e577e8307f77c2398d72e1fd612f56464ced9472591253d87dce2e1d856602f3' ;;
   Linux:x86_64)
     platform='linux-x86_64'
-    expected='def618cafcaf569ad1c798bd83e1569349c57eaff623e3d05f1f47d1d7227b3e' ;;
+    expected='86826cc6230c5fbb456c810a03d9583e501d4e61852092155e5ba6978c74ef66' ;;
   *) fail 'This beta supports Apple Silicon macOS and x86-64 Linux.' ;;
 esac
 
@@ -82,8 +82,10 @@ if [ -e "$dest" ]; then
   fi
   [ "$upgrade" = true ] || fail "A different file already exists at $dest. Use --upgrade for a verified older PilotSkill installation."
   old_hash=$(checksum "$dest")
-  # Binary hashes extracted from verified official beta 1, 2 and 3 archives.
+  # Binary hashes extracted from verified official beta 1 through 4 archives.
   case "$platform:$old_hash" in
+    darwin-arm64:82e4f5725be968594a823d40a0fa3e28ed787c9b34c1cfcb48c5324393f1ef92|\
+    linux-x86_64:f3c61055c3c9eb0817db5d3874340a596998eac999effda8782206d6a9c6d36d|\
     darwin-arm64:0c6df8469642a387efe6617c8d4f46c94407d64c8a1d452495963db6934c7e32|\
     linux-x86_64:bd48f6e2e56ca80195cb51d42151e473815b08e94499fa1d178ca10bcee6d853|\
     darwin-arm64:044afdc6c5e8d10eb01544784fd1c007615218b735d18207b7c3cb700c515376|\

@@ -1,0 +1,14 @@
+name: Verify published Windows installer
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - run: ./scripts/test-windows-release.ps1
+        shell: pwsh

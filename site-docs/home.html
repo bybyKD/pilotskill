@@ -54,7 +54,7 @@ Estimated context: 52/8000 tokens</code></pre>
       <div>
         <p class="kicker">01 / Get started</p>
         <h2 id="install-title">One command to install.</h2>
-        <p class="muted">Apple Silicon macOS and x86-64 Linux.</p>
+        <p class="muted">Apple Silicon macOS, x86-64 Linux and x86-64 Windows.</p>
       </div>
       <div class="command-wrap">
         <div class="command">
@@ -62,6 +62,11 @@ Estimated context: 52/8000 tokens</code></pre>
           <button type="button" class="copy" data-copy="install-command" aria-label="Copy install command">Copy</button>
         </div>
         <p class="command-note">Verifies a pinned checksum. Installs to <code>~/.local/bin</code> without changing Codex settings. <a href="install.sh">Read script</a></p>
+        <p class="command-note">Windows PowerShell</p>
+        <div class="command">
+          <code id="windows-install-command">irm https://bybykd.github.io/pilotskill/install.ps1 | iex</code>
+          <button type="button" class="copy" data-copy="windows-install-command" aria-label="Copy Windows install command">Copy</button>
+        </div>
         <span class="copy-status" role="status" aria-live="polite"></span>
       </div>
     </section>
@@ -172,7 +177,7 @@ diagnosing-bugs — debugging</code></pre>
       <div class="section-head"><p class="kicker">06 / FAQ</p><h2 id="faq-title">Good to know.</h2></div>
       <details><summary>Does PilotSkill automatically activate skills?</summary><p>PilotSkill recommends skills and can provide advisory context through optional integrations. Codex decides whether to load and follow them.</p></details>
       <details><summary>Does the installer change my Codex configuration?</summary><p>The one-line installer only adds the verified executable to <code>~/.local/bin</code>. Run <code>pilotskill install</code> to preview optional integration changes. Applying them requires the approval hash shown in the preview.</p></details>
-      <details><summary>Which platforms are supported?</summary><p>The beta installer supports Apple Silicon macOS and x86-64 Linux. Other platforms can build from source with Rust and Cargo.</p></details>
+      <details><summary>Which platforms are supported?</summary><p>The beta installer supports Apple Silicon macOS, x86-64 Linux and x86-64 Windows. Other platforms can build from source with Rust and Cargo.</p></details>
       <details><summary>Does it save tokens?</summary><p>Results depend on the task and your Codex setup. The small published pilot did not establish consistent token savings. See the <a href="https://github.com/bybyKD/pilotskill/blob/main/docs/TOKEN_TOOLS.md">pilot report</a>.</p></details>
       <details><summary>Is it free and local?</summary><p>PilotSkill is MIT licensed. Its routing and registry run locally. Optional Codex integrations use your existing Codex setup.</p></details>
     </section>
