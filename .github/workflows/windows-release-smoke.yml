@@ -6,13 +6,13 @@ permissions:
 jobs:
   smoke:
     runs-on: windows-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        shell: [pwsh, powershell]
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           persist-credentials: false
-      - run: ./scripts/test-windows-release.ps1
-        shell: ${{ matrix.shell }}
+      - name: Test PowerShell 7
+        run: ./scripts/test-windows-release.ps1
+        shell: pwsh
+      - name: Test Windows PowerShell
+        run: ./scripts/test-windows-release.ps1
+        shell: powershell
