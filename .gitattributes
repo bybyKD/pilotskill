@@ -1,2 +1,5 @@
 # Preserve upstream skill formatting and license text.
 bundles/skills/** -whitespace
+
+# Keep pinned upstream bundle bytes identical on Windows checkouts.
+bundles/skills/** -text

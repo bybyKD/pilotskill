@@ -69,7 +69,8 @@ fn local_skills(config: &Config) -> Result<discovery::Discovery> {
 fn catalog() -> Result<Value> {
     let mut entries = Vec::new();
     for skill in bundles::catalog()? {
-        let document = std::str::from_utf8(bundles::skill_document(&skill.name)?)?;
+        let document =
+            std::str::from_utf8(bundles::skill_document(&skill.name)?)?.replace("\r\n", "\n");
         let front = document
             .strip_prefix("---\n")
             .and_then(|s| s.split_once("\n---"))
